@@ -8,6 +8,10 @@
   --color-black: oklch(0.25 0 0);
   --color-white: oklch(1 0 0);
   --color-grey: oklch(0.55 0 0);
+
+  --leading-150: 1.5;
+  --leading-140: 1.4;
+  --leading-120: 1.2;
 }
 
 h1,

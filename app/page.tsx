@@ -1,7 +1,145 @@
+import Image from "next/image";
+
 export default function Home() {
   return (
-    <div>
-      Hello
-    </div>
+    <>
+      <header>
+        <div className="container mx-auto">
+          <div className="flex items-center justify-between py-4">
+            <Image src="/logo.png" alt="logo" width={168} height={32} />
+            <nav>
+              <ul className="flex items-center gap-4">
+                <li className="text-base leading-150 font-semibold uppercase bg-white px-6 py-2 rounded-full cursor-pointer">
+                  Home
+                </li>
+                <li className="text-base leading-150 font-semibold uppercase px-6 py-2 rounded-full cursor-pointer">
+                  About
+                </li>
+                <li className="text-base leading-150 font-semibold uppercase px-6 py-2 rounded-full cursor-pointer">
+                  Classes
+                </li>
+                <li className="text-base leading-150 font-semibold uppercase px-6 py-2 rounded-full cursor-pointer">
+                  Contact
+                </li>
+              </ul>
+            </nav>
+            <div className="border border-black rounded-full py-2 px-4 text-black text-base leading-150 font-semibold flex items-center gap-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="text-black"
+              >
+                <path d="M8 2v4" />
+                <path d="M16 2v4" />
+                <rect width="18" height="18" x="3" y="4" rx="2" />
+                <path d="M3 10h18" />
+                <path d="M8 14h.01" />
+                <path d="M12 14h.01" />
+                <path d="M16 14h.01" />
+                <path d="M8 18h.01" />
+                <path d="M12 18h.01" />
+                <path d="M16 18h.01" />
+              </svg>
+              SCHEDULE
+            </div>
+          </div>
+        </div>
+      </header>
+      <main>
+        <section className="pt-16 pb-50">
+          <div className="container mx-auto">
+            <div className="space-y-12">
+              <div className="space-y-12">
+                <div className="space-y-4">
+                  <h2 className="text-center text-[64px] leading-120 text-120 tracking-[-2%] italic">
+                    Stronger Core, Stronger You
+                  </h2>
+                  <p className="text-center font-light text-base leading-150 text-black max-w-155 mx-auto">
+                    Strengthen your body, calm your mind, and embrace mindful
+                    movement with our expert-led pilates sessions.
+                  </p>
+                </div>
+                <div className="flex items-center justify-center">
+                  <div className="bg-black px-8 py-4 rounded-full text-white text-base leading-150 font-semibold">
+                    BOOK YOUR SESSION
+                  </div>
+                </div>
+              </div>
+              <p className="font-light text-base leading-150 text-black">
+                We don’t move to tire the body unnecessarily
+              </p>
+              <div className="flex items-end justify-between">
+                <div className="space-y-6">
+                  <div className="flex items-center justify-between w-86 border-b border-black pb-4">
+                    <div className="font-light text-base leading-150 text-black">
+                      01
+                    </div>
+                    <div className="font-light text-base leading-150 text-black">
+                      Move gracefully in harmony.
+                    </div>
+                    <Image
+                      src="/flower.png"
+                      alt="flower icon"
+                      width={24}
+                      height={24}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between w-86 border-b border-black pb-4">
+                    <div className="font-light text-base leading-150 text-black">
+                      02
+                    </div>
+                    <div className="font-light text-base leading-150 text-black">
+                      Breathe deeply in stillness.
+                    </div>
+                    <Image
+                      src="/heart.png"
+                      alt="flower icon"
+                      width={24}
+                      height={24}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between w-86 border-b border-black pb-4">
+                    <div className="font-light text-base leading-150 text-black">
+                      03
+                    </div>
+                    <div className="font-light text-base leading-150 text-black">
+                      Embrace mindful resilience.
+                    </div>
+                    <Image
+                      src="/lotus.png"
+                      alt="flower icon"
+                      width={24}
+                      height={24}
+                    />
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <div className="inline-flex">
+                    <div className="w-10 h-10 rounded-full bg-gray-200" />
+                    <div className="-ml-2.5 w-10 h-10 rounded-full bg-gray-200" />
+                    <div className="-ml-2.5 w-10 h-10 rounded-full bg-gray-200" />
+                  </div>
+                  <div className="flex items-end gap-2">
+                    <div className="text-[32px] leading-140 text-black">
+                      50+
+                    </div>
+                    <div className="font-light text-base leading-150 text-black">
+                      Successful Body Transformations
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </>
   );
 }
