@@ -139,6 +139,59 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <section className="pt-30 pb-15">
+          <div className="container mx-auto">
+            <div className="space-y-20">
+            <div className="space-y-10">
+              <div className="text-center text-base leading-150 text-black font-semibold">
+                — IMPACT —
+              </div>
+              <h4 className="text-center max-w-[1034px] mx-auto text-[32px] leading-[140%] text-black">
+                A growing community dedicated{" "}
+                <span className="inline-flex align-middle py-1 px-3.5 bg-primary rounded-full mx-1">
+                  <Image
+                    src="/lotus.png"
+                    alt="lotus icon"
+                    width={24}
+                    height={24}
+                  />
+                </span>{" "}
+                to health and wellness, empowering each other to build{" "}
+                <span className="text-grey">
+                  strength, find balance, and embrace mindful{" "}
+                <span className="inline-flex w-15 h-8 align-middle py-1 px-3.5 bg-primary rounded-full mx-1">
+                  {/* <Image
+                    src="/lotus.png"
+                    alt="lotus icon"
+                    width={24}
+                    height={24}
+                  /> */}
+                </span>{" "}— creating a space
+                  where movement inspires harmony.
+                </span>
+              </h4>
+            </div>
+            <div className="max-w-[1000px] mx-auto grid grid-cols-4 gap-25">
+              <div className="space-y-2">
+                <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">10</h3>
+                <p className="text-center font-light text-grey text-base leading-150">Certified pilates instructors team</p>
+              </div>
+              <div className="space-y-2">
+                <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">8+</h3>
+                <p className="text-center font-light text-grey text-base leading-150">Years of experience in pilates practice</p>
+              </div>
+              <div className="space-y-2">
+                <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">35</h3>
+                <p className="text-center font-light text-grey text-base leading-150">Empowering weekly pilates practice</p>
+              </div>
+              <div className="space-y-2">
+                <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">120+</h3>
+                <p className="text-center font-light text-grey text-base leading-150">Empowered pilates members community</p>
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
       </main>
     </>
   );
