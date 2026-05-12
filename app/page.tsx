@@ -142,53 +142,182 @@ export default function Home() {
         <section className="pt-30 pb-15">
           <div className="container mx-auto">
             <div className="space-y-20">
-            <div className="space-y-10">
-              <div className="text-center text-base leading-150 text-black font-semibold">
-                — IMPACT —
-              </div>
-              <h4 className="text-center max-w-[1034px] mx-auto text-[32px] leading-[140%] text-black">
-                A growing community dedicated{" "}
-                <span className="inline-flex align-middle py-1 px-3.5 bg-primary rounded-full mx-1">
-                  <Image
-                    src="/lotus.png"
-                    alt="lotus icon"
-                    width={24}
-                    height={24}
-                  />
-                </span>{" "}
-                to health and wellness, empowering each other to build{" "}
-                <span className="text-grey">
-                  strength, find balance, and embrace mindful{" "}
-                <span className="inline-flex w-15 h-8 align-middle py-1 px-3.5 bg-primary rounded-full mx-1">
-                  {/* <Image
+              <div className="space-y-10">
+                <div className="text-center text-base leading-150 text-black font-semibold">
+                  — IMPACT —
+                </div>
+                <h4 className="text-center max-w-[1034px] mx-auto text-[32px] leading-[140%] text-black">
+                  A growing community dedicated{" "}
+                  <span className="inline-flex align-middle py-1 px-3.5 bg-primary rounded-full mx-1">
+                    <Image
+                      src="/lotus.png"
+                      alt="lotus icon"
+                      width={24}
+                      height={24}
+                    />
+                  </span>{" "}
+                  to health and wellness, empowering each other to build{" "}
+                  <span className="text-grey">
+                    strength, find balance, and embrace mindful{" "}
+                    <span className="inline-flex w-15 h-8 align-middle py-1 px-3.5 bg-primary rounded-full mx-1">
+                      {/* <Image
                     src="/lotus.png"
                     alt="lotus icon"
                     width={24}
                     height={24}
                   /> */}
-                </span>{" "}— creating a space
-                  where movement inspires harmony.
-                </span>
-              </h4>
+                    </span>{" "}
+                    — creating a space where movement inspires harmony.
+                  </span>
+                </h4>
+              </div>
+              <div className="max-w-[1000px] mx-auto grid grid-cols-4 gap-25">
+                <div className="space-y-2">
+                  <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
+                    10
+                  </h3>
+                  <p className="text-center font-light text-grey text-base leading-150">
+                    Certified pilates instructors team
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
+                    8+
+                  </h3>
+                  <p className="text-center font-light text-grey text-base leading-150">
+                    Years of experience in pilates practice
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
+                    35
+                  </h3>
+                  <p className="text-center font-light text-grey text-base leading-150">
+                    Empowering weekly pilates practice
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
+                    120+
+                  </h3>
+                  <p className="text-center font-light text-grey text-base leading-150">
+                    Empowered pilates members community
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="max-w-[1000px] mx-auto grid grid-cols-4 gap-25">
-              <div className="space-y-2">
-                <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">10</h3>
-                <p className="text-center font-light text-grey text-base leading-150">Certified pilates instructors team</p>
+          </div>
+        </section>
+        <section className="py-15">
+          <div className="container mx-auto">
+            <div className="space-y-20">
+              <div className="flex items-end justify-between">
+                <div className="space-y-4">
+                  <div className="text-base leading-150 text-black font-semibold">
+                    — VALUE —
+                  </div>
+                  <h3 className="text-[54px] leading-130 text-black tracking-[-2%]">
+                    Why Choose Alluna Pilates
+                  </h3>
+                </div>
+                <p className="mb-2 max-w-100 font-light text-grey text-base leading-150">
+                  Discover the transformative benefits of pilates for body,
+                  mind, and lifestyle.
+                </p>
               </div>
-              <div className="space-y-2">
-                <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">8+</h3>
-                <p className="text-center font-light text-grey text-base leading-150">Years of experience in pilates practice</p>
+              <div className="flex gap-10">
+                <div className="w-[520px]">
+                  <div className="h-full w-full bg-gray-200 rounded-xl" />
+                </div>
+                <div className="flex-1">
+                  <div className="grid grid-cols-2 gap-x-10">
+                    <div className="py-10 border-t border-b border-black">
+                      <div className="space-y-10">
+                        <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+                          <Image
+                            src="/dumbbell.png"
+                            alt="dumbbell icon"
+                            height={24}
+                            width={24}
+                          />
+                        </div>
+                        <div className="space-y-4">
+                          <h4 className="text-black text-2xl leading-140 font-semibold">
+                            Improved Core Strength
+                          </h4>
+                          <p className="text-grey text-base leading-150 font-light">
+                            Develop strength and balance through precise,
+                            core-centered movements.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="py-10 border-t border-b border-black">
+                      <div className="space-y-10">
+                        <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+                          <Image
+                            src="/command.png"
+                            alt="dumbbell icon"
+                            height={24}
+                            width={24}
+                          />
+                        </div>
+                        <div className="space-y-4">
+                          <h4 className="text-black text-2xl leading-140 font-semibold">
+                            Increased Flexibility
+                          </h4>
+                          <p className="text-grey text-base leading-150 font-light">
+                            Expand your mobility with smooth and intentional
+                            motion towards inner harmony.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="py-10 border-b border-black">
+                      <div className="space-y-10">
+                        <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+                          <Image
+                            src="/bandage.png"
+                            alt="dumbbell icon"
+                            height={24}
+                            width={24}
+                          />
+                        </div>
+                        <div className="space-y-4">
+                          <h4 className="text-black text-2xl leading-140 font-semibold">
+                            Better Posture
+                          </h4>
+                          <p className="text-grey text-base leading-150 font-light">
+                            Align your spine and develop awareness for daily
+                            posture improvements.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="py-10 border-b border-black">
+                      <div className="space-y-10">
+                        <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+                          <Image
+                            src="/heart.png"
+                            alt="dumbbell icon"
+                            height={24}
+                            width={24}
+                          />
+                        </div>
+                        <div className="space-y-4">
+                          <h4 className="text-black text-2xl leading-140 font-semibold">
+                            Low-Impact Fitness
+                          </h4>
+                          <p className="text-grey text-base leading-150 font-light">
+                            Safe and effective Pilates workouts suitable for all
+                            ages and levels.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div className="space-y-2">
-                <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">35</h3>
-                <p className="text-center font-light text-grey text-base leading-150">Empowering weekly pilates practice</p>
-              </div>
-              <div className="space-y-2">
-                <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">120+</h3>
-                <p className="text-center font-light text-grey text-base leading-150">Empowered pilates members community</p>
-              </div>
-            </div>
             </div>
           </div>
         </section>
