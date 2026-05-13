@@ -227,7 +227,7 @@ export default function Home() {
               </div>
               <div className="flex gap-10">
                 <div className="w-[520px]">
-                  <div className="h-full w-full bg-gray-200 rounded-xl" />
+                  <div className="h-full w-full bg-gray-50 rounded-xl" />
                 </div>
                 <div className="flex-1">
                   <div className="grid grid-cols-2 gap-x-10">
@@ -315,6 +315,168 @@ export default function Home() {
                         </div>
                       </div>
                     </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="py-15">
+          <div className="container mx-auto">
+            <div className="space-y-20">
+              <div className="space-y-2">
+                <div className="space-y-4">
+                  <div className="text-center text-base leading-150 text-black font-semibold">
+                    — INSTRUCTORS —
+                  </div>
+                  <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
+                    Guided by Passion and Purpose
+                  </h3>
+                </div>
+                <p className="text-center font-light text-grey text-base leading-150">
+                  Passionate teachers guiding your journey with care.
+                </p>
+              </div>
+              <div className="relative">
+                <div className="max-w-114 mx-auto">
+                  <div className="space-y-12">
+                    <div className="relative w-fit mx-auto">
+                      <div className="absolute inset-0 -rotate-[16deg] z-0 bg-gray-100 p-6 rounded-2xl h-100 w-89 mx-auto">
+                        <div className="flex flex-col justify-between h-full">
+                          <div className="flex justify-end">
+                            <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="text-white"
+                              >
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                              </svg>
+                            </div>
+                          </div>
+                          <div className="space-y-2">
+                            <h4 className="text-white text-2xl leading-140 font-semibold">
+                              Graham Brooks
+                            </h4>
+                            <p className="text-white text-sm leading-150 font-light">
+                              Athletic Conditioning Expert
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="absolute inset-0 -rotate-[8deg] z-10 bg-gray-200 p-6 rounded-2xl h-100 w-89 mx-auto">
+                        <div className="flex flex-col justify-between h-full">
+                          <div className="flex justify-end">
+                            <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="text-white"
+                              >
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                              </svg>
+                            </div>
+                          </div>
+                          <div className="space-y-2">
+                            <h4 className="text-white text-2xl leading-140 font-semibold">
+                              Graham Brooks
+                            </h4>
+                            <p className="text-white text-sm leading-150 font-light">
+                              Athletic Conditioning Expert
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="relative z-20 bg-gray-300 p-6 rounded-2xl h-100 w-89 mx-auto">
+                        <div className="flex flex-col justify-between h-full">
+                          <div className="flex justify-end">
+                            <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="text-white"
+                              >
+                                <path d="M5 12h14" />
+                                <path d="M12 5v14" />
+                              </svg>
+                            </div>
+                          </div>
+                          <div className="space-y-2">
+                            <h4 className="text-white text-2xl leading-140 font-semibold">
+                              Graham Brooks
+                            </h4>
+                            <p className="text-white text-sm leading-150 font-light">
+                              Athletic Conditioning Expert
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-center gap-3">
+                      <div className="w-10 h-10 rounded-full border border-black flex items-center justify-center">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="text-black"
+                        >
+                          <path d="m15 18-6-6 6-6" />
+                        </svg>
+                      </div>
+                      <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="text-white"
+                        >
+                          <path d="m9 18 6-6-6-6" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="absolute w-full left-0 top-25 flex items-center justify-between">
+                  <div className="text-primary font-medium text-[160px] leading-120">
+                    ELITE
+                  </div>
+                  <div className="text-primary font-medium text-[160px] leading-120">
+                    TEAM
                   </div>
                 </div>
               </div>
