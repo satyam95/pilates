@@ -802,39 +802,378 @@ export default function Home() {
                     <div className="h-[2px] w-full bg-primary"></div>
                   </div>
                   <div className="flex items-center justify-center gap-3">
-                      <div className="w-10 h-10 rounded-full border border-black flex items-center justify-center">
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="text-black"
-                        >
-                          <path d="m15 18-6-6 6-6" />
-                        </svg>
+                    <div className="w-10 h-10 rounded-full border border-black flex items-center justify-center">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="text-black"
+                      >
+                        <path d="m15 18-6-6 6-6" />
+                      </svg>
+                    </div>
+                    <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="text-white"
+                      >
+                        <path d="m9 18 6-6-6-6" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="py-15">
+          <div className="container mx-auto">
+            <div className="bg-primary py-10 px-12 rounded-2xl">
+              <div className="space-y-12">
+                <div className="space-y-4">
+                  <div className="text-center text-base leading-150 text-black font-semibold">
+                    — SCHEDULE —
+                  </div>
+                  <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
+                    Find Your Perfect Schedule
+                  </h3>
+                </div>
+                <div className="flex items-center justify-center gap-2">
+                  <div className="text-white text-base font-semibold leading-150 px-6 py-2 rounded-full bg-black">
+                    ALL
+                  </div>
+                  <div className="text-black text-base font-light leading-150 px-6 py-2 rounded-full">
+                    MONDAY
+                  </div>
+                  <div className="text-black text-base font-light leading-150 px-6 py-2 rounded-full">
+                    TUESDAY
+                  </div>
+                  <div className="text-black text-base font-light leading-150 px-6 py-2 rounded-full">
+                    WEDNESDAY
+                  </div>
+                  <div className="text-black text-base font-light leading-150 px-6 py-2 rounded-full">
+                    THURSDAY
+                  </div>
+                  <div className="text-black text-base font-light leading-150 px-6 py-2 rounded-full">
+                    FRIDAY
+                  </div>
+                  <div className="text-black text-base font-light leading-150 px-6 py-2 rounded-full">
+                    SATURDAY
+                  </div>
+                  <div className="text-black text-base font-light leading-150 px-6 py-2 rounded-full">
+                    SUNDAY
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <div className="text-black text-center text-base font-semibold leading-150 py-2 rounded-t-lg bg-white/70">
+                      MONDAY
+                    </div>
+                    <div className="space-y-0">
+                      <div className="flex items-center justify-between px-2 py-4">
+                        <div className="w-[8%] text-black text-base font-light leading-150">
+                          01
+                        </div>
+                        <div className="w-[22%] text-black text-base font-semibold leading-150">
+                          06:00 AM - 06:50 AM
+                        </div>
+                        <div className="w-[16%] text-black text-base font-light leading-150">
+                          50 Minutes
+                        </div>
+                        <div className="w-[18%] text-black text-base font-light leading-150">
+                          Carl White
+                        </div>
+                        <div className="w-[20%] text-black text-base font-semibold leading-150">
+                          Mat Pilates
+                        </div>
+                        <div className="w-[12%] text-black text-base font-light leading-150">
+                          Studio B
+                        </div>
+                        <div className="w-[4%] flex justify-end">
+                          <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="text-white"
+                            >
+                              <path d="M7 7h10v10" />
+                              <path d="M7 17 17 7" />
+                            </svg>
+                          </div>
+                        </div>
                       </div>
-                      <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="text-white"
-                        >
-                          <path d="m9 18 6-6-6-6" />
-                        </svg>
+                      <div className="flex items-center justify-between px-2 py-4">
+                        <div className="w-[8%] text-black text-base font-light leading-150">
+                          02
+                        </div>
+                        <div className="w-[22%] text-black text-base font-semibold leading-150">
+                          08:00 AM - 08:45 AM
+                        </div>
+                        <div className="w-[16%] text-black text-base font-light leading-150">
+                          45 Minutes
+                        </div>
+                        <div className="w-[18%] text-black text-base font-light leading-150">
+                          Andrea Hartman
+                        </div>
+                        <div className="w-[20%] text-black text-base font-semibold leading-150">
+                          Evening Relaxation Pilates
+                        </div>
+                        <div className="w-[12%] text-black text-base font-light leading-150">
+                          Studio A
+                        </div>
+                        <div className="w-[4%] flex justify-end">
+                          <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="text-white"
+                            >
+                              <path d="M7 7h10v10" />
+                              <path d="M7 17 17 7" />
+                            </svg>
+                          </div>
+                        </div>
                       </div>
                     </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="text-black text-center text-base font-semibold leading-150 py-2 rounded-t-lg bg-white/70">
+                      TUESDAY
+                    </div>
+                    <div className="space-y-0">
+                      <div className="flex items-center justify-between px-2 py-4">
+                        <div className="w-[8%] text-black text-base font-light leading-150">
+                          01
+                        </div>
+                        <div className="w-[22%] text-black text-base font-semibold leading-150">
+                          05:30 AM - 06:15 AM
+                        </div>
+                        <div className="w-[16%] text-black text-base font-light leading-150">
+                          45 Minutes
+                        </div>
+                        <div className="w-[18%] text-black text-base font-light leading-150">
+                          Lena Chen
+                        </div>
+                        <div className="w-[20%] text-black text-base font-semibold leading-150">
+                          Prenatal Pilates
+                        </div>
+                        <div className="w-[12%] text-black text-base font-light leading-150">
+                          Studio A
+                        </div>
+                        <div className="w-[4%] flex justify-end">
+                          <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="text-white"
+                            >
+                              <path d="M7 7h10v10" />
+                              <path d="M7 17 17 7" />
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between px-2 py-4">
+                        <div className="w-[8%] text-black text-base font-light leading-150">
+                          02
+                        </div>
+                        <div className="w-[22%] text-black text-base font-semibold leading-150">
+                          07:30 AM - 08:30 AM
+                        </div>
+                        <div className="w-[16%] text-black text-base font-light leading-150">
+                          60 Minutes
+                        </div>
+                        <div className="w-[18%] text-black text-base font-light leading-150">
+                          Graham Brooks
+                        </div>
+                        <div className="w-[20%] text-black text-base font-semibold leading-150">
+                          Reformer Pilates
+                        </div>
+                        <div className="w-[12%] text-black text-base font-light leading-150">
+                          Studio C
+                        </div>
+                        <div className="w-[4%] flex justify-end">
+                          <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="text-white"
+                            >
+                              <path d="M7 7h10v10" />
+                              <path d="M7 17 17 7" />
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="text-black text-center text-base font-semibold leading-150 py-2 rounded-t-lg bg-white/70">
+                      WEDNESDAY
+                    </div>
+                    <div className="space-y-0">
+                      <div className="flex items-center justify-between px-2 py-4">
+                        <div className="w-[8%] text-black text-base font-light leading-150">
+                          01
+                        </div>
+                        <div className="w-[22%] text-black text-base font-semibold leading-150">
+                          07:00 AM - 07:50 AM
+                        </div>
+                        <div className="w-[16%] text-black text-base font-light leading-150">
+                          50 Minutes
+                        </div>
+                        <div className="w-[18%] text-black text-base font-light leading-150">
+                          Clara Jensen
+                        </div>
+                        <div className="w-[20%] text-black text-base font-semibold leading-150">
+                          Gentle Flow Pilates
+                        </div>
+                        <div className="w-[12%] text-black text-base font-light leading-150">
+                          Studio C
+                        </div>
+                        <div className="w-[4%] flex justify-end">
+                          <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="text-white"
+                            >
+                              <path d="M7 7h10v10" />
+                              <path d="M7 17 17 7" />
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between px-2 py-4">
+                        <div className="w-[8%] text-black text-base font-light leading-150">
+                          02
+                        </div>
+                        <div className="w-[22%] text-black text-base font-semibold leading-150">
+                          09:00 AM - 09:45 AM
+                        </div>
+                        <div className="w-[16%] text-black text-base font-light leading-150">
+                          45 Minutes
+                        </div>
+                        <div className="w-[18%] text-black text-base font-light leading-150">
+                          Daniel Reyes
+                        </div>
+                        <div className="w-[20%] text-black text-base font-semibold leading-150">
+                          Power Pilates
+                        </div>
+                        <div className="w-[12%] text-black text-base font-light leading-150">
+                          Studio A
+                        </div>
+                        <div className="w-[4%] flex justify-end">
+                          <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="text-white"
+                            >
+                              <path d="M7 7h10v10" />
+                              <path d="M7 17 17 7" />
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between gap-6">
+                  <div className="flex-1 flex items-center">
+                    <div className="h-[2px] w-full bg-black"></div>
+                    <div className="h-[2px] w-full bg-white/70"></div>
+                  </div>
+                  <div className="flex items-center justify-center gap-3">
+                    <div className="w-10 h-10 rounded-full border border-black flex items-center justify-center">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="text-black"
+                      >
+                        <path d="m15 18-6-6 6-6" />
+                      </svg>
+                    </div>
+                    <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="text-white"
+                      >
+                        <path d="m9 18 6-6-6-6" />
+                      </svg>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
