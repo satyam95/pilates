@@ -58,7 +58,7 @@ export default function Home() {
             <div className="space-y-12">
               <div className="space-y-12">
                 <div className="space-y-4">
-                  <h2 className="text-center text-[64px] leading-120 text-120 tracking-[-2%] italic">
+                  <h2 className="text-center text-[64px] leading-120 tracking-[-2%] italic">
                     Stronger Core, Stronger You
                   </h2>
                   <p className="text-center font-light text-base leading-150 text-black max-w-155 mx-auto">
@@ -477,6 +477,65 @@ export default function Home() {
                   </div>
                   <div className="text-primary font-medium text-[160px] leading-120">
                     TEAM
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="py-15">
+          <div className="container mx-auto">
+            <div className="aspect-video bg-gray-200 w-full rounded-2xl p-10">
+              <div className="flex flex-col justify-between h-full">
+                <div className="space-y-20">
+                  <h3 className="max-w-162 text-[54px] leading-130 text-white tracking-[-2%]">
+                    Move with Strength and Graceful Serenity
+                  </h3>
+                  <div className="text-base leading-150 text-white font-semibold">
+                    — MINDFUL MOVEMENT JOURNEY —
+                  </div>
+                </div>
+                <div className="flex items-center justify-between">
+                  <p className="max-w-96 text-base leading-150 text-white font-light">
+                    Flow through each exercise to build core strength,
+                    flexibility, and find inner balance.
+                  </p>
+                  <div className="flex items-center gap-4">
+                    <div className="bg-white px-6 py-4 rounded-full text-black text-base leading-150 font-semibold flex items-center justify-center gap-4">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="text-black"
+                      >
+                        <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+                      </svg>
+                      WATCH VIDEO
+                    </div>
+                    <div className="h-14 w-14 rounded-full border border-white flex items-center justify-center">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="text-white"
+                      >
+                        <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+                        <path d="M16 9a5 5 0 0 1 0 6" />
+                        <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+                      </svg>
+                    </div>
                   </div>
                 </div>
               </div>
