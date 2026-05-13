@@ -1339,6 +1339,221 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <section className="py-15">
+          <div className="container mx-auto">
+            <div className="space-y-20">
+              <div className="space-y-4">
+                <div className="text-base leading-150 text-black font-semibold">
+                  — TESTIMONIALS —
+                </div>
+                <h3 className="text-[54px] leading-130 text-black tracking-[-2%]">
+                  Voices of Our Pilates Community
+                </h3>
+              </div>
+              <div className="flex w-full items-stretch items-start gap-45">
+                <div className="w-66 flex flex-col justify-end">
+                  <div className="space-y-4">
+                    <h2 className="text-[64px] leading-120 tracking-[-2%]">
+                      120+
+                    </h2>
+                    <div className="inline-flex px-5 py-2 bg-primary rounded-full text-black text-base leading-150 font-light">Empowered pilates members</div>
+                  </div>
+                </div>
+                <div className="flex-1">
+                  <div className="space-y-10">
+                    <div className="flex items-start gap-10">
+                      <div className="w-40 h-40 bg-gray-200 rounded-lg"></div>
+                      <div className="flex-1 border-t border-grey pt-6">
+                        <div className="space-y-6">
+                          <div className="flex items-center gap-2">
+                            <Image
+                              src="/star.png"
+                              alt="star icon"
+                              width={21}
+                              height={21}
+                            />
+                            <Image
+                              src="/star.png"
+                              alt="star icon"
+                              width={21}
+                              height={21}
+                            />
+                            <Image
+                              src="/star.png"
+                              alt="star icon"
+                              width={21}
+                              height={21}
+                            />
+                            <Image
+                              src="/star.png"
+                              alt="star icon"
+                              width={21}
+                              height={21}
+                            />
+                            <Image
+                              src="/star.png"
+                              alt="star icon"
+                              width={21}
+                              height={21}
+                            />
+                          </div>
+                          <div className="space-y-4">
+                            <h5 className="text-black text-lg leading-140 font-semibold">
+                              Amber Flinch
+                            </h5>
+                            <p className="text-grey text-base leading-150 font-light">
+                              Alluna helped me regain strength after pregnancy.
+                              I feel healthier every day. The instructors are
+                              patient and truly understand each member’s needs.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-10">
+                      <div className="w-40 h-40 bg-gray-200 rounded-lg"></div>
+                      <div className="flex-1 border-t border-grey pt-6">
+                        <div className="space-y-6">
+                          <div className="flex items-center gap-2">
+                            <Image
+                              src="/star.png"
+                              alt="star icon"
+                              width={21}
+                              height={21}
+                            />
+                            <Image
+                              src="/star.png"
+                              alt="star icon"
+                              width={21}
+                              height={21}
+                            />
+                            <Image
+                              src="/star.png"
+                              alt="star icon"
+                              width={21}
+                              height={21}
+                            />
+                            <Image
+                              src="/star.png"
+                              alt="star icon"
+                              width={21}
+                              height={21}
+                            />
+                            <Image
+                              src="/star.png"
+                              alt="star icon"
+                              width={21}
+                              height={21}
+                            />
+                          </div>
+                          <div className="space-y-4">
+                            <h5 className="text-black text-lg leading-140 font-semibold">
+                              Betrand Lee
+                            </h5>
+                            <p className="text-grey text-base leading-150 font-light">
+                              As an athlete, pilates improved my flexibility and
+                              reduced injuries. I feel stronger, more balanced,
+                              and ready to perform at my best.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-10">
+                      <div className="w-40 h-40 bg-gray-200 rounded-lg"></div>
+                      <div className="flex-1 border-t border-grey pt-6">
+                        <div className="space-y-6">
+                          <div className="flex items-center gap-2">
+                            <Image
+                              src="/star.png"
+                              alt="star icon"
+                              width={21}
+                              height={21}
+                            />
+                            <Image
+                              src="/star.png"
+                              alt="star icon"
+                              width={21}
+                              height={21}
+                            />
+                            <Image
+                              src="/star.png"
+                              alt="star icon"
+                              width={21}
+                              height={21}
+                            />
+                            <Image
+                              src="/star.png"
+                              alt="star icon"
+                              width={21}
+                              height={21}
+                            />
+                            <Image
+                              src="/star.png"
+                              alt="star icon"
+                              width={21}
+                              height={21}
+                            />
+                          </div>
+                          <div className="space-y-4">
+                            <h5 className="text-black text-lg leading-140 font-semibold">
+                              Clara Simmons
+                            </h5>
+                            <p className="text-grey text-base leading-150 font-light">
+                              I love the relaxing atmosphere and supportive
+                              instructors at Alluna. Every class feels like a
+                              personal retreat from my busy schedule. F{" "}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between gap-6">
+                      <div className="flex-1 flex items-center">
+                        <div className="h-[2px] w-full bg-black"></div>
+                        <div className="h-[2px] w-full bg-primary"></div>
+                      </div>
+                      <div className="flex items-center justify-center gap-3">
+                        <div className="w-10 h-10 rounded-full border border-black flex items-center justify-center">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="text-black"
+                          >
+                            <path d="m15 18-6-6 6-6" />
+                          </svg>
+                        </div>
+                        <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="text-white"
+                          >
+                            <path d="m9 18 6-6-6-6" />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </>
   );
