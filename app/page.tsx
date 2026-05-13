@@ -1874,6 +1874,154 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <section className="pt-15 pb-30">
+          <div className="container mx-auto">
+            <div className="space-y-20">
+              <div className="space-y-4">
+                <div className="text-center text-base leading-150 text-black font-semibold">
+                  — FREQUENTLY ASKED QUESTIONS —
+                </div>
+                <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
+                  Quick Answers for Curious Minds
+                </h3>
+              </div>
+              <div className="max-w-200 mx-auto space-y-12">
+                <div className="space-y-0">
+                  <div className="flex items-center justify-between gap-10 border-b border-grey/50 py-8">
+                    <div className="w-5 text-lg leading-140 text-black font-semibold">
+                      01
+                    </div>
+                    <div className="flex-1 text-lg leading-140 text-black font-semibold">
+                      Do I need prior experience to join?
+                    </div>
+                    <div className="w-6">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="text-grey"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-10 border-b border-grey/50 py-8">
+                    <div className="w-5 text-lg leading-140 text-black font-semibold">
+                      02
+                    </div>
+                    <div className="flex-1 text-lg leading-140 text-black font-semibold">
+                      What should I bring to class?
+                    </div>
+                    <div className="w-6">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="text-grey"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-10 border-b border-grey/50 py-8">
+                    <div className="w-5 text-lg leading-140 text-black font-semibold">
+                      03
+                    </div>
+                    <div className="flex-1 text-lg leading-140 text-black font-semibold">
+                      Is online booking available?
+                    </div>
+                    <div className="w-6">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="text-grey"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-10 border-b border-grey/50 py-8">
+                    <div className="w-5 text-lg leading-140 text-black font-semibold">
+                      04
+                    </div>
+                    <div className="flex-1 text-lg leading-140 text-black font-semibold">
+                      Can I switch membership plans?
+                    </div>
+                    <div className="w-6">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="text-grey"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-10 border-b border-grey/50 py-8">
+                    <div className="w-5 text-lg leading-140 text-black font-semibold">
+                      05
+                    </div>
+                    <div className="flex-1 text-lg leading-140 text-black font-semibold">
+                      Are classes suitable during pregnancy?
+                    </div>
+                    <div className="w-6">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="text-grey"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                <div className="space-y-6">
+                  <div className="text-center text-center text-lg font-semibold leading-140">
+                    Questions? We're Here to Help.
+                  </div>
+                  <div className="flex items-center justify-center">
+                    <div className="bg-black px-20 py-4 rounded-full text-white text-base leading-150 font-semibold">
+                      LET US KNOW
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </>
   );
