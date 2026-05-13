@@ -542,6 +542,304 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <section className="py-15">
+          <div className="container mx-auto">
+            <div className="space-y-20">
+              <div className="flex items-end justify-between">
+                <div className="space-y-4">
+                  <div className="text-base leading-150 text-black font-semibold">
+                    — CLASSES —
+                  </div>
+                  <h3 className="text-[54px] leading-130 text-black tracking-[-2%]">
+                    Find Your Perfect Class
+                  </h3>
+                </div>
+                <p className="mb-2 max-w-100 font-light text-grey text-base leading-150">
+                  From beginner-friendly sessions to advanced pilates, find the
+                  class that suits you best.
+                </p>
+              </div>
+              <div className="space-y-12">
+                <div className="grid grid-cols-3 gap-4">
+                  <div className="p-4 rounded-2xl">
+                    <div className="space-y-2">
+                      <div className="w-full h-75 bg-gray-200 rounded-lg"></div>
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <div className="text-sm leading-150 text-black font-light flex items-center gap-2">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="text-black"
+                            >
+                              <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+                              <rect x="15" y="5" width="4" height="12" rx="1" />
+                              <rect x="7" y="8" width="4" height="9" rx="1" />
+                            </svg>
+                            Beginner
+                          </div>
+                          <div className="text-sm leading-150 text-black font-light flex items-center gap-2">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="text-black"
+                            >
+                              <circle cx="12" cy="13" r="8" />
+                              <path d="M12 9v4l2 2" />
+                              <path d="M5 3 2 6" />
+                              <path d="m22 6-3-3" />
+                              <path d="M6.38 18.7 4 21" />
+                              <path d="M17.64 18.67 20 21" />
+                            </svg>
+                            45 min
+                          </div>
+                          <div className="text-sm leading-150 text-black font-light flex items-center gap-2">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="text-black"
+                            >
+                              <circle cx="12" cy="12" r="10" />
+                              <circle cx="12" cy="12" r="6" />
+                              <circle cx="12" cy="12" r="2" />
+                            </svg>
+                            Core Strength & Breathing
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <h4 className="text-black text-2xl leading-140 font-semibold">
+                            Mat Pilates
+                          </h4>
+                          <p className="text-grey text-base leading-150 font-light">
+                            Gentle mat exercises focused on core activation and
+                            controlled breathing.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-4 bg-black rounded-2xl">
+                    <div className="space-y-2">
+                      <div className="w-full h-75 bg-gray-100 rounded-lg"></div>
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <div className="text-sm leading-150 text-white font-light flex items-center gap-2">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="text-white"
+                            >
+                              <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+                              <rect x="15" y="5" width="4" height="12" rx="1" />
+                              <rect x="7" y="8" width="4" height="9" rx="1" />
+                            </svg>
+                            Intermediate
+                          </div>
+                          <div className="text-sm leading-150 text-white font-light flex items-center gap-2">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="text-white"
+                            >
+                              <circle cx="12" cy="13" r="8" />
+                              <path d="M12 9v4l2 2" />
+                              <path d="M5 3 2 6" />
+                              <path d="m22 6-3-3" />
+                              <path d="M6.38 18.7 4 21" />
+                              <path d="M17.64 18.67 20 21" />
+                            </svg>
+                            60 min
+                          </div>
+                          <div className="text-sm leading-150 text-white font-light flex items-center gap-2">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="text-white"
+                            >
+                              <circle cx="12" cy="12" r="10" />
+                              <circle cx="12" cy="12" r="6" />
+                              <circle cx="12" cy="12" r="2" />
+                            </svg>
+                            Strength & Posture
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <h4 className="text-white text-2xl leading-140 font-semibold">
+                            Reformer Pilates
+                          </h4>
+                          <p className="text-primary text-base leading-150 font-light">
+                            Equipment-based training designed to tone muscles
+                            and improve posture.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-4 rounded-2xl">
+                    <div className="space-y-2">
+                      <div className="w-full h-75 bg-gray-200 rounded-lg"></div>
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <div className="text-sm leading-150 text-black font-light flex items-center gap-2">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="text-black"
+                            >
+                              <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+                              <rect x="15" y="5" width="4" height="12" rx="1" />
+                              <rect x="7" y="8" width="4" height="9" rx="1" />
+                            </svg>
+                            Advanced
+                          </div>
+                          <div className="text-sm leading-150 text-black font-light flex items-center gap-2">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="text-black"
+                            >
+                              <circle cx="12" cy="13" r="8" />
+                              <path d="M12 9v4l2 2" />
+                              <path d="M5 3 2 6" />
+                              <path d="m22 6-3-3" />
+                              <path d="M6.38 18.7 4 21" />
+                              <path d="M17.64 18.67 20 21" />
+                            </svg>
+                            60 min
+                          </div>
+                          <div className="text-sm leading-150 text-black font-light flex items-center gap-2">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="text-black"
+                            >
+                              <circle cx="12" cy="12" r="10" />
+                              <circle cx="12" cy="12" r="6" />
+                              <circle cx="12" cy="12" r="2" />
+                            </svg>
+                            Peak Performance
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <h4 className="text-black text-2xl leading-140 font-semibold">
+                            Pilates for Athletes
+                          </h4>
+                          <p className="text-grey text-base leading-150 font-light">
+                            Performance-driven sessions targeting strength,
+                            balance, and endurance.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between gap-6">
+                  <div className="flex-1 flex items-center">
+                    <div className="h-[2px] w-full bg-black"></div>
+                    <div className="h-[2px] w-full bg-primary"></div>
+                  </div>
+                  <div className="flex items-center justify-center gap-3">
+                      <div className="w-10 h-10 rounded-full border border-black flex items-center justify-center">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="text-black"
+                        >
+                          <path d="m15 18-6-6 6-6" />
+                        </svg>
+                      </div>
+                      <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="text-white"
+                        >
+                          <path d="m9 18 6-6-6-6" />
+                        </svg>
+                      </div>
+                    </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </>
   );
