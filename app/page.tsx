@@ -21,9 +21,70 @@ const testimonials = [
   },
 ];
 
+const classSlides = [
+  {
+    title: "Mat Pilates",
+    image: "/images/class_1.jpg",
+    level: "Beginner",
+    duration: "45 min",
+    focus: "Core Strength & Breathing",
+    description:
+      "Gentle mat exercises focused on core activation and controlled breathing.",
+  },
+  {
+    title: "Reformer Pilates",
+    image: "/images/class_2.jpg",
+    level: "Intermediate",
+    duration: "60 min",
+    focus: "Strength & Posture",
+    description:
+      "Equipment-based training designed to tone muscles and improve posture.",
+  },
+  {
+    title: "Pilates for Athletes",
+    image: "/images/class_3.jpg",
+    level: "Advanced",
+    duration: "60 min",
+    focus: "Peak Performance",
+    description:
+      "Performance-driven sessions targeting strength, balance, and endurance.",
+  },
+  {
+    title: "Prenatal Pilates",
+    image: "/images/class_1.jpg",
+    level: "Beginner",
+    duration: "45 min",
+    focus: "Mobility",
+    description: "Safe and effective exercises for expecting mothers.",
+  },
+  {
+    title: "Power Pilates",
+    image: "/images/class_2.jpg",
+    level: "Advanced",
+    duration: "60 min",
+    focus: "Full Body",
+    description: "High-intensity Pilates for strength and endurance.",
+  },
+];
+
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
   const [current, setCurrent] = useState(0);
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const visibleCount = 3;
+
+  const classNextSlide = () => {
+    if (currentSlide < classSlides.length - visibleCount) {
+      setCurrentSlide((prev) => prev + 1);
+    }
+  };
+
+  const classPrevSlide = () => {
+    if (currentSlide > 0) {
+      setCurrentSlide((prev) => prev - 1);
+    }
+  };
 
   const prevSlide = () => {
     setCurrent((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
@@ -38,6 +99,11 @@ export default function Home() {
     testimonials[(current + 1) % testimonials.length],
     testimonials[(current + 2) % testimonials.length],
   ];
+
+  const visibleClasses = classSlides.slice(
+    currentSlide,
+    currentSlide + visibleCount,
+  );
 
   useEffect(() => {
     const handleScroll = () => {
@@ -644,7 +710,7 @@ export default function Home() {
               </div>
               <div className="space-y-12">
                 <div className="grid grid-cols-3 gap-4">
-                  <div className="p-4 rounded-2xl">
+                  {/* <div className="p-4 rounded-2xl">
                     <div className="space-y-2">
                       <div className="w-full h-75 bg-gray-200 rounded-lg relative overflow-hidden">
                         <Image
@@ -901,15 +967,121 @@ export default function Home() {
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </div> */}
+                  {visibleClasses.map((item) => (
+                    <div
+                      key={item.title}
+                      className="group p-4 rounded-2xl transition-colors duration-300 hover:bg-black"
+                    >
+                      <div className="space-y-2">
+                        <div className="w-full h-75 bg-gray-200 rounded-lg relative overflow-hidden">
+                          <Image
+                            src={item.image}
+                            alt={item.title}
+                            fill
+                            priority
+                            className="object-cover"
+                          />
+                        </div>
+                        <div className="space-y-4">
+                          <div className="flex items-center justify-between">
+                            <div className="text-sm leading-150 text-black group-hover:text-white font-light flex items-center gap-2">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="text-black transition-colors duration-300 group-hover:text-white"
+                              >
+                                <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+                                <rect
+                                  x="15"
+                                  y="5"
+                                  width="4"
+                                  height="12"
+                                  rx="1"
+                                />
+                                <rect x="7" y="8" width="4" height="9" rx="1" />
+                              </svg>
+                              {item.level}
+                            </div>
+                            <div className="text-sm leading-150 text-black group-hover:text-white font-light flex items-center gap-2">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="text-black transition-colors duration-300 group-hover:text-white"
+                              >
+                                <circle cx="12" cy="13" r="8" />
+                                <path d="M12 9v4l2 2" />
+                                <path d="M5 3 2 6" />
+                                <path d="m22 6-3-3" />
+                                <path d="M6.38 18.7 4 21" />
+                                <path d="M17.64 18.67 20 21" />
+                              </svg>
+                              {item.duration}
+                            </div>
+                            <div className="text-sm leading-150 text-black group-hover:text-white font-light flex items-center gap-2">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="text-black transition-colors duration-300 group-hover:text-white"
+                              >
+                                <circle cx="12" cy="12" r="10" />
+                                <circle cx="12" cy="12" r="6" />
+                                <circle cx="12" cy="12" r="2" />
+                              </svg>
+                              {item.focus}
+                            </div>
+                          </div>
+                          <div className="space-y-2">
+                            <h4 className="text-black group-hover:text-white text-2xl leading-140 font-semibold transition-colors duration-300">
+                              {item.title}
+                            </h4>
+                            <p className="text-grey group-hover:text-primary text-base leading-150 font-light transition-colors duration-300">
+                              {item.description}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
                 <div className="flex items-center justify-between gap-6">
-                  <div className="flex-1 flex items-center">
-                    <div className="h-[2px] w-full bg-black"></div>
-                    <div className="h-[2px] w-full bg-primary"></div>
+                  <div className="flex-1 h-[2px] bg-primary rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-black transition-all duration-500"
+                      style={{
+                        width: `${
+                          ((currentSlide + visibleCount) / classSlides.length) *
+                          100
+                        }%`,
+                      }}
+                    />
                   </div>
                   <div className="flex items-center justify-center gap-3">
-                    <div className="w-10 h-10 rounded-full border border-black flex items-center justify-center">
+                    <div
+                      onClick={classPrevSlide}
+                      className="w-10 h-10 rounded-full border border-black flex items-center justify-center"
+                    >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
@@ -925,7 +1097,10 @@ export default function Home() {
                         <path d="m15 18-6-6 6-6" />
                       </svg>
                     </div>
-                    <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
+                    <div
+                      onClick={classNextSlide}
+                      className="w-10 h-10 rounded-full bg-black flex items-center justify-center"
+                    >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
