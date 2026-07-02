@@ -3,7 +3,7 @@ import Image from "next/image";
 export default function Home() {
   return (
     <>
-      <header>
+      <header className="sticky top-0 z-50 bg-transparent">
         <div className="container mx-auto">
           <div className="flex items-center justify-between py-4">
             <Image src="/logo.png" alt="logo" width={168} height={32} />
@@ -53,8 +53,16 @@ export default function Home() {
         </div>
       </header>
       <main>
-        <section className="pt-16 pb-50">
-          <div className="container mx-auto">
+        <section className="relative -mt-20 pt-[calc(4rem+5rem)] pb-50 overflow-hidden">
+          <Image
+            src="/images/hero.jpg"
+            alt="hero image"
+            fill
+            priority
+            className="object-cover -z-20"
+          />
+          <div className="absolute inset-0 bg-black/20 -z-10" />
+          <div className="container relative z-10 mx-auto">
             <div className="space-y-12">
               <div className="space-y-12">
                 <div className="space-y-4">
@@ -122,9 +130,33 @@ export default function Home() {
                 </div>
                 <div className="space-y-4">
                   <div className="inline-flex">
-                    <div className="w-10 h-10 rounded-full bg-gray-200" />
-                    <div className="-ml-2.5 w-10 h-10 rounded-full bg-gray-200" />
-                    <div className="-ml-2.5 w-10 h-10 rounded-full bg-gray-200" />
+                    <div className="relative overflow-hidden w-10 h-10 rounded-full bg-gray-200">
+                      <Image
+                        src="/images/avatar_1.jpg"
+                        alt="avatar_1"
+                        fill
+                        priority
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="relative overflow-hidden -ml-2.5 w-10 h-10 rounded-full bg-gray-200">
+                      <Image
+                        src="/images/avatar_2.jpg"
+                        alt="avatar_2"
+                        fill
+                        priority
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="relative overflow-hidden -ml-2.5 w-10 h-10 rounded-full bg-gray-200">
+                      <Image
+                        src="/images/avatar_3.jpg"
+                        alt="avatar_3"
+                        fill
+                        priority
+                        className="object-cover"
+                      />
+                    </div>
                   </div>
                   <div className="flex items-end gap-2">
                     <div className="text-[32px] leading-140 text-black">
@@ -227,7 +259,15 @@ export default function Home() {
               </div>
               <div className="flex gap-10">
                 <div className="w-[520px]">
-                  <div className="h-full w-full bg-gray-50 rounded-xl" />
+                  <div className="relative overflow-hidden h-full w-full bg-gray-50 rounded-xl">
+                    <Image
+                      src="/images/value.jpg"
+                      alt="value_hero"
+                      fill
+                      priority
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
                 <div className="flex-1">
                   <div className="grid grid-cols-2 gap-x-10">
@@ -341,8 +381,14 @@ export default function Home() {
                 <div className="max-w-114 mx-auto">
                   <div className="space-y-12">
                     <div className="relative w-fit mx-auto">
-                      <div className="absolute inset-0 -rotate-[16deg] z-0 bg-gray-100 p-6 rounded-2xl h-100 w-89 mx-auto">
-                        <div className="flex flex-col justify-between h-full">
+                      <div className="absolute inset-0 -rotate-[16deg] z-0 bg-gray-100 p-6 rounded-2xl h-100 w-89 mx-auto rounded-2xl overflow-hidden">
+                        <Image
+                          src="/images/testimonial_3.jpg"
+                          alt="Graham Brooks"
+                          fill
+                          className="object-cover"
+                        />
+                        <div className="relative z-10 flex flex-col justify-between h-full">
                           <div className="flex justify-end">
                             <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
                               <svg
@@ -372,8 +418,14 @@ export default function Home() {
                           </div>
                         </div>
                       </div>
-                      <div className="absolute inset-0 -rotate-[8deg] z-10 bg-gray-200 p-6 rounded-2xl h-100 w-89 mx-auto">
-                        <div className="flex flex-col justify-between h-full">
+                      <div className="absolute inset-0 -rotate-[8deg] z-10 bg-gray-200 p-6 rounded-2xl h-100 w-89 mx-auto rounded-2xl overflow-hidden">
+                        <Image
+                          src="/images/testimonial_2.jpg"
+                          alt="Graham Brooks"
+                          fill
+                          className="object-cover"
+                        />
+                        <div className="relative z-10 flex flex-col justify-between h-full">
                           <div className="flex justify-end">
                             <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
                               <svg
@@ -403,8 +455,14 @@ export default function Home() {
                           </div>
                         </div>
                       </div>
-                      <div className="relative z-20 bg-gray-300 p-6 rounded-2xl h-100 w-89 mx-auto">
-                        <div className="flex flex-col justify-between h-full">
+                      <div className="relative z-20 bg-gray-300 p-6 rounded-2xl h-100 w-89 mx-auto rounded-2xl overflow-hidden">
+                        <Image
+                          src="/images/testimonial_1.jpg"
+                          alt="Graham Brooks"
+                          fill
+                          className="object-cover"
+                        />
+                        <div className="relative z-10 flex flex-col justify-between h-full">
                           <div className="flex justify-end">
                             <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
                               <svg
@@ -485,8 +543,15 @@ export default function Home() {
         </section>
         <section className="py-15">
           <div className="container mx-auto">
-            <div className="aspect-video bg-gray-200 w-full rounded-2xl p-10">
-              <div className="flex flex-col justify-between h-full">
+            <div className="aspect-video bg-gray-200 w-full rounded-2xl p-10 relative overflow-hidden">
+              <Image
+                src="/images/video-bg.jpg"
+                alt="value_hero"
+                fill
+                priority
+                className="object-cover"
+              />
+              <div className="relative z-10 flex flex-col justify-between h-full">
                 <div className="space-y-20">
                   <h3 className="max-w-162 text-[54px] leading-130 text-white tracking-[-2%]">
                     Move with Strength and Graceful Serenity
@@ -563,7 +628,15 @@ export default function Home() {
                 <div className="grid grid-cols-3 gap-4">
                   <div className="p-4 rounded-2xl">
                     <div className="space-y-2">
-                      <div className="w-full h-75 bg-gray-200 rounded-lg"></div>
+                      <div className="w-full h-75 bg-gray-200 rounded-lg relative overflow-hidden">
+                        <Image
+                          src="/images/class_1.jpg"
+                          alt="value_hero"
+                          fill
+                          priority
+                          className="object-cover"
+                        />
+                      </div>
                       <div className="space-y-4">
                         <div className="flex items-center justify-between">
                           <div className="text-sm leading-150 text-black font-light flex items-center gap-2">
@@ -641,7 +714,15 @@ export default function Home() {
                   </div>
                   <div className="p-4 bg-black rounded-2xl">
                     <div className="space-y-2">
-                      <div className="w-full h-75 bg-gray-100 rounded-lg"></div>
+                      <div className="w-full h-75 bg-gray-100 rounded-lg relative overflow-hidden">
+                        <Image
+                          src="/images/class_2.jpg"
+                          alt="value_hero"
+                          fill
+                          priority
+                          className="object-cover"
+                        />
+                      </div>
                       <div className="space-y-4">
                         <div className="flex items-center justify-between">
                           <div className="text-sm leading-150 text-white font-light flex items-center gap-2">
@@ -719,7 +800,15 @@ export default function Home() {
                   </div>
                   <div className="p-4 rounded-2xl">
                     <div className="space-y-2">
-                      <div className="w-full h-75 bg-gray-200 rounded-lg"></div>
+                      <div className="w-full h-75 bg-gray-200 rounded-lg relative overflow-hidden">
+                        <Image
+                          src="/images/class_3.jpg"
+                          alt="value_hero"
+                          fill
+                          priority
+                          className="object-cover"
+                        />
+                      </div>
                       <div className="space-y-4">
                         <div className="flex items-center justify-between">
                           <div className="text-sm leading-150 text-black font-light flex items-center gap-2">
@@ -1181,8 +1270,15 @@ export default function Home() {
         </section>
         <section className="py-15">
           <div className="container mx-auto">
-            <div className="bg-gray-200 p-10 rounded-2xl">
-              <div className="flex w-full items-stretch items-start gap-10">
+            <div className="bg-gray-200 p-10 rounded-2xl relative overflow-hidden">
+              <Image
+                src="/images/form-bg.jpg"
+                alt="value_hero"
+                fill
+                priority
+                className="object-cover"
+              />
+              <div className="relative z-10 flex w-full items-stretch items-start gap-10">
                 <div className="w-1/2 flex flex-col justify-between">
                   <div className="space-y-4">
                     <div className="text-base leading-150 text-black font-semibold">
@@ -1364,7 +1460,15 @@ export default function Home() {
                 <div className="flex-1">
                   <div className="space-y-10">
                     <div className="flex items-start gap-10">
-                      <div className="w-40 h-40 bg-gray-200 rounded-lg"></div>
+                      <div className="w-40 h-40 bg-gray-200 rounded-lg relative overflow-hidden">
+                        <Image
+                          src="/images/client_1.jpg"
+                          alt="value_hero"
+                          fill
+                          priority
+                          className="object-cover"
+                        />
+                      </div>
                       <div className="flex-1 border-t border-grey pt-6">
                         <div className="space-y-6">
                           <div className="flex items-center gap-2">
@@ -1413,7 +1517,15 @@ export default function Home() {
                       </div>
                     </div>
                     <div className="flex items-start gap-10">
-                      <div className="w-40 h-40 bg-gray-200 rounded-lg"></div>
+                      <div className="w-40 h-40 bg-gray-200 rounded-lg relative overflow-hidden">
+                        <Image
+                          src="/images/client_2.jpg"
+                          alt="value_hero"
+                          fill
+                          priority
+                          className="object-cover"
+                        />
+                      </div>
                       <div className="flex-1 border-t border-grey pt-6">
                         <div className="space-y-6">
                           <div className="flex items-center gap-2">
@@ -1462,7 +1574,15 @@ export default function Home() {
                       </div>
                     </div>
                     <div className="flex items-start gap-10">
-                      <div className="w-40 h-40 bg-gray-200 rounded-lg"></div>
+                      <div className="w-40 h-40 bg-gray-200 rounded-lg relative overflow-hidden">
+                        <Image
+                          src="/images/client_3.jpg"
+                          alt="value_hero"
+                          fill
+                          priority
+                          className="object-cover"
+                        />
+                      </div>
                       <div className="flex-1 border-t border-grey pt-6">
                         <div className="space-y-6">
                           <div className="flex items-center gap-2">
@@ -2141,7 +2261,12 @@ export default function Home() {
             <div className="flex items-stretch items-start justify-between">
               <div className="w-100 flex flex-col justify-between">
                 <div className="space-y-6">
-                  <Image src="/logo-white.png" alt="logo" width={215} height={40} />
+                  <Image
+                    src="/logo-white.png"
+                    alt="logo"
+                    width={215}
+                    height={40}
+                  />
                   <div className="text-white text-base leading-150 font-light">
                     Strengthen your body, calm your mind, and embrace mindful
                     movement with our expert-led pilates sessions.
