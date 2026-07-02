@@ -3,8 +3,41 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
+const testimonials = [
+  {
+    image: "/images/testimonial_1.jpg",
+    name: "Graham Brooks",
+    role: "Athletic Conditioning Expert",
+  },
+  {
+    image: "/images/testimonial_2.jpg",
+    name: "Emma Wilson",
+    role: "Fitness Coach",
+  },
+  {
+    image: "/images/testimonial_3.jpg",
+    name: "John Carter",
+    role: "Nutrition Specialist",
+  },
+];
+
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
+  const [current, setCurrent] = useState(0);
+
+  const prevSlide = () => {
+    setCurrent((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
+  };
+
+  const nextSlide = () => {
+    setCurrent((prev) => (prev + 1) % testimonials.length);
+  };
+
+  const cards = [
+    testimonials[current],
+    testimonials[(current + 1) % testimonials.length],
+    testimonials[(current + 2) % testimonials.length],
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -403,121 +436,80 @@ export default function Home() {
               <div className="relative">
                 <div className="max-w-114 mx-auto">
                   <div className="space-y-12">
-                    <div className="relative w-fit mx-auto">
-                      <div className="absolute inset-0 -rotate-[16deg] z-0 bg-gray-100 p-6 rounded-2xl h-100 w-89 mx-auto rounded-2xl overflow-hidden">
-                        <Image
-                          src="/images/testimonial_3.jpg"
-                          alt="Graham Brooks"
-                          fill
-                          className="object-cover"
-                        />
-                        <div className="relative z-10 flex flex-col justify-between h-full">
-                          <div className="flex justify-end">
-                            <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="24"
-                                height="24"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                className="text-white"
-                              >
-                                <path d="M5 12h14" />
-                                <path d="M12 5v14" />
-                              </svg>
+                    <div className="relative h-[400px] w-[356px] mx-auto">
+                      {cards
+                        .slice()
+                        .reverse()
+                        .map((card, index) => {
+                          const styles = [
+                            {
+                              rotate: "-16deg",
+                              z: "z-0",
+                            },
+                            {
+                              rotate: "-8deg",
+                              z: "z-10",
+                            },
+                            {
+                              rotate: "0deg",
+                              z: "z-20",
+                            },
+                          ];
+
+                          const style = styles[index];
+
+                          return (
+                            <div
+                              key={card.image}
+                              className={`absolute inset-0 ${style.z} p-6 rounded-2xl h-100 w-89 overflow-hidden transition-all duration-500`}
+                              style={{
+                                transform: `rotate(${style.rotate})`,
+                              }}
+                            >
+                              <Image
+                                src={card.image}
+                                alt={card.name}
+                                fill
+                                className="object-cover"
+                              />
+
+                              <div className="relative z-10 flex flex-col justify-between h-full">
+                                <div className="flex justify-end">
+                                  <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
+                                    <svg
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      width="24"
+                                      height="24"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      strokeWidth="2"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      className="text-white"
+                                    >
+                                      <path d="M5 12h14" />
+                                      <path d="M12 5v14" />
+                                    </svg>
+                                  </div>
+                                </div>
+
+                                <div>
+                                  <h4 className="text-white text-2xl font-semibold">
+                                    {card.name}
+                                  </h4>
+                                  <p className="text-white">{card.role}</p>
+                                </div>
+                              </div>
                             </div>
-                          </div>
-                          <div className="space-y-2">
-                            <h4 className="text-white text-2xl leading-140 font-semibold">
-                              Graham Brooks
-                            </h4>
-                            <p className="text-white text-sm leading-150 font-light">
-                              Athletic Conditioning Expert
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="absolute inset-0 -rotate-[8deg] z-10 bg-gray-200 p-6 rounded-2xl h-100 w-89 mx-auto rounded-2xl overflow-hidden">
-                        <Image
-                          src="/images/testimonial_2.jpg"
-                          alt="Graham Brooks"
-                          fill
-                          className="object-cover"
-                        />
-                        <div className="relative z-10 flex flex-col justify-between h-full">
-                          <div className="flex justify-end">
-                            <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="24"
-                                height="24"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                className="text-white"
-                              >
-                                <path d="M5 12h14" />
-                                <path d="M12 5v14" />
-                              </svg>
-                            </div>
-                          </div>
-                          <div className="space-y-2">
-                            <h4 className="text-white text-2xl leading-140 font-semibold">
-                              Graham Brooks
-                            </h4>
-                            <p className="text-white text-sm leading-150 font-light">
-                              Athletic Conditioning Expert
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="relative z-20 bg-gray-300 p-6 rounded-2xl h-100 w-89 mx-auto rounded-2xl overflow-hidden">
-                        <Image
-                          src="/images/testimonial_1.jpg"
-                          alt="Graham Brooks"
-                          fill
-                          className="object-cover"
-                        />
-                        <div className="relative z-10 flex flex-col justify-between h-full">
-                          <div className="flex justify-end">
-                            <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="24"
-                                height="24"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                className="text-white"
-                              >
-                                <path d="M5 12h14" />
-                                <path d="M12 5v14" />
-                              </svg>
-                            </div>
-                          </div>
-                          <div className="space-y-2">
-                            <h4 className="text-white text-2xl leading-140 font-semibold">
-                              Graham Brooks
-                            </h4>
-                            <p className="text-white text-sm leading-150 font-light">
-                              Athletic Conditioning Expert
-                            </p>
-                          </div>
-                        </div>
-                      </div>
+                          );
+                        })}
                     </div>
                     <div className="flex items-center justify-center gap-3">
-                      <div className="w-10 h-10 rounded-full border border-black flex items-center justify-center">
+                      <div
+                        onClick={prevSlide}
+                        className="w-10 h-10 rounded-full border border-black flex items-center justify-center"
+                      >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           width="24"
@@ -533,7 +525,10 @@ export default function Home() {
                           <path d="m15 18-6-6 6-6" />
                         </svg>
                       </div>
-                      <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
+                      <div
+                        onClick={nextSlide}
+                        className="w-10 h-10 rounded-full bg-black flex items-center justify-center"
+                      >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           width="24"
