@@ -67,10 +67,176 @@ const classSlides = [
   },
 ];
 
+const weeklySchedule = [
+  {
+    day: "MONDAY",
+    classes: [
+      {
+        id: "01",
+        time: "06:00 AM - 06:50 AM",
+        duration: "50 Minutes",
+        trainer: "Carl White",
+        className: "Mat Pilates",
+        studio: "Studio B",
+      },
+      {
+        id: "02",
+        time: "08:00 AM - 08:45 AM",
+        duration: "45 Minutes",
+        trainer: "Andrea Hartman",
+        className: "Evening Relaxation Pilates",
+        studio: "Studio A",
+      },
+    ],
+  },
+  {
+    day: "TUESDAY",
+    classes: [
+      {
+        id: "01",
+        time: "05:30 AM - 06:15 AM",
+        duration: "45 Minutes",
+        trainer: "Lena Chen",
+        className: "Prenatal Pilates",
+        studio: "Studio A",
+      },
+      {
+        id: "02",
+        time: "07:30 AM - 08:30 AM",
+        duration: "60 Minutes",
+        trainer: "Graham Brooks",
+        className: "Reformer Pilates",
+        studio: "Studio C",
+      },
+    ],
+  },
+  {
+    day: "WEDNESDAY",
+    classes: [
+      {
+        id: "01",
+        time: "07:00 AM - 07:50 AM",
+        duration: "50 Minutes",
+        trainer: "Clara Jensen",
+        className: "Gentle Flow Pilates",
+        studio: "Studio C",
+      },
+      {
+        id: "02",
+        time: "09:00 AM - 09:45 AM",
+        duration: "45 Minutes",
+        trainer: "Daniel Reyes",
+        className: "Power Pilates",
+        studio: "Studio A",
+      },
+    ],
+  },
+  {
+    day: "THURSDAY",
+    classes: [
+      {
+        id: "01",
+        time: "07:00 AM - 07:50 AM",
+        duration: "50 Minutes",
+        trainer: "Clara Jensen",
+        className: "Gentle Flow Pilates",
+        studio: "Studio C",
+      },
+      {
+        id: "02",
+        time: "09:00 AM - 09:45 AM",
+        duration: "45 Minutes",
+        trainer: "Daniel Reyes",
+        className: "Power Pilates",
+        studio: "Studio A",
+      },
+    ],
+  },
+  {
+    day: "FRIDAY",
+    classes: [
+      {
+        id: "01",
+        time: "07:00 AM - 07:50 AM",
+        duration: "50 Minutes",
+        trainer: "Clara Jensen",
+        className: "Gentle Flow Pilates",
+        studio: "Studio C",
+      },
+      {
+        id: "02",
+        time: "09:00 AM - 09:45 AM",
+        duration: "45 Minutes",
+        trainer: "Daniel Reyes",
+        className: "Power Pilates",
+        studio: "Studio A",
+      },
+    ],
+  },
+  {
+    day: "SATURDAY",
+    classes: [
+      {
+        id: "01",
+        time: "07:00 AM - 07:50 AM",
+        duration: "50 Minutes",
+        trainer: "Clara Jensen",
+        className: "Gentle Flow Pilates",
+        studio: "Studio C",
+      },
+      {
+        id: "02",
+        time: "09:00 AM - 09:45 AM",
+        duration: "45 Minutes",
+        trainer: "Daniel Reyes",
+        className: "Power Pilates",
+        studio: "Studio A",
+      },
+    ],
+  },
+];
+
+const scheduleTabs = [
+  "ALL",
+  "MONDAY",
+  "TUESDAY",
+  "WEDNESDAY",
+  "THURSDAY",
+  "FRIDAY",
+  "SATURDAY",
+  "SUNDAY",
+];
+
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
   const [current, setCurrent] = useState(0);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [activeScheduleTab, setActiveScheduleTab] = useState("ALL");
+  const [schedulePage, setSchedulePage] = useState(0);
+
+  const schedulePages = [
+    ["MONDAY", "TUESDAY", "WEDNESDAY"],
+    ["THURSDAY", "FRIDAY", "SATURDAY"],
+  ];
+
+  const visibleSchedule =
+    activeScheduleTab === "ALL"
+      ? weeklySchedule.filter((day) =>
+          schedulePages[schedulePage].includes(day.day),
+        )
+      : weeklySchedule.filter((day) => day.day === activeScheduleTab);
+
+  const handlePreviousSchedule = () => {
+    if (activeScheduleTab !== "ALL") return;
+
+    setSchedulePage((prev) => Math.max(prev - 1, 0));
+  };
+
+  const handleNextSchedule = () => {
+    if (activeScheduleTab !== "ALL") return;
+
+    setSchedulePage((prev) => Math.min(prev + 1, schedulePages.length - 1));
+  };
 
   const visibleCount = 3;
 
@@ -876,296 +1042,124 @@ export default function Home() {
                     Find Your Perfect Schedule
                   </h3>
                 </div>
-                <div className="flex items-center justify-center gap-2">
-                  <div className="text-white text-base font-semibold leading-150 px-6 py-2 rounded-full bg-black">
-                    ALL
-                  </div>
-                  <div className="text-black text-base font-light leading-150 px-6 py-2 rounded-full">
-                    MONDAY
-                  </div>
-                  <div className="text-black text-base font-light leading-150 px-6 py-2 rounded-full">
-                    TUESDAY
-                  </div>
-                  <div className="text-black text-base font-light leading-150 px-6 py-2 rounded-full">
-                    WEDNESDAY
-                  </div>
-                  <div className="text-black text-base font-light leading-150 px-6 py-2 rounded-full">
-                    THURSDAY
-                  </div>
-                  <div className="text-black text-base font-light leading-150 px-6 py-2 rounded-full">
-                    FRIDAY
-                  </div>
-                  <div className="text-black text-base font-light leading-150 px-6 py-2 rounded-full">
-                    SATURDAY
-                  </div>
-                  <div className="text-black text-base font-light leading-150 px-6 py-2 rounded-full">
-                    SUNDAY
-                  </div>
+                <div className="flex items-center justify-center gap-2 flex-wrap">
+                  {scheduleTabs.map((tab) => (
+                    <button
+                      key={tab}
+                      onClick={() => {
+                        setActiveScheduleTab(tab);
+
+                        if (tab === "ALL") return;
+
+                        if (["MONDAY", "TUESDAY", "WEDNESDAY"].includes(tab)) {
+                          setSchedulePage(0);
+                        }
+
+                        if (["THURSDAY", "FRIDAY", "SATURDAY"].includes(tab)) {
+                          setSchedulePage(1);
+                        }
+                      }}
+                      className={`rounded-full px-6 py-2 text-base transition-all duration-300 cursor-pointer ${
+                        activeScheduleTab === tab
+                          ? "bg-black text-white font-semibold"
+                          : "text-black font-light hover:bg-black hover:text-white"
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  ))}
                 </div>
                 <div className="space-y-4">
-                  <div className="space-y-2">
-                    <div className="text-black text-center text-base font-semibold leading-150 py-2 rounded-t-lg bg-white/70">
-                      MONDAY
+                  {activeScheduleTab === "SUNDAY" ? (
+                    <div className="py-20 text-center">
+                      <h4 className="text-2xl font-semibold text-black">
+                        No Classes Available
+                      </h4>
+                      <p className="mt-2 text-black/70">
+                        There are currently no classes scheduled on Sunday.
+                      </p>
                     </div>
-                    <div className="space-y-0">
-                      <div className="flex items-center justify-between px-2 py-4">
-                        <div className="w-[8%] text-black text-base font-light leading-150">
-                          01
+                  ) : (
+                    visibleSchedule.map((day) => (
+                      <div key={day.day} className="space-y-2">
+                        <div className="rounded-t-lg bg-white/70 py-2 text-center text-base font-semibold text-black">
+                          {day.day}
                         </div>
-                        <div className="w-[22%] text-black text-base font-semibold leading-150">
-                          06:00 AM - 06:50 AM
-                        </div>
-                        <div className="w-[16%] text-black text-base font-light leading-150">
-                          50 Minutes
-                        </div>
-                        <div className="w-[18%] text-black text-base font-light leading-150">
-                          Carl White
-                        </div>
-                        <div className="w-[20%] text-black text-base font-semibold leading-150">
-                          Mat Pilates
-                        </div>
-                        <div className="w-[12%] text-black text-base font-light leading-150">
-                          Studio B
-                        </div>
-                        <div className="w-[4%] flex justify-end">
-                          <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              className="text-white"
+
+                        <div>
+                          {day.classes.map((item) => (
+                            <div
+                              key={item.id}
+                              className="flex items-center justify-between px-2 py-4 border-b border-white/20 last:border-0"
                             >
-                              <path d="M7 7h10v10" />
-                              <path d="M7 17 17 7" />
-                            </svg>
-                          </div>
+                              <div className="w-[8%] text-base font-light">
+                                {item.id}
+                              </div>
+
+                              <div className="w-[22%] text-base font-semibold">
+                                {item.time}
+                              </div>
+
+                              <div className="w-[16%] text-base font-light">
+                                {item.duration}
+                              </div>
+
+                              <div className="w-[18%] text-base font-light">
+                                {item.trainer}
+                              </div>
+
+                              <div className="w-[20%] text-base font-semibold">
+                                {item.className}
+                              </div>
+
+                              <div className="w-[12%] text-base font-light">
+                                {item.studio}
+                              </div>
+
+                              <div className="w-[4%] flex justify-end">
+                                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-black">
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    className="text-white"
+                                  >
+                                    <path d="M7 7h10v10" />
+                                    <path d="M7 17 17 7" />
+                                  </svg>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
                         </div>
                       </div>
-                      <div className="flex items-center justify-between px-2 py-4">
-                        <div className="w-[8%] text-black text-base font-light leading-150">
-                          02
-                        </div>
-                        <div className="w-[22%] text-black text-base font-semibold leading-150">
-                          08:00 AM - 08:45 AM
-                        </div>
-                        <div className="w-[16%] text-black text-base font-light leading-150">
-                          45 Minutes
-                        </div>
-                        <div className="w-[18%] text-black text-base font-light leading-150">
-                          Andrea Hartman
-                        </div>
-                        <div className="w-[20%] text-black text-base font-semibold leading-150">
-                          Evening Relaxation Pilates
-                        </div>
-                        <div className="w-[12%] text-black text-base font-light leading-150">
-                          Studio A
-                        </div>
-                        <div className="w-[4%] flex justify-end">
-                          <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              className="text-white"
-                            >
-                              <path d="M7 7h10v10" />
-                              <path d="M7 17 17 7" />
-                            </svg>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="text-black text-center text-base font-semibold leading-150 py-2 rounded-t-lg bg-white/70">
-                      TUESDAY
-                    </div>
-                    <div className="space-y-0">
-                      <div className="flex items-center justify-between px-2 py-4">
-                        <div className="w-[8%] text-black text-base font-light leading-150">
-                          01
-                        </div>
-                        <div className="w-[22%] text-black text-base font-semibold leading-150">
-                          05:30 AM - 06:15 AM
-                        </div>
-                        <div className="w-[16%] text-black text-base font-light leading-150">
-                          45 Minutes
-                        </div>
-                        <div className="w-[18%] text-black text-base font-light leading-150">
-                          Lena Chen
-                        </div>
-                        <div className="w-[20%] text-black text-base font-semibold leading-150">
-                          Prenatal Pilates
-                        </div>
-                        <div className="w-[12%] text-black text-base font-light leading-150">
-                          Studio A
-                        </div>
-                        <div className="w-[4%] flex justify-end">
-                          <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              className="text-white"
-                            >
-                              <path d="M7 7h10v10" />
-                              <path d="M7 17 17 7" />
-                            </svg>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="flex items-center justify-between px-2 py-4">
-                        <div className="w-[8%] text-black text-base font-light leading-150">
-                          02
-                        </div>
-                        <div className="w-[22%] text-black text-base font-semibold leading-150">
-                          07:30 AM - 08:30 AM
-                        </div>
-                        <div className="w-[16%] text-black text-base font-light leading-150">
-                          60 Minutes
-                        </div>
-                        <div className="w-[18%] text-black text-base font-light leading-150">
-                          Graham Brooks
-                        </div>
-                        <div className="w-[20%] text-black text-base font-semibold leading-150">
-                          Reformer Pilates
-                        </div>
-                        <div className="w-[12%] text-black text-base font-light leading-150">
-                          Studio C
-                        </div>
-                        <div className="w-[4%] flex justify-end">
-                          <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              className="text-white"
-                            >
-                              <path d="M7 7h10v10" />
-                              <path d="M7 17 17 7" />
-                            </svg>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="text-black text-center text-base font-semibold leading-150 py-2 rounded-t-lg bg-white/70">
-                      WEDNESDAY
-                    </div>
-                    <div className="space-y-0">
-                      <div className="flex items-center justify-between px-2 py-4">
-                        <div className="w-[8%] text-black text-base font-light leading-150">
-                          01
-                        </div>
-                        <div className="w-[22%] text-black text-base font-semibold leading-150">
-                          07:00 AM - 07:50 AM
-                        </div>
-                        <div className="w-[16%] text-black text-base font-light leading-150">
-                          50 Minutes
-                        </div>
-                        <div className="w-[18%] text-black text-base font-light leading-150">
-                          Clara Jensen
-                        </div>
-                        <div className="w-[20%] text-black text-base font-semibold leading-150">
-                          Gentle Flow Pilates
-                        </div>
-                        <div className="w-[12%] text-black text-base font-light leading-150">
-                          Studio C
-                        </div>
-                        <div className="w-[4%] flex justify-end">
-                          <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              className="text-white"
-                            >
-                              <path d="M7 7h10v10" />
-                              <path d="M7 17 17 7" />
-                            </svg>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="flex items-center justify-between px-2 py-4">
-                        <div className="w-[8%] text-black text-base font-light leading-150">
-                          02
-                        </div>
-                        <div className="w-[22%] text-black text-base font-semibold leading-150">
-                          09:00 AM - 09:45 AM
-                        </div>
-                        <div className="w-[16%] text-black text-base font-light leading-150">
-                          45 Minutes
-                        </div>
-                        <div className="w-[18%] text-black text-base font-light leading-150">
-                          Daniel Reyes
-                        </div>
-                        <div className="w-[20%] text-black text-base font-semibold leading-150">
-                          Power Pilates
-                        </div>
-                        <div className="w-[12%] text-black text-base font-light leading-150">
-                          Studio A
-                        </div>
-                        <div className="w-[4%] flex justify-end">
-                          <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              className="text-white"
-                            >
-                              <path d="M7 7h10v10" />
-                              <path d="M7 17 17 7" />
-                            </svg>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                    ))
+                  )}
                 </div>
                 <div className="flex items-center justify-between gap-6">
-                  <div className="flex-1 flex items-center">
-                    <div className="h-[2px] w-full bg-black"></div>
-                    <div className="h-[2px] w-full bg-white/70"></div>
+                  <div className="flex-1 h-[2px] rounded-full bg-white/70 overflow-hidden">
+                    <div
+                      className="h-full bg-black transition-all duration-500"
+                      style={{
+                        width: `${((schedulePage + 1) / schedulePages.length) * 100}%`,
+                      }}
+                    />
                   </div>
                   <div className="flex items-center justify-center gap-3">
-                    <div className="w-10 h-10 rounded-full border border-black flex items-center justify-center">
+                    <div
+                      onClick={handlePreviousSchedule}
+                      className={`w-10 h-10 rounded-full border border-black flex items-center justify-center transition-opacity ${
+                        activeScheduleTab !== "ALL" || schedulePage === 0
+                          ? "opacity-40 pointer-events-none"
+                          : "cursor-pointer"
+                      }`}
+                    >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
@@ -1181,7 +1175,15 @@ export default function Home() {
                         <path d="m15 18-6-6 6-6" />
                       </svg>
                     </div>
-                    <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
+                    <div
+                      onClick={handleNextSchedule}
+                      className={`w-10 h-10 rounded-full bg-black flex items-center justify-center transition-opacity ${
+                        activeScheduleTab !== "ALL" ||
+                        schedulePage === schedulePages.length - 1
+                          ? "opacity-40 pointer-events-none"
+                          : "cursor-pointer"
+                      }`}
+                    >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
