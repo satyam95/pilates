@@ -1,59 +1,82 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 export default function Home() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <>
-      <header className="sticky top-0 z-50 bg-transparent">
-        <div className="container mx-auto">
-          <div className="flex items-center justify-between py-4">
-            <Image src="/logo.png" alt="logo" width={168} height={32} />
-            <nav>
-              <ul className="flex items-center gap-4">
-                <li className="text-base leading-150 font-semibold uppercase bg-white px-6 py-2 rounded-full cursor-pointer">
-                  Home
-                </li>
-                <li className="text-base leading-150 font-semibold uppercase px-6 py-2 rounded-full cursor-pointer">
-                  About
-                </li>
-                <li className="text-base leading-150 font-semibold uppercase px-6 py-2 rounded-full cursor-pointer">
-                  Classes
-                </li>
-                <li className="text-base leading-150 font-semibold uppercase px-6 py-2 rounded-full cursor-pointer">
-                  Contact
-                </li>
-              </ul>
-            </nav>
-            <div className="border border-black rounded-full py-2 px-4 text-black text-base leading-150 font-semibold flex items-center gap-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="text-black"
-              >
-                <path d="M8 2v4" />
-                <path d="M16 2v4" />
-                <rect width="18" height="18" x="3" y="4" rx="2" />
-                <path d="M3 10h18" />
-                <path d="M8 14h.01" />
-                <path d="M12 14h.01" />
-                <path d="M16 14h.01" />
-                <path d="M8 18h.01" />
-                <path d="M12 18h.01" />
-                <path d="M16 18h.01" />
-              </svg>
-              SCHEDULE
-            </div>
+      <header
+        className={`fixed left-1/2 -translate-x-1/2 w-full z-50 transition-all duration-500 ease-out ${
+          scrolled ? "top-3" : "top-0"
+        }`}
+      >
+        <div
+          className={`flex items-center justify-between rounded-full transition-all duration-500 ease-out ${
+            scrolled
+              ? "container mx-auto bg-white/90 backdrop-blur-lg shadow-xl px-6 py-3"
+              : "container mx-auto px-0 py-4 bg-transparent"
+          }`}
+        >
+          <Image src="/logo.png" alt="logo" width={168} height={32} />
+          <nav>
+            <ul className="flex items-center gap-4">
+              <li className="text-base leading-150 font-semibold uppercase bg-white px-6 py-2 rounded-full cursor-pointer">
+                Home
+              </li>
+              <li className="text-base leading-150 font-semibold uppercase px-6 py-2 rounded-full cursor-pointer">
+                About
+              </li>
+              <li className="text-base leading-150 font-semibold uppercase px-6 py-2 rounded-full cursor-pointer">
+                Classes
+              </li>
+              <li className="text-base leading-150 font-semibold uppercase px-6 py-2 rounded-full cursor-pointer">
+                Contact
+              </li>
+            </ul>
+          </nav>
+          <div className="border border-black rounded-full py-2 px-4 text-black text-base leading-150 font-semibold flex items-center gap-2">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="text-black"
+            >
+              <path d="M8 2v4" />
+              <path d="M16 2v4" />
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <path d="M3 10h18" />
+              <path d="M8 14h.01" />
+              <path d="M12 14h.01" />
+              <path d="M16 14h.01" />
+              <path d="M8 18h.01" />
+              <path d="M12 18h.01" />
+              <path d="M16 18h.01" />
+            </svg>
+            SCHEDULE
           </div>
         </div>
       </header>
       <main>
-        <section className="relative -mt-20 pt-[calc(4rem+5rem)] pb-50 overflow-hidden">
+        <section className="relative pt-[calc(4rem+5rem)] pb-50 overflow-hidden">
           <Image
             src="/images/hero.jpg"
             alt="hero image"
