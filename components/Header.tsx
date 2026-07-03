@@ -34,7 +34,7 @@ const Header = () => {
           }`}
         >
           <Image src="/logo.png" alt="logo" width={168} height={32} />
-          <nav>
+          <nav className="hidden lg:block">
             <ul className="flex items-center gap-4">
               <li className="text-base leading-150 font-semibold uppercase bg-white px-4 xl:px-6 py-2 rounded-full nav-link">
                 Home

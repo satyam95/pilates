@@ -10,7 +10,7 @@ const Footer = () => {
             <TextReveal
               as="h3"
               text="Subscribe Our Newsletter"
-              className="text-center text-[54px] leading-130 text-white tracking-[-2%]"
+              className="text-center text-[40px] lg:text-[54px] leading-130 text-white tracking-[-2%]"
               delay={0.1}
             />
             <div className="max-w-100 border border-grey p-2 pl-6 rounded-full mx-auto flex items-center justify-between input-focus">
@@ -121,8 +121,8 @@ const Footer = () => {
           </div>
         </Reveal>
         <Reveal className="py-20 border-t border-grey" delay={0.06}>
-          <div className="flex items-stretch items-start justify-between">
-            <div className="w-80 xl:w-100 flex flex-col justify-between">
+          <div className="flex flex-col lg:flex-row items-stretch items-start justify-between gap-12 lg:gap-0">
+            <div className="w-full lg:w-80 xl:w-100 flex flex-col justify-between">
               <div className="space-y-6">
                 <Image
                   src="/logo-white.png"
@@ -135,11 +135,11 @@ const Footer = () => {
                   movement with our expert-led pilates sessions.
                 </div>
               </div>
-              <div className="text-white text-base leading-150 font-semibold">
+              <div className="hidden lg:block text-white text-base leading-150 font-semibold">
                 © 2035 Alluna Pilates Studio. All Rights Reserved.
               </div>
             </div>
-            <div className="w-160 xl:w-170 space-y-12">
+            <div className="w-full lg:w-160 xl:w-170 space-y-12">
               <div className="flex items-center justify-between">
                 <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
                   HOME
@@ -244,6 +244,9 @@ const Footer = () => {
                   </div>
                 </div>
               </div>
+            </div>
+            <div className="lg:hidden text-white text-base leading-150 font-semibold">
+              © 2035 Alluna Pilates Studio. All Rights Reserved.
             </div>
           </div>
         </Reveal>

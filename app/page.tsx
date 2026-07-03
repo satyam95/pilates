@@ -150,7 +150,7 @@ export default function Home() {
                 <TextReveal
                   as="h2"
                   text="Stronger Core, Stronger You"
-                  className="text-center text-[64px] leading-120 tracking-[-2%] italic"
+                  className="text-center text-[54px] lg:text-[64px] leading-120 tracking-[-2%] italic"
                 />
                 <p className="text-center font-light text-base leading-150 text-black max-w-155 mx-auto">
                   Strengthen your body, calm your mind, and embrace mindful
@@ -299,7 +299,7 @@ export default function Home() {
               </h4>
             </Reveal>
             <RevealLine className="max-w-[1000px] mx-auto mb-20" delay={0.1} />
-            <RevealStagger className="max-w-[1000px] mx-auto grid grid-cols-4 gap-25">
+            <RevealStagger className="max-w-[1000px] mx-auto grid grid-cols-4 gap-4 lg:gap-25">
               <RevealItem variant="scale" className="space-y-2">
                 <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
                   <CountUp to={10} />
@@ -344,7 +344,7 @@ export default function Home() {
                 <div className="text-base leading-150 text-black font-semibold">
                   — VALUE —
                 </div>
-                <h3 className="text-[54px] leading-130 text-black tracking-[-2%]">
+                <h3 className="text-[40px] lg:text-[54px] leading-130 text-black tracking-[-2%]">
                   Why Choose Alluna Pilates
                 </h3>
               </div>
@@ -353,8 +353,8 @@ export default function Home() {
                 and lifestyle.
               </p>
             </Reveal>
-            <Reveal className="flex gap-10" delay={0.08}>
-              <RevealImage className="w-[520px] h-[520px] rounded-xl">
+            <Reveal className="flex flex-col lg:flex-row gap-10" delay={0.08}>
+              <RevealImage className="w-full lg:w-[520px] h-[520px] rounded-xl">
                 <div className="relative overflow-hidden h-full w-full bg-gray-50 rounded-xl">
                   <Image
                     src="/images/value.jpg"
@@ -480,7 +480,7 @@ export default function Home() {
                 <TextReveal
                   as="h3"
                   text="Guided by Passion and Purpose"
-                  className="text-center text-[54px] leading-130 text-black tracking-[-2%]"
+                  className="text-center text-[40px] lg:text-[54px] leading-130 text-black tracking-[-2%]"
                 />
               </div>
               <p className="text-center font-light text-grey text-base leading-150">
@@ -615,7 +615,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="absolute w-full left-0 top-25 flex items-center justify-between pointer-events-none select-none">
+              <div className="hidden lg:flex absolute w-full left-0 top-25 items-center justify-between pointer-events-none select-none">
                 <Float
                   duration={6}
                   distance={12}
@@ -648,7 +648,7 @@ export default function Home() {
             <div className="relative z-10 flex flex-col justify-between h-full">
               <RevealStagger fast className="space-y-20">
                 <RevealItem variant="blur">
-                  <h3 className="max-w-162 text-[54px] leading-130 text-white tracking-[-2%]">
+                  <h3 className="max-w-162 text-[40px] lg:text-[54px] leading-130 text-white tracking-[-2%]">
                     Move with Strength and Graceful Serenity
                   </h3>
                 </RevealItem>
@@ -720,7 +720,7 @@ export default function Home() {
                 <TextReveal
                   as="h3"
                   text="Find Your Perfect Class"
-                  className="text-[54px] leading-130 text-black tracking-[-2%]"
+                  className="text-[40px] lg:text-[54px] leading-130 text-black tracking-[-2%]"
                 />
               </div>
               <p className="mb-2 max-w-100 font-light text-grey text-base leading-150">
@@ -749,7 +749,7 @@ export default function Home() {
                           />
                         </div>
                         <div className="space-y-4">
-                          <div className="flex items-center justify-between">
+                          <div className="flex flex-col lg:flex-row lg:items-center justify-between space-y-1 lg:space-y-0">
                             <div className="text-sm leading-150 text-black group-hover:text-white font-light flex items-center gap-2">
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -896,7 +896,7 @@ export default function Home() {
                 <div className="text-center text-base leading-150 text-black font-semibold">
                   — SCHEDULE —
                 </div>
-                <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
+                <h3 className="text-center text-[40px] lg:text-[54px] leading-130 text-black tracking-[-2%]">
                   Find Your Perfect Schedule
                 </h3>
               </div>
@@ -1082,7 +1082,7 @@ export default function Home() {
                   <div className="text-base leading-150 text-black font-semibold">
                     — JOIN THE ALLUNA COMMUNITY —
                   </div>
-                  <h3 className="text-[54px] leading-130 text-black tracking-[-2%]">
+                  <h3 className="text-[40px] lg:text-[54px] leading-130 text-black tracking-[-2%]">
                     Elevate Your Well-Being with Pilates
                   </h3>
                 </div>
@@ -1240,12 +1240,12 @@ export default function Home() {
               <div className="text-base leading-150 text-black font-semibold">
                 — TESTIMONIALS —
               </div>
-              <h3 className="text-[54px] leading-130 text-black tracking-[-2%]">
+              <h3 className="text-[40px] lg:text-[54px] leading-130 text-black tracking-[-2%]">
                 Voices of Our Pilates Community
               </h3>
             </Reveal>
             <Reveal
-              className="flex w-full items-stretch items-start gap-45"
+              className="flex w-full items-stretch items-start gap-10 lg:gap-45"
               delay={0.08}
             >
               <div className="w-66 flex flex-col justify-end">
@@ -1268,7 +1268,7 @@ export default function Home() {
                     >
                       {visibleTestimonials.map((item, index) => (
                         <RevealItem
-                          key={item.name}
+                          key={index}
                           variant="left"
                           className="flex items-start gap-10"
                         >
@@ -1390,7 +1390,7 @@ export default function Home() {
                 <TextReveal
                   as="h3"
                   text="Join the Movement, Feel the Change"
-                  className="text-center text-[54px] leading-130 text-black tracking-[-2%]"
+                  className="text-center text-[40px] lg:text-[54px] leading-130 text-black tracking-[-2%]"
                 />
                 <p className="text-center font-light text-base leading-150 text-grey">
                   Flexible options to support your wellness journey.
@@ -1502,7 +1502,7 @@ export default function Home() {
                         </div>
                       </div>
                     </div>
-                    <div className="text-black py-4 border border-black text-center rounded-full text-base leading-150 font-semibold btn-interactive shimmer-btn">
+                    <div className="text-black py-4 border border-black text-center rounded-full text-sm lg:text-base leading-150 font-semibold btn-interactive shimmer-btn">
                       CHOOSE YOUR PLAN
                     </div>
                   </RevealItem>
@@ -1603,7 +1603,7 @@ export default function Home() {
                         </div>
                       </div>
                     </div>
-                    <div className="text-black py-4 bg-white text-center rounded-full text-base leading-150 font-semibold btn-interactive shimmer-btn">
+                    <div className="text-black py-4 bg-white text-center rounded-full text-sm lg:text-base leading-150 font-semibold btn-interactive shimmer-btn">
                       CHOOSE YOUR PLAN
                     </div>
                   </RevealItem>
@@ -1698,7 +1698,7 @@ export default function Home() {
                         </div>
                       </div>
                     </div>
-                    <div className="text-black py-4 border border-black text-center rounded-full text-base leading-150 font-semibold btn-interactive shimmer-btn">
+                    <div className="text-black py-4 border border-black text-center rounded-full text-sm lg:text-base leading-150 font-semibold btn-interactive shimmer-btn">
                       CHOOSE YOUR PLAN
                     </div>
                   </RevealItem>
@@ -1718,7 +1718,7 @@ export default function Home() {
               <TextReveal
                 as="h3"
                 text="Quick Answers for Curious Minds"
-                className="text-center text-[54px] leading-130 text-black tracking-[-2%]"
+                className="text-center text-[40px] lg:text-[54px] leading-130 text-black tracking-[-2%]"
               />
             </Reveal>
             <Reveal className="max-w-200 mx-auto space-y-12" delay={0.08}>
