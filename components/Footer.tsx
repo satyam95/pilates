@@ -5,12 +5,12 @@ const Footer = () => {
   return (
     <footer className="bg-black">
       <div className="container mx-auto px-4 xl:px-0">
-        <Reveal className="py-20">
-          <div className="space-y-10">
+        <Reveal className="py-12 md:py-20">
+          <div className="space-y-6 md:space-y-10">
             <TextReveal
               as="h3"
               text="Subscribe Our Newsletter"
-              className="text-center text-[40px] lg:text-[54px] leading-130 text-white tracking-[-2%]"
+              className="text-center text-[28px] md:text-[40px] lg:text-[54px] leading-130 text-white tracking-[-2%]"
               delay={0.1}
             />
             <div className="max-w-100 border border-grey p-2 pl-6 rounded-full mx-auto flex items-center justify-between input-focus">
@@ -53,7 +53,7 @@ const Footer = () => {
                 </svg>
               </div>
             </div>
-            <div className="flex items-center justify-center gap-10">
+            <div className="flex items-center justify-center flex-wrap gap-3 md:gap-10">
               <div className="flex items-center gap-2">
                 <div className="w-4.5 h-4.5 rounded-full bg-white flex items-center justify-center">
                   <svg
@@ -120,7 +120,7 @@ const Footer = () => {
             </div>
           </div>
         </Reveal>
-        <Reveal className="py-20 border-t border-grey" delay={0.06}>
+        <Reveal className="py-12 md:py-20 border-t border-grey" delay={0.06}>
           <div className="flex flex-col lg:flex-row items-stretch items-start justify-between gap-12 lg:gap-0">
             <div className="w-full lg:w-80 xl:w-100 flex flex-col justify-between">
               <div className="space-y-6">
@@ -130,7 +130,7 @@ const Footer = () => {
                   width={215}
                   height={40}
                 />
-                <div className="text-white text-base leading-150 font-light">
+                <div className="text-white text-xs md:text-base leading-150 font-light">
                   Strengthen your body, calm your mind, and embrace mindful
                   movement with our expert-led pilates sessions.
                 </div>
@@ -141,19 +141,19 @@ const Footer = () => {
             </div>
             <div className="w-full lg:w-160 xl:w-170 space-y-12">
               <div className="flex items-center md:justify-between flex-wrap gap-3">
-                <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
+                <div className="text-xs md:text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
                   HOME
                 </div>
-                <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
+                <div className="text-xs md:text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
                   ABOUT
                 </div>
-                <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
+                <div className="text-xs md:text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
                   SCHEDULE
                 </div>
-                <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
+                <div className="text-xs md:text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
                   CLASSES
                 </div>
-                <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
+                <div className="text-xs md:text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
                   CONTACT
                 </div>
               </div>
@@ -245,7 +245,7 @@ const Footer = () => {
                 </div>
               </div>
             </div>
-            <div className="lg:hidden text-white text-base leading-150 font-semibold">
+            <div className="lg:hidden text-white text-sm md:text-base leading-150 md:font-semibold">
               © 2035 Alluna Pilates Studio. All Rights Reserved.
             </div>
           </div>
