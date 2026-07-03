@@ -196,6 +196,45 @@ const weeklySchedule = [
   },
 ];
 
+const testimonialSlides = [
+  {
+    image: "/images/client_1.jpg",
+    name: "Amber Flinch",
+    review:
+      "Alluna helped me regain strength after pregnancy. I feel healthier every day. The instructors are patient and truly understand each member's needs.",
+  },
+  {
+    image: "/images/client_2.jpg",
+    name: "Betrand Lee",
+    review:
+      "As an athlete, Pilates improved my flexibility and reduced injuries. I feel stronger, more balanced, and ready to perform at my best.",
+  },
+  {
+    image: "/images/client_3.jpg",
+    name: "Clara Simmons",
+    review:
+      "I love the relaxing atmosphere and supportive instructors at Alluna. Every class feels like a personal retreat from my busy schedule.",
+  },
+  {
+    image: "/images/client_1.jpg",
+    name: "James Carter",
+    review:
+      "The instructors are knowledgeable and the classes are always engaging. Highly recommended.",
+  },
+  {
+    image: "/images/client_2.jpg",
+    name: "Sophia Hall",
+    review:
+      "I've never felt stronger. Every session motivates me to keep improving.",
+  },
+  {
+    image: "/images/client_3.jpg",
+    name: "Emma Wilson",
+    review:
+      "Fantastic studio with an amazing community and excellent instructors.",
+  },
+];
+
 const scheduleTabs = [
   "ALL",
   "MONDAY",
@@ -213,6 +252,9 @@ export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [activeScheduleTab, setActiveScheduleTab] = useState("ALL");
   const [schedulePage, setSchedulePage] = useState(0);
+  const [testimonialSlideIndex, setTestimonialSlideIndex] = useState(0);
+
+  const visibleTestimonialCount = 3;
 
   const schedulePages = [
     ["MONDAY", "TUESDAY", "WEDNESDAY"],
@@ -269,6 +311,26 @@ export default function Home() {
   const visibleClasses = classSlides.slice(
     currentSlide,
     currentSlide + visibleCount,
+  );
+
+  const handleNextTestimonials = () => {
+    if (
+      testimonialSlideIndex <
+      testimonialSlides.length - visibleTestimonialCount
+    ) {
+      setTestimonialSlideIndex((prev) => prev + visibleTestimonialCount);
+    }
+  };
+
+  const handlePrevTestimonials = () => {
+    if (testimonialSlideIndex > 0) {
+      setTestimonialSlideIndex((prev) => prev - visibleTestimonialCount);
+    }
+  };
+
+  const visibleTestimonials = testimonialSlides.slice(
+    testimonialSlideIndex,
+    testimonialSlideIndex + visibleTestimonialCount,
   );
 
   useEffect(() => {
@@ -1396,184 +1458,70 @@ export default function Home() {
                 </div>
                 <div className="flex-1">
                   <div className="space-y-10">
-                    <div className="flex items-start gap-10">
-                      <div className="w-40 h-40 bg-gray-200 rounded-lg relative overflow-hidden">
-                        <Image
-                          src="/images/client_1.jpg"
-                          alt="value_hero"
-                          fill
-                          priority
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="flex-1 border-t border-grey pt-6">
-                        <div className="space-y-6">
-                          <div className="flex items-center gap-2">
+                    <div className="space-y-10">
+                      {visibleTestimonials.map((item) => (
+                        <div
+                          key={item.name}
+                          className="flex items-start gap-10"
+                        >
+                          <div className="w-40 h-40 rounded-lg overflow-hidden relative">
                             <Image
-                              src="/star.png"
-                              alt="star icon"
-                              width={21}
-                              height={21}
-                            />
-                            <Image
-                              src="/star.png"
-                              alt="star icon"
-                              width={21}
-                              height={21}
-                            />
-                            <Image
-                              src="/star.png"
-                              alt="star icon"
-                              width={21}
-                              height={21}
-                            />
-                            <Image
-                              src="/star.png"
-                              alt="star icon"
-                              width={21}
-                              height={21}
-                            />
-                            <Image
-                              src="/star.png"
-                              alt="star icon"
-                              width={21}
-                              height={21}
+                              src={item.image}
+                              alt={item.name}
+                              fill
+                              className="object-cover"
                             />
                           </div>
-                          <div className="space-y-4">
-                            <h5 className="text-black text-lg leading-140 font-semibold">
-                              Amber Flinch
-                            </h5>
-                            <p className="text-grey text-base leading-150 font-light">
-                              Alluna helped me regain strength after pregnancy.
-                              I feel healthier every day. The instructors are
-                              patient and truly understand each member’s needs.
-                            </p>
+
+                          <div className="flex-1 border-t border-grey pt-6">
+                            <div className="space-y-6">
+                              <div className="flex gap-2">
+                                {Array.from({ length: 5 }).map((_, index) => (
+                                  <Image
+                                    key={index}
+                                    src="/star.png"
+                                    alt="star"
+                                    width={21}
+                                    height={21}
+                                  />
+                                ))}
+                              </div>
+
+                              <div className="space-y-4">
+                                <h5 className="text-lg font-semibold">
+                                  {item.name}
+                                </h5>
+
+                                <p className="text-grey">{item.review}</p>
+                              </div>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-10">
-                      <div className="w-40 h-40 bg-gray-200 rounded-lg relative overflow-hidden">
-                        <Image
-                          src="/images/client_2.jpg"
-                          alt="value_hero"
-                          fill
-                          priority
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="flex-1 border-t border-grey pt-6">
-                        <div className="space-y-6">
-                          <div className="flex items-center gap-2">
-                            <Image
-                              src="/star.png"
-                              alt="star icon"
-                              width={21}
-                              height={21}
-                            />
-                            <Image
-                              src="/star.png"
-                              alt="star icon"
-                              width={21}
-                              height={21}
-                            />
-                            <Image
-                              src="/star.png"
-                              alt="star icon"
-                              width={21}
-                              height={21}
-                            />
-                            <Image
-                              src="/star.png"
-                              alt="star icon"
-                              width={21}
-                              height={21}
-                            />
-                            <Image
-                              src="/star.png"
-                              alt="star icon"
-                              width={21}
-                              height={21}
-                            />
-                          </div>
-                          <div className="space-y-4">
-                            <h5 className="text-black text-lg leading-140 font-semibold">
-                              Betrand Lee
-                            </h5>
-                            <p className="text-grey text-base leading-150 font-light">
-                              As an athlete, pilates improved my flexibility and
-                              reduced injuries. I feel stronger, more balanced,
-                              and ready to perform at my best.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-10">
-                      <div className="w-40 h-40 bg-gray-200 rounded-lg relative overflow-hidden">
-                        <Image
-                          src="/images/client_3.jpg"
-                          alt="value_hero"
-                          fill
-                          priority
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="flex-1 border-t border-grey pt-6">
-                        <div className="space-y-6">
-                          <div className="flex items-center gap-2">
-                            <Image
-                              src="/star.png"
-                              alt="star icon"
-                              width={21}
-                              height={21}
-                            />
-                            <Image
-                              src="/star.png"
-                              alt="star icon"
-                              width={21}
-                              height={21}
-                            />
-                            <Image
-                              src="/star.png"
-                              alt="star icon"
-                              width={21}
-                              height={21}
-                            />
-                            <Image
-                              src="/star.png"
-                              alt="star icon"
-                              width={21}
-                              height={21}
-                            />
-                            <Image
-                              src="/star.png"
-                              alt="star icon"
-                              width={21}
-                              height={21}
-                            />
-                          </div>
-                          <div className="space-y-4">
-                            <h5 className="text-black text-lg leading-140 font-semibold">
-                              Clara Simmons
-                            </h5>
-                            <p className="text-grey text-base leading-150 font-light">
-                              I love the relaxing atmosphere and supportive
-                              instructors at Alluna. Every class feels like a
-                              personal retreat from my busy schedule. F{" "}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
+                      ))}
                     </div>
                     <div className="flex items-center justify-between gap-6">
-                      <div className="flex-1 flex items-center">
-                        <div className="h-[2px] w-full bg-black"></div>
-                        <div className="h-[2px] w-full bg-primary"></div>
+                      <div className="flex-1 h-[2px] bg-primary rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-black transition-all duration-500"
+                          style={{
+                            width: `${
+                              ((testimonialSlideIndex +
+                                visibleTestimonialCount) /
+                                testimonialSlides.length) *
+                              100
+                            }%`,
+                          }}
+                        />
                       </div>
                       <div className="flex items-center justify-center gap-3">
-                        <div className="w-10 h-10 rounded-full border border-black flex items-center justify-center">
+                        <div
+                          onClick={handlePrevTestimonials}
+                          className={`w-10 h-10 rounded-full border border-black flex items-center justify-center transition-opacity ${
+                            testimonialSlideIndex === 0
+                              ? "opacity-40 pointer-events-none"
+                              : "cursor-pointer"
+                          }`}
+                        >
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width="24"
@@ -1589,7 +1537,15 @@ export default function Home() {
                             <path d="m15 18-6-6 6-6" />
                           </svg>
                         </div>
-                        <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
+                        <div
+                          onClick={handleNextTestimonials}
+                          className={`w-10 h-10 rounded-full bg-black flex items-center justify-center transition-opacity ${
+                            testimonialSlideIndex >=
+                            testimonialSlides.length - visibleTestimonialCount
+                              ? "opacity-40 pointer-events-none"
+                              : "cursor-pointer"
+                          }`}
+                        >
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width="24"
