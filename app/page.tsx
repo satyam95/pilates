@@ -1,10 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import {
-  AnimatePresence,
-  CountUp,
   FaqPanel,
   Reveal,
   RevealItem,
@@ -12,7 +9,7 @@ import {
   TextReveal,
   motion,
 } from "./motion";
-import { faqItems, testimonialSlides } from "@/data";
+import { faqItems } from "@/data";
 import Hero from "@/components/Hero";
 import StatsSection from "@/components/StatsSection";
 import WhySection from "@/components/WhySection";
@@ -21,36 +18,14 @@ import VideoSection from "@/components/VideoSection";
 import ClassSection from "@/components/ClassSection";
 import ScheduleSection from "@/components/ScheduleSection";
 import CommunityForm from "@/components/CommunityForm";
+import TestimonialSection from "@/components/TestimonialSection";
 
 export default function Home() {
-  const [testimonialSlideIndex, setTestimonialSlideIndex] = useState(0);
   const [openedFaq, setOpenedFaq] = useState<number | null>(0);
 
   const handleFaqToggle = (index: number) => {
     setOpenedFaq((prev) => (prev === index ? null : index));
   };
-
-  const visibleTestimonialCount = 3;
-
-  const handleNextTestimonials = () => {
-    if (
-      testimonialSlideIndex <
-      testimonialSlides.length - visibleTestimonialCount
-    ) {
-      setTestimonialSlideIndex((prev) => prev + visibleTestimonialCount);
-    }
-  };
-
-  const handlePrevTestimonials = () => {
-    if (testimonialSlideIndex > 0) {
-      setTestimonialSlideIndex((prev) => prev - visibleTestimonialCount);
-    }
-  };
-
-  const visibleTestimonials = testimonialSlides.slice(
-    testimonialSlideIndex,
-    testimonialSlideIndex + visibleTestimonialCount,
-  );
 
   return (
     <main>
@@ -62,152 +37,7 @@ export default function Home() {
       <ClassSection />
       <ScheduleSection />
       <CommunityForm />
-      <section className="py-15">
-        <div className="container mx-auto px-4 xl:px-0">
-          <div className="space-y-20">
-            <Reveal className="space-y-4">
-              <div className="text-base leading-150 text-black font-semibold">
-                — TESTIMONIALS —
-              </div>
-              <h3 className="text-[40px] lg:text-[54px] leading-130 text-black tracking-[-2%]">
-                Voices of Our Pilates Community
-              </h3>
-            </Reveal>
-            <Reveal
-              className="flex w-full items-stretch items-start gap-10 lg:gap-45"
-              delay={0.08}
-            >
-              <div className="w-66 hidden md:flex flex-col justify-end">
-                <div className="space-y-4">
-                  <h2 className="text-[64px] leading-120 tracking-[-2%]">
-                    <CountUp to={120} suffix="+" />
-                  </h2>
-                  <div className="inline-flex px-5 py-2 bg-primary rounded-full text-black text-base leading-150 font-light">
-                    Empowered pilates members
-                  </div>
-                </div>
-              </div>
-              <div className="flex-1">
-                <div className="space-y-10">
-                  <AnimatePresence mode="wait">
-                    <RevealStagger
-                      fast
-                      key={testimonialSlideIndex}
-                      className="space-y-10"
-                    >
-                      {visibleTestimonials.map((item, index) => (
-                        <RevealItem
-                          key={index}
-                          variant="left"
-                          className="flex items-start gap-10"
-                        >
-                          <div className="w-40 h-40 rounded-lg overflow-hidden relative">
-                            <Image
-                              src={item.image}
-                              alt={item.name}
-                              fill
-                              className="object-cover image-zoom"
-                            />
-                          </div>
-
-                          <div className="flex-1 border-t border-grey pt-6">
-                            <div className="space-y-6">
-                              <div className="flex gap-2">
-                                {Array.from({ length: 5 }).map(
-                                  (_, starIndex) => (
-                                    <Image
-                                      key={starIndex}
-                                      src="/star.png"
-                                      alt="star"
-                                      width={21}
-                                      height={21}
-                                    />
-                                  ),
-                                )}
-                              </div>
-
-                              <div className="space-y-4">
-                                <h5 className="text-lg font-semibold">
-                                  {item.name}
-                                </h5>
-
-                                <p className="text-grey">{item.review}</p>
-                              </div>
-                            </div>
-                          </div>
-                        </RevealItem>
-                      ))}
-                    </RevealStagger>
-                  </AnimatePresence>
-                  <div className="flex items-center justify-between gap-6">
-                    <div className="flex-1 h-[2px] bg-primary rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-black transition-all duration-500"
-                        style={{
-                          width: `${
-                            ((testimonialSlideIndex + visibleTestimonialCount) /
-                              testimonialSlides.length) *
-                            100
-                          }%`,
-                        }}
-                      />
-                    </div>
-                    <div className="flex items-center justify-center gap-3">
-                      <div
-                        onClick={handlePrevTestimonials}
-                        className={`w-10 h-10 rounded-full border border-black flex items-center justify-center transition-opacity icon-btn ${
-                          testimonialSlideIndex === 0
-                            ? "opacity-40 pointer-events-none"
-                            : "cursor-pointer"
-                        }`}
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="text-black"
-                        >
-                          <path d="m15 18-6-6 6-6" />
-                        </svg>
-                      </div>
-                      <div
-                        onClick={handleNextTestimonials}
-                        className={`w-10 h-10 rounded-full bg-black flex items-center justify-center transition-opacity icon-btn ${
-                          testimonialSlideIndex >=
-                          testimonialSlides.length - visibleTestimonialCount
-                            ? "opacity-40 pointer-events-none"
-                            : "cursor-pointer"
-                        }`}
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="text-white"
-                        >
-                          <path d="m9 18 6-6-6-6" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      <TestimonialSection />
       <section className="py-15">
         <div className="container mx-auto px-4 xl:px-0">
           <div className="space-y-20">
