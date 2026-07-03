@@ -140,7 +140,7 @@ const Footer = () => {
               </div>
             </div>
             <div className="w-full lg:w-160 xl:w-170 space-y-12">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center md:justify-between flex-wrap gap-3">
                 <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
                   HOME
                 </div>
@@ -157,7 +157,7 @@ const Footer = () => {
                   CONTACT
                 </div>
               </div>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-0">
                 <div className="text-white text-base leading-150 font-light flex items-center gap-4">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -213,7 +213,7 @@ const Footer = () => {
                   08.00AM - 10.00PM
                 </div>
               </div>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-0">
                 <div className="max-w-108 flex item-start gap-4 text-white text-base leading-150 font-light">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
