@@ -2,6 +2,24 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import {
+  AnimatePresence,
+  CountUp,
+  FaqPanel,
+  Float,
+  HeaderReveal,
+  HeroReveal,
+  ParallaxImage,
+  Reveal,
+  RevealImage,
+  RevealItem,
+  RevealLine,
+  RevealStagger,
+  HeroStagger,
+  SlideIn,
+  TextReveal,
+  motion,
+} from "./motion";
 
 const testimonials = [
   {
@@ -383,7 +401,7 @@ export default function Home() {
 
   return (
     <>
-      <header
+      <HeaderReveal
         className={`fixed left-1/2 -translate-x-1/2 w-full z-50 transition-all duration-500 ease-out ${
           scrolled ? "top-3" : "top-0"
         }`}
@@ -398,21 +416,21 @@ export default function Home() {
           <Image src="/logo.png" alt="logo" width={168} height={32} />
           <nav>
             <ul className="flex items-center gap-4">
-              <li className="text-base leading-150 font-semibold uppercase bg-white px-6 py-2 rounded-full cursor-pointer">
+              <li className="text-base leading-150 font-semibold uppercase bg-white px-6 py-2 rounded-full nav-link">
                 Home
               </li>
-              <li className="text-base leading-150 font-semibold uppercase px-6 py-2 rounded-full cursor-pointer">
+              <li className="text-base leading-150 font-semibold uppercase px-6 py-2 rounded-full nav-link">
                 About
               </li>
-              <li className="text-base leading-150 font-semibold uppercase px-6 py-2 rounded-full cursor-pointer">
+              <li className="text-base leading-150 font-semibold uppercase px-6 py-2 rounded-full nav-link">
                 Classes
               </li>
-              <li className="text-base leading-150 font-semibold uppercase px-6 py-2 rounded-full cursor-pointer">
+              <li className="text-base leading-150 font-semibold uppercase px-6 py-2 rounded-full nav-link">
                 Contact
               </li>
             </ul>
           </nav>
-          <div className="border border-black rounded-full py-2 px-4 text-black text-base leading-150 font-semibold flex items-center gap-2">
+          <div className="border border-black rounded-full py-2 px-4 text-black text-base leading-150 font-semibold flex items-center gap-2 btn-interactive hover:bg-black hover:text-white">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -439,41 +457,47 @@ export default function Home() {
             SCHEDULE
           </div>
         </div>
-      </header>
+      </HeaderReveal>
       <main>
         <section className="relative pt-[calc(4rem+5rem)] pb-50 overflow-hidden">
-          <Image
-            src="/images/hero.jpg"
-            alt="hero image"
-            fill
-            priority
-            className="object-cover -z-20"
-          />
+          <ParallaxImage className="-z-20">
+            <Image
+              src="/images/hero.jpg"
+              alt="hero image"
+              fill
+              priority
+              className="object-cover"
+            />
+          </ParallaxImage>
           <div className="absolute inset-0 bg-black/20 -z-10" />
           <div className="container relative z-10 mx-auto">
             <div className="space-y-12">
               <div className="space-y-12">
-                <div className="space-y-4">
-                  <h2 className="text-center text-[64px] leading-120 tracking-[-2%] italic">
-                    Stronger Core, Stronger You
-                  </h2>
+                <HeroReveal className="space-y-4">
+                  <TextReveal
+                    as="h2"
+                    text="Stronger Core, Stronger You"
+                    className="text-center text-[64px] leading-120 tracking-[-2%] italic"
+                  />
                   <p className="text-center font-light text-base leading-150 text-black max-w-155 mx-auto">
                     Strengthen your body, calm your mind, and embrace mindful
                     movement with our expert-led pilates sessions.
                   </p>
-                </div>
-                <div className="flex items-center justify-center">
-                  <div className="bg-black px-8 py-4 rounded-full text-white text-base leading-150 font-semibold">
+                </HeroReveal>
+                <HeroReveal delay={0.12} className="flex items-center justify-center">
+                  <div className="bg-black px-8 py-4 rounded-full text-white text-base leading-150 font-semibold btn-interactive shimmer-btn">
                     BOOK YOUR SESSION
                   </div>
-                </div>
+                </HeroReveal>
               </div>
-              <p className="font-light text-base leading-150 text-black">
-                We don’t move to tire the body unnecessarily
-              </p>
-              <div className="flex items-end justify-between">
-                <div className="space-y-6">
-                  <div className="flex items-center justify-between w-86 border-b border-black pb-4">
+              <HeroReveal delay={0.2}>
+                <p className="font-light text-base leading-150 text-black">
+                  We don’t move to tire the body unnecessarily
+                </p>
+              </HeroReveal>
+              <HeroReveal delay={0.28} className="flex items-end justify-between">
+                <HeroStagger className="space-y-6">
+                  <RevealItem variant="left" className="flex items-center justify-between w-86 border-b border-black pb-4">
                     <div className="font-light text-base leading-150 text-black">
                       01
                     </div>
@@ -486,8 +510,8 @@ export default function Home() {
                       width={24}
                       height={24}
                     />
-                  </div>
-                  <div className="flex items-center justify-between w-86 border-b border-black pb-4">
+                  </RevealItem>
+                  <RevealItem variant="left" className="flex items-center justify-between w-86 border-b border-black pb-4">
                     <div className="font-light text-base leading-150 text-black">
                       02
                     </div>
@@ -500,8 +524,8 @@ export default function Home() {
                       width={24}
                       height={24}
                     />
-                  </div>
-                  <div className="flex items-center justify-between w-86 border-b border-black pb-4">
+                  </RevealItem>
+                  <RevealItem variant="left" className="flex items-center justify-between w-86 border-b border-black pb-4">
                     <div className="font-light text-base leading-150 text-black">
                       03
                     </div>
@@ -514,9 +538,9 @@ export default function Home() {
                       width={24}
                       height={24}
                     />
-                  </div>
-                </div>
-                <div className="space-y-4">
+                  </RevealItem>
+                </HeroStagger>
+                <HeroReveal delay={0.4} className="space-y-4">
                   <div className="inline-flex">
                     <div className="relative overflow-hidden w-10 h-10 rounded-full bg-gray-200">
                       <Image
@@ -554,15 +578,15 @@ export default function Home() {
                       Successful Body Transformations
                     </div>
                   </div>
-                </div>
-              </div>
+                </HeroReveal>
+              </HeroReveal>
             </div>
           </div>
         </section>
         <section className="pt-30 pb-15">
           <div className="container mx-auto">
             <div className="space-y-20">
-              <div className="space-y-10">
+              <Reveal className="space-y-10">
                 <div className="text-center text-base leading-150 text-black font-semibold">
                   — IMPACT —
                 </div>
@@ -590,48 +614,49 @@ export default function Home() {
                     — creating a space where movement inspires harmony.
                   </span>
                 </h4>
-              </div>
-              <div className="max-w-[1000px] mx-auto grid grid-cols-4 gap-25">
-                <div className="space-y-2">
+              </Reveal>
+              <RevealLine className="max-w-[1000px] mx-auto mb-20" delay={0.1} />
+              <RevealStagger className="max-w-[1000px] mx-auto grid grid-cols-4 gap-25">
+                <RevealItem variant="scale" className="space-y-2">
                   <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
-                    10
+                    <CountUp to={10} />
                   </h3>
                   <p className="text-center font-light text-grey text-base leading-150">
                     Certified pilates instructors team
                   </p>
-                </div>
-                <div className="space-y-2">
+                </RevealItem>
+                <RevealItem variant="scale" className="space-y-2">
                   <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
-                    8+
+                    <CountUp to={8} suffix="+" />
                   </h3>
                   <p className="text-center font-light text-grey text-base leading-150">
                     Years of experience in pilates practice
                   </p>
-                </div>
-                <div className="space-y-2">
+                </RevealItem>
+                <RevealItem variant="scale" className="space-y-2">
                   <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
-                    35
+                    <CountUp to={35} />
                   </h3>
                   <p className="text-center font-light text-grey text-base leading-150">
                     Empowering weekly pilates practice
                   </p>
-                </div>
-                <div className="space-y-2">
+                </RevealItem>
+                <RevealItem variant="scale" className="space-y-2">
                   <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
-                    120+
+                    <CountUp to={120} suffix="+" />
                   </h3>
                   <p className="text-center font-light text-grey text-base leading-150">
                     Empowered pilates members community
                   </p>
-                </div>
-              </div>
+                </RevealItem>
+              </RevealStagger>
             </div>
           </div>
         </section>
         <section className="py-15">
           <div className="container mx-auto">
             <div className="space-y-20">
-              <div className="flex items-end justify-between">
+              <Reveal className="flex items-end justify-between">
                 <div className="space-y-4">
                   <div className="text-base leading-150 text-black font-semibold">
                     — VALUE —
@@ -644,9 +669,9 @@ export default function Home() {
                   Discover the transformative benefits of pilates for body,
                   mind, and lifestyle.
                 </p>
-              </div>
-              <div className="flex gap-10">
-                <div className="w-[520px]">
+              </Reveal>
+              <Reveal className="flex gap-10" delay={0.08}>
+                <RevealImage className="w-[520px] h-[520px] rounded-xl">
                   <div className="relative overflow-hidden h-full w-full bg-gray-50 rounded-xl">
                     <Image
                       src="/images/value.jpg"
@@ -656,10 +681,10 @@ export default function Home() {
                       className="object-cover"
                     />
                   </div>
-                </div>
+                </RevealImage>
                 <div className="flex-1">
-                  <div className="grid grid-cols-2 gap-x-10">
-                    <div className="py-10 border-t border-b border-black">
+                  <RevealStagger fast className="grid grid-cols-2 gap-x-10">
+                    <RevealItem variant="blur" className="py-10 border-t border-b border-black">
                       <div className="space-y-10">
                         <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
                           <Image
@@ -679,8 +704,8 @@ export default function Home() {
                           </p>
                         </div>
                       </div>
-                    </div>
-                    <div className="py-10 border-t border-b border-black">
+                    </RevealItem>
+                    <RevealItem variant="blur" className="py-10 border-t border-b border-black">
                       <div className="space-y-10">
                         <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
                           <Image
@@ -700,8 +725,8 @@ export default function Home() {
                           </p>
                         </div>
                       </div>
-                    </div>
-                    <div className="py-10 border-b border-black">
+                    </RevealItem>
+                    <RevealItem variant="blur" className="py-10 border-b border-black">
                       <div className="space-y-10">
                         <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
                           <Image
@@ -721,8 +746,8 @@ export default function Home() {
                           </p>
                         </div>
                       </div>
-                    </div>
-                    <div className="py-10 border-b border-black">
+                    </RevealItem>
+                    <RevealItem variant="blur" className="py-10 border-b border-black">
                       <div className="space-y-10">
                         <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
                           <Image
@@ -742,33 +767,44 @@ export default function Home() {
                           </p>
                         </div>
                       </div>
-                    </div>
-                  </div>
+                    </RevealItem>
+                  </RevealStagger>
                 </div>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
         <section className="py-15">
           <div className="container mx-auto">
             <div className="space-y-20">
-              <div className="space-y-2">
+              <Reveal className="space-y-2">
                 <div className="space-y-4">
                   <div className="text-center text-base leading-150 text-black font-semibold">
                     — INSTRUCTORS —
                   </div>
-                  <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
-                    Guided by Passion and Purpose
-                  </h3>
+                  <TextReveal
+                    as="h3"
+                    text="Guided by Passion and Purpose"
+                    className="text-center text-[54px] leading-130 text-black tracking-[-2%]"
+                  />
                 </div>
                 <p className="text-center font-light text-grey text-base leading-150">
                   Passionate teachers guiding your journey with care.
                 </p>
-              </div>
-              <div className="relative">
+              </Reveal>
+              <Reveal className="relative" delay={0.08}>
                 <div className="max-w-114 mx-auto">
                   <div className="space-y-12">
                     <div className="relative h-[400px] w-[356px] mx-auto">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={current}
+                          initial={{ opacity: 0, scale: 0.96 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.96 }}
+                          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                          className="absolute inset-0"
+                        >
                       {cards
                         .slice()
                         .reverse()
@@ -836,11 +872,13 @@ export default function Home() {
                             </div>
                           );
                         })}
+                        </motion.div>
+                      </AnimatePresence>
                     </div>
                     <div className="flex items-center justify-center gap-3">
                       <div
                         onClick={prevSlide}
-                        className="w-10 h-10 rounded-full border border-black flex items-center justify-center"
+                        className="w-10 h-10 rounded-full border border-black flex items-center justify-center icon-btn"
                       >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -859,7 +897,7 @@ export default function Home() {
                       </div>
                       <div
                         onClick={nextSlide}
-                        className="w-10 h-10 rounded-full bg-black flex items-center justify-center"
+                        className="w-10 h-10 rounded-full bg-black flex items-center justify-center icon-btn"
                       >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -879,21 +917,21 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-                <div className="absolute w-full left-0 top-25 flex items-center justify-between">
-                  <div className="text-primary font-medium text-[160px] leading-120">
+                <div className="absolute w-full left-0 top-25 flex items-center justify-between pointer-events-none select-none">
+                  <Float duration={6} distance={12} className="text-primary font-medium text-[160px] leading-120">
                     ELITE
-                  </div>
-                  <div className="text-primary font-medium text-[160px] leading-120">
+                  </Float>
+                  <Float duration={7} distance={14} className="text-primary font-medium text-[160px] leading-120">
                     TEAM
-                  </div>
+                  </Float>
                 </div>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
         <section className="py-15">
           <div className="container mx-auto">
-            <div className="aspect-video bg-gray-200 w-full rounded-2xl p-10 relative overflow-hidden">
+            <Reveal className="aspect-video bg-gray-200 w-full rounded-2xl p-10 relative overflow-hidden">
               <Image
                 src="/images/video-bg.jpg"
                 alt="value_hero"
@@ -902,21 +940,25 @@ export default function Home() {
                 className="object-cover"
               />
               <div className="relative z-10 flex flex-col justify-between h-full">
-                <div className="space-y-20">
+                <RevealStagger fast className="space-y-20">
+                  <RevealItem variant="blur">
                   <h3 className="max-w-162 text-[54px] leading-130 text-white tracking-[-2%]">
                     Move with Strength and Graceful Serenity
                   </h3>
+                  </RevealItem>
+                  <RevealItem variant="fade">
                   <div className="text-base leading-150 text-white font-semibold">
                     — MINDFUL MOVEMENT JOURNEY —
                   </div>
-                </div>
-                <div className="flex items-center justify-between">
+                  </RevealItem>
+                </RevealStagger>
+                <Reveal className="flex items-center justify-between" delay={0.12} blur={false}>
                   <p className="max-w-96 text-base leading-150 text-white font-light">
                     Flow through each exercise to build core strength,
                     flexibility, and find inner balance.
                   </p>
                   <div className="flex items-center gap-4">
-                    <div className="bg-white px-6 py-4 rounded-full text-black text-base leading-150 font-semibold flex items-center justify-center gap-4">
+                    <div className="bg-white px-6 py-4 rounded-full text-black text-base leading-150 font-semibold flex items-center justify-center gap-4 btn-interactive shimmer-btn">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
@@ -933,7 +975,7 @@ export default function Home() {
                       </svg>
                       WATCH VIDEO
                     </div>
-                    <div className="h-14 w-14 rounded-full border border-white flex items-center justify-center">
+                    <div className="h-14 w-14 rounded-full border border-white flex items-center justify-center icon-btn hover:bg-white/10 play-pulse">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
@@ -952,34 +994,39 @@ export default function Home() {
                       </svg>
                     </div>
                   </div>
-                </div>
+                </Reveal>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
         <section className="py-15">
           <div className="container mx-auto">
             <div className="space-y-20">
-              <div className="flex items-end justify-between">
+              <Reveal className="flex items-end justify-between">
                 <div className="space-y-4">
                   <div className="text-base leading-150 text-black font-semibold">
                     — CLASSES —
                   </div>
-                  <h3 className="text-[54px] leading-130 text-black tracking-[-2%]">
-                    Find Your Perfect Class
-                  </h3>
+                  <TextReveal
+                    as="h3"
+                    text="Find Your Perfect Class"
+                    className="text-[54px] leading-130 text-black tracking-[-2%]"
+                  />
                 </div>
                 <p className="mb-2 max-w-100 font-light text-grey text-base leading-150">
                   From beginner-friendly sessions to advanced pilates, find the
                   class that suits you best.
                 </p>
-              </div>
-              <div className="space-y-12">
+              </Reveal>
+              <Reveal className="space-y-12" delay={0.08}>
+                <AnimatePresence mode="popLayout">
                 <div className="grid grid-cols-3 gap-4">
-                  {visibleClasses.map((item) => (
-                    <div
-                      key={item.title}
-                      className="group p-4 rounded-2xl transition-colors duration-300 hover:bg-black"
+                  {visibleClasses.map((item, index) => (
+                    <SlideIn
+                      key={`${item.title}-${currentSlide}`}
+                      index={index}
+                      direction="up"
+                      className="group p-4 rounded-2xl transition-colors duration-300 hover:bg-black cursor-pointer card-lift"
                     >
                       <div className="space-y-2">
                         <div className="w-full h-75 bg-gray-200 rounded-lg relative overflow-hidden">
@@ -988,7 +1035,7 @@ export default function Home() {
                             alt={item.title}
                             fill
                             priority
-                            className="object-cover"
+                            className="object-cover image-zoom"
                           />
                         </div>
                         <div className="space-y-4">
@@ -1070,9 +1117,10 @@ export default function Home() {
                           </div>
                         </div>
                       </div>
-                    </div>
+                    </SlideIn>
                   ))}
                 </div>
+                </AnimatePresence>
                 <div className="flex items-center justify-between gap-6">
                   <div className="flex-1 h-[2px] bg-primary rounded-full overflow-hidden">
                     <div
@@ -1088,7 +1136,7 @@ export default function Home() {
                   <div className="flex items-center justify-center gap-3">
                     <div
                       onClick={classPrevSlide}
-                      className="w-10 h-10 rounded-full border border-black flex items-center justify-center"
+                      className="w-10 h-10 rounded-full border border-black flex items-center justify-center icon-btn"
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -1107,7 +1155,7 @@ export default function Home() {
                     </div>
                     <div
                       onClick={classNextSlide}
-                      className="w-10 h-10 rounded-full bg-black flex items-center justify-center"
+                      className="w-10 h-10 rounded-full bg-black flex items-center justify-center icon-btn"
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -1126,13 +1174,13 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
         <section className="py-15">
           <div className="container mx-auto">
-            <div className="bg-primary py-10 px-12 rounded-2xl">
+            <Reveal className="bg-primary py-10 px-12 rounded-2xl">
               <div className="space-y-12">
                 <div className="space-y-4">
                   <div className="text-center text-base leading-150 text-black font-semibold">
@@ -1187,10 +1235,12 @@ export default function Home() {
                         </div>
 
                         <div>
-                          {day.classes.map((item) => (
-                            <div
+                          <RevealStagger fast>
+                          {day.classes.map((item, rowIndex) => (
+                            <RevealItem
                               key={item.id}
-                              className="flex items-center justify-between px-2 py-4 border-b border-white/20 last:border-0"
+                              variant="fade"
+                              className="flex items-center justify-between px-2 py-4 border-b border-white/20 last:border-0 row-hover rounded-lg cursor-pointer"
                             >
                               <div className="w-[8%] text-base font-light">
                                 {item.id}
@@ -1217,7 +1267,7 @@ export default function Home() {
                               </div>
 
                               <div className="w-[4%] flex justify-end">
-                                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-black">
+                                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-black icon-btn">
                                   <svg
                                     xmlns="http://www.w3.org/2000/svg"
                                     width="16"
@@ -1235,8 +1285,9 @@ export default function Home() {
                                   </svg>
                                 </div>
                               </div>
-                            </div>
+                            </RevealItem>
                           ))}
+                          </RevealStagger>
                         </div>
                       </div>
                     ))
@@ -1254,7 +1305,7 @@ export default function Home() {
                   <div className="flex items-center justify-center gap-3">
                     <div
                       onClick={handlePreviousSchedule}
-                      className={`w-10 h-10 rounded-full border border-black flex items-center justify-center transition-opacity ${
+                      className={`w-10 h-10 rounded-full border border-black flex items-center justify-center transition-opacity icon-btn ${
                         activeScheduleTab !== "ALL" || schedulePage === 0
                           ? "opacity-40 pointer-events-none"
                           : "cursor-pointer"
@@ -1277,7 +1328,7 @@ export default function Home() {
                     </div>
                     <div
                       onClick={handleNextSchedule}
-                      className={`w-10 h-10 rounded-full bg-black flex items-center justify-center transition-opacity ${
+                      className={`w-10 h-10 rounded-full bg-black flex items-center justify-center transition-opacity icon-btn ${
                         activeScheduleTab !== "ALL" ||
                         schedulePage === schedulePages.length - 1
                           ? "opacity-40 pointer-events-none"
@@ -1302,12 +1353,12 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
         <section className="py-15">
           <div className="container mx-auto">
-            <div className="bg-gray-200 p-10 rounded-2xl relative overflow-hidden">
+            <Reveal className="bg-gray-200 p-10 rounded-2xl relative overflow-hidden">
               <Image
                 src="/images/form-bg.jpg"
                 alt="value_hero"
@@ -1327,7 +1378,7 @@ export default function Home() {
                   </div>
                   <div className="space-y-4">
                     <div className="flex items-center gap-2">
-                      <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center">
+                      <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center icon-btn">
                         IG
                       </div>
                       <div className="text-base leading-150 text-white font-semibold">
@@ -1335,7 +1386,7 @@ export default function Home() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center">
+                      <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center icon-btn">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           width="20"
@@ -1355,7 +1406,7 @@ export default function Home() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center">
+                      <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center icon-btn">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           width="20"
@@ -1390,14 +1441,14 @@ export default function Home() {
                         </p>
                       </div>
                       <div className="grid grid-cols-2 gap-10">
-                        <div className="border-b-[0.5px] border-grey">
+                        <div className="border-b-[0.5px] border-grey input-focus">
                           <input
                             type="text"
                             placeholder="Name"
                             className="placeholder:text-grey placeholder:text-sm text-grey text-sm leading-150 font-light w-full outline-none py-4"
                           />
                         </div>
-                        <div className="border-b-[0.5px] border-grey">
+                        <div className="border-b-[0.5px] border-grey input-focus">
                           <input
                             type="text"
                             placeholder="Email"
@@ -1406,7 +1457,7 @@ export default function Home() {
                         </div>
                       </div>
                       <div className="grid grid-cols-1">
-                        <div className="border-b-[0.5px] border-grey">
+                        <div className="border-b-[0.5px] border-grey input-focus">
                           <input
                             type="text"
                             placeholder="Select Class"
@@ -1452,7 +1503,7 @@ export default function Home() {
                         </div>
                       </div>
                       <div className="grid grid-cols-1">
-                        <div className="border-b-[0.5px] border-grey">
+                        <div className="border-b-[0.5px] border-grey input-focus">
                           <textarea
                             rows={2}
                             placeholder="Message"
@@ -1461,7 +1512,7 @@ export default function Home() {
                         </div>
                       </div>
                       <div className="flex items-center justify-start">
-                        <div className="bg-black px-8 py-4 rounded-full text-white text-base leading-150 font-semibold">
+                        <div className="bg-black px-8 py-4 rounded-full text-white text-base leading-150 font-semibold btn-interactive">
                           RESERVE YOUR SPOT
                         </div>
                       </div>
@@ -1469,25 +1520,25 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
         <section className="py-15">
           <div className="container mx-auto">
             <div className="space-y-20">
-              <div className="space-y-4">
+              <Reveal className="space-y-4">
                 <div className="text-base leading-150 text-black font-semibold">
                   — TESTIMONIALS —
                 </div>
                 <h3 className="text-[54px] leading-130 text-black tracking-[-2%]">
                   Voices of Our Pilates Community
                 </h3>
-              </div>
-              <div className="flex w-full items-stretch items-start gap-45">
+              </Reveal>
+              <Reveal className="flex w-full items-stretch items-start gap-45" delay={0.08}>
                 <div className="w-66 flex flex-col justify-end">
                   <div className="space-y-4">
                     <h2 className="text-[64px] leading-120 tracking-[-2%]">
-                      120+
+                      <CountUp to={120} suffix="+" />
                     </h2>
                     <div className="inline-flex px-5 py-2 bg-primary rounded-full text-black text-base leading-150 font-light">
                       Empowered pilates members
@@ -1496,27 +1547,25 @@ export default function Home() {
                 </div>
                 <div className="flex-1">
                   <div className="space-y-10">
-                    <div className="space-y-10">
-                      {visibleTestimonials.map((item) => (
-                        <div
-                          key={item.name}
-                          className="flex items-start gap-10"
-                        >
+                    <AnimatePresence mode="wait">
+                    <RevealStagger fast key={testimonialSlideIndex} className="space-y-10">
+                      {visibleTestimonials.map((item, index) => (
+                        <RevealItem key={item.name} variant="left" className="flex items-start gap-10">
                           <div className="w-40 h-40 rounded-lg overflow-hidden relative">
                             <Image
                               src={item.image}
                               alt={item.name}
                               fill
-                              className="object-cover"
+                              className="object-cover image-zoom"
                             />
                           </div>
 
                           <div className="flex-1 border-t border-grey pt-6">
                             <div className="space-y-6">
                               <div className="flex gap-2">
-                                {Array.from({ length: 5 }).map((_, index) => (
+                                {Array.from({ length: 5 }).map((_, starIndex) => (
                                   <Image
-                                    key={index}
+                                    key={starIndex}
                                     src="/star.png"
                                     alt="star"
                                     width={21}
@@ -1534,9 +1583,10 @@ export default function Home() {
                               </div>
                             </div>
                           </div>
-                        </div>
+                        </RevealItem>
                       ))}
-                    </div>
+                    </RevealStagger>
+                    </AnimatePresence>
                     <div className="flex items-center justify-between gap-6">
                       <div className="flex-1 h-[2px] bg-primary rounded-full overflow-hidden">
                         <div
@@ -1554,7 +1604,7 @@ export default function Home() {
                       <div className="flex items-center justify-center gap-3">
                         <div
                           onClick={handlePrevTestimonials}
-                          className={`w-10 h-10 rounded-full border border-black flex items-center justify-center transition-opacity ${
+                          className={`w-10 h-10 rounded-full border border-black flex items-center justify-center transition-opacity icon-btn ${
                             testimonialSlideIndex === 0
                               ? "opacity-40 pointer-events-none"
                               : "cursor-pointer"
@@ -1577,7 +1627,7 @@ export default function Home() {
                         </div>
                         <div
                           onClick={handleNextTestimonials}
-                          className={`w-10 h-10 rounded-full bg-black flex items-center justify-center transition-opacity ${
+                          className={`w-10 h-10 rounded-full bg-black flex items-center justify-center transition-opacity icon-btn ${
                             testimonialSlideIndex >=
                             testimonialSlides.length - visibleTestimonialCount
                               ? "opacity-40 pointer-events-none"
@@ -1603,32 +1653,34 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
         <section className="py-15">
           <div className="container mx-auto">
             <div className="space-y-20">
-              <div className="space-y-4">
+              <Reveal className="space-y-4">
                 <div className="text-center text-base leading-150 text-black font-semibold">
                   — MEMBERSHIP —
                 </div>
                 <div className="space-y-2">
-                  <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
-                    Join the Movement, Feel the Change
-                  </h3>
+                  <TextReveal
+                    as="h3"
+                    text="Join the Movement, Feel the Change"
+                    className="text-center text-[54px] leading-130 text-black tracking-[-2%]"
+                  />
                   <p className="text-center font-light text-base leading-150 text-grey">
                     Flexible options to support your wellness journey.
                   </p>
                 </div>
-              </div>
-              <div className="space-y-12">
+              </Reveal>
+              <Reveal className="space-y-12" delay={0.08}>
                 <div className="flex items-center justify-center gap-3">
                   <div className="font-semibold text-base leading-150 text-black">
                     Monthly
                   </div>
-                  <div className="border border-black w-12 px-1 py-[3px] rounded-full">
+                  <div className="border border-black w-12 px-1 py-[3px] rounded-full cursor-pointer btn-interactive">
                     <div className="h-2.5 w-5 bg-black rounded-full" />
                   </div>
                   <div className="font-light text-base leading-150 text-black">
@@ -1636,8 +1688,8 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="bg-primary py-6 px-4 rounded-2xl">
-                  <div className="grid grid-cols-3 gap-6">
-                    <div className="p-6 rounded-2xl">
+                  <RevealStagger className="grid grid-cols-3 gap-6">
+                    <RevealItem variant="scale" className="p-6 rounded-2xl card-lift">
                       <div className="space-y-10">
                         <div className="space-y-6">
                           <div className="text-black text-lg leading-140 font-semibold">
@@ -1725,11 +1777,11 @@ export default function Home() {
                           </div>
                         </div>
                       </div>
-                      <div className="text-black py-4 border border-black text-center rounded-full text-base leading-150 font-semibold">
+                      <div className="text-black py-4 border border-black text-center rounded-full text-base leading-150 font-semibold btn-interactive shimmer-btn">
                         CHOOSE YOUR PLAN
                       </div>
-                    </div>
-                    <div className="p-6 bg-black rounded-2xl">
+                    </RevealItem>
+                    <RevealItem variant="scale" className="p-6 bg-black rounded-2xl card-lift">
                       <div className="space-y-10">
                         <div className="space-y-6">
                           <div className="flex items-center justify-between">
@@ -1823,11 +1875,11 @@ export default function Home() {
                           </div>
                         </div>
                       </div>
-                      <div className="text-black py-4 bg-white text-center rounded-full text-base leading-150 font-semibold">
+                      <div className="text-black py-4 bg-white text-center rounded-full text-base leading-150 font-semibold btn-interactive shimmer-btn">
                         CHOOSE YOUR PLAN
                       </div>
-                    </div>
-                    <div className="p-6 rounded-2xl">
+                    </RevealItem>
+                    <RevealItem variant="scale" className="p-6 rounded-2xl card-lift">
                       <div className="space-y-10">
                         <div className="space-y-6">
                           <div className="text-black text-lg leading-140 font-semibold">
@@ -1915,34 +1967,36 @@ export default function Home() {
                           </div>
                         </div>
                       </div>
-                      <div className="text-black py-4 border border-black text-center rounded-full text-base leading-150 font-semibold">
+                      <div className="text-black py-4 border border-black text-center rounded-full text-base leading-150 font-semibold btn-interactive shimmer-btn">
                         CHOOSE YOUR PLAN
                       </div>
-                    </div>
-                  </div>
+                    </RevealItem>
+                  </RevealStagger>
                 </div>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
         <section className="pt-15 pb-30">
           <div className="container mx-auto">
             <div className="space-y-20">
-              <div className="space-y-4">
+              <Reveal className="space-y-4">
                 <div className="text-center text-base leading-150 text-black font-semibold">
                   — FREQUENTLY ASKED QUESTIONS —
                 </div>
-                <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
-                  Quick Answers for Curious Minds
-                </h3>
-              </div>
-              <div className="max-w-200 mx-auto space-y-12">
+                <TextReveal
+                  as="h3"
+                  text="Quick Answers for Curious Minds"
+                  className="text-center text-[54px] leading-130 text-black tracking-[-2%]"
+                />
+              </Reveal>
+              <Reveal className="max-w-200 mx-auto space-y-12" delay={0.08}>
                 <div className="space-y-0">
                   {faqItems.map((faq, index) => (
                     <div key={faq.id} className="border-b border-grey/50">
                       <button
                         onClick={() => handleFaqToggle(index)}
-                        className="w-full flex items-center justify-between gap-10 py-8 text-left cursor-pointer"
+                        className="w-full flex items-center justify-between gap-10 py-8 text-left cursor-pointer faq-trigger"
                       >
                         <div className="w-5 text-lg font-semibold">
                           {faq.id}
@@ -1952,10 +2006,9 @@ export default function Home() {
                           {faq.question}
                         </div>
 
-                        <div
-                          className={`transition-transform duration-300 ${
-                            openedFaq === index ? "rotate-180" : ""
-                          }`}
+                        <motion.div
+                          animate={{ rotate: openedFaq === index ? 180 : 0 }}
+                          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                         >
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -1971,22 +2024,14 @@ export default function Home() {
                           >
                             <path d="m6 9 6 6 6-6" />
                           </svg>
-                        </div>
+                        </motion.div>
                       </button>
 
-                      <div
-                        className={`grid transition-all duration-300 ease-in-out ${
-                          openedFaq === index
-                            ? "grid-rows-[1fr] pb-8"
-                            : "grid-rows-[0fr]"
-                        }`}
-                      >
-                        <div className="overflow-hidden">
+                      <FaqPanel isOpen={openedFaq === index}>
                           <p className="pl-15 pr-10 text-base leading-150 text-grey">
                             {faq.answer}
                           </p>
-                        </div>
-                      </div>
+                      </FaqPanel>
                     </div>
                   ))}
                 </div>
@@ -1995,24 +2040,27 @@ export default function Home() {
                     Questions? We're Here to Help.
                   </div>
                   <div className="flex items-center justify-center">
-                    <div className="bg-black px-20 py-4 rounded-full text-white text-base leading-150 font-semibold">
+                    <div className="bg-black px-20 py-4 rounded-full text-white text-base leading-150 font-semibold btn-interactive shimmer-btn">
                       LET US KNOW
                     </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
       </main>
       <footer className="bg-black">
         <div className="container mx-auto">
-          <div className="py-20">
+          <Reveal className="py-20">
             <div className="space-y-10">
-              <h3 className="text-center text-[54px] leading-130 text-white tracking-[-2%]">
-                Subscribe Our Newsletter
-              </h3>
-              <div className="max-w-100 border border-grey p-2 pl-6 rounded-full mx-auto flex items-center justify-between">
+              <TextReveal
+                as="h3"
+                text="Subscribe Our Newsletter"
+                className="text-center text-[54px] leading-130 text-white tracking-[-2%]"
+                delay={0.1}
+              />
+              <div className="max-w-100 border border-grey p-2 pl-6 rounded-full mx-auto flex items-center justify-between input-focus">
                 <div className="flex-1 flex items-center gap-4">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -2034,7 +2082,7 @@ export default function Home() {
                     className="text-grey text-sm leading-150 outline-none flex-1 w-full"
                   />
                 </div>
-                <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center icon-btn">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="20"
@@ -2118,8 +2166,8 @@ export default function Home() {
                 </div>
               </div>
             </div>
-          </div>
-          <div className="py-20 border-t border-grey">
+          </Reveal>
+          <Reveal className="py-20 border-t border-grey" delay={0.06}>
             <div className="flex items-stretch items-start justify-between">
               <div className="w-100 flex flex-col justify-between">
                 <div className="space-y-6">
@@ -2140,19 +2188,19 @@ export default function Home() {
               </div>
               <div className="w-170 space-y-12">
                 <div className="flex items-center justify-between">
-                  <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full">
+                  <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
                     HOME
                   </div>
-                  <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full">
+                  <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
                     ABOUT
                   </div>
-                  <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full">
+                  <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
                     SCHEDULE
                   </div>
-                  <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full">
+                  <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
                     CLASSES
                   </div>
-                  <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full">
+                  <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
                     CONTACT
                   </div>
                 </div>
@@ -2232,20 +2280,20 @@ export default function Home() {
                     NY 10001, USA
                   </div>
                   <div className="flex items-center gap-4">
-                    <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center">
+                    <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center icon-btn">
                       IG
                     </div>
-                    <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center">
+                    <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center icon-btn">
                       FB
                     </div>
-                    <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center">
+                    <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center icon-btn">
                       YT
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </footer>
     </>
