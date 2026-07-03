@@ -103,7 +103,7 @@ const ScheduleSection = () => {
                     <div>
                       <RevealStagger fast>
                         {day.classes.map((item, rowIndex) => (
-                          <>
+                          <div key={rowIndex}>
                             <RevealItem
                               key={item.id}
                               variant="fade"
@@ -192,7 +192,7 @@ const ScheduleSection = () => {
                                 </div>
                               </div>
                             </RevealItem>
-                          </>
+                          </div>
                         ))}
                       </RevealStagger>
                     </div>
