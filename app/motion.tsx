@@ -490,7 +490,7 @@ export function FaqPanel({ isOpen, children }: FaqPanelProps) {
           transition={{ duration: 0.4, ease: EASE_SMOOTH }}
           className="overflow-hidden"
         >
-          <div className="pb-8">{children}</div>
+          <div className="pb-6 md:pb-8">{children}</div>
         </motion.div>
       )}
     </AnimatePresence>
