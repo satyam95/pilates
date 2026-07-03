@@ -20,271 +20,13 @@ import {
   TextReveal,
   motion,
 } from "./motion";
-
-const testimonials = [
-  {
-    image: "/images/testimonial_1.jpg",
-    name: "Graham Brooks",
-    role: "Athletic Conditioning Expert",
-  },
-  {
-    image: "/images/testimonial_2.jpg",
-    name: "Emma Wilson",
-    role: "Fitness Coach",
-  },
-  {
-    image: "/images/testimonial_3.jpg",
-    name: "John Carter",
-    role: "Nutrition Specialist",
-  },
-];
-
-const classSlides = [
-  {
-    title: "Mat Pilates",
-    image: "/images/class_1.jpg",
-    level: "Beginner",
-    duration: "45 min",
-    focus: "Core Strength & Breathing",
-    description:
-      "Gentle mat exercises focused on core activation and controlled breathing.",
-  },
-  {
-    title: "Reformer Pilates",
-    image: "/images/class_2.jpg",
-    level: "Intermediate",
-    duration: "60 min",
-    focus: "Strength & Posture",
-    description:
-      "Equipment-based training designed to tone muscles and improve posture.",
-  },
-  {
-    title: "Pilates for Athletes",
-    image: "/images/class_3.jpg",
-    level: "Advanced",
-    duration: "60 min",
-    focus: "Peak Performance",
-    description:
-      "Performance-driven sessions targeting strength, balance, and endurance.",
-  },
-  {
-    title: "Prenatal Pilates",
-    image: "/images/class_1.jpg",
-    level: "Beginner",
-    duration: "45 min",
-    focus: "Mobility",
-    description: "Safe and effective exercises for expecting mothers.",
-  },
-  {
-    title: "Power Pilates",
-    image: "/images/class_2.jpg",
-    level: "Advanced",
-    duration: "60 min",
-    focus: "Full Body",
-    description: "High-intensity Pilates for strength and endurance.",
-  },
-];
-
-const weeklySchedule = [
-  {
-    day: "MONDAY",
-    classes: [
-      {
-        id: "01",
-        time: "06:00 AM - 06:50 AM",
-        duration: "50 Minutes",
-        trainer: "Carl White",
-        className: "Mat Pilates",
-        studio: "Studio B",
-      },
-      {
-        id: "02",
-        time: "08:00 AM - 08:45 AM",
-        duration: "45 Minutes",
-        trainer: "Andrea Hartman",
-        className: "Evening Relaxation Pilates",
-        studio: "Studio A",
-      },
-    ],
-  },
-  {
-    day: "TUESDAY",
-    classes: [
-      {
-        id: "01",
-        time: "05:30 AM - 06:15 AM",
-        duration: "45 Minutes",
-        trainer: "Lena Chen",
-        className: "Prenatal Pilates",
-        studio: "Studio A",
-      },
-      {
-        id: "02",
-        time: "07:30 AM - 08:30 AM",
-        duration: "60 Minutes",
-        trainer: "Graham Brooks",
-        className: "Reformer Pilates",
-        studio: "Studio C",
-      },
-    ],
-  },
-  {
-    day: "WEDNESDAY",
-    classes: [
-      {
-        id: "01",
-        time: "07:00 AM - 07:50 AM",
-        duration: "50 Minutes",
-        trainer: "Clara Jensen",
-        className: "Gentle Flow Pilates",
-        studio: "Studio C",
-      },
-      {
-        id: "02",
-        time: "09:00 AM - 09:45 AM",
-        duration: "45 Minutes",
-        trainer: "Daniel Reyes",
-        className: "Power Pilates",
-        studio: "Studio A",
-      },
-    ],
-  },
-  {
-    day: "THURSDAY",
-    classes: [
-      {
-        id: "01",
-        time: "07:00 AM - 07:50 AM",
-        duration: "50 Minutes",
-        trainer: "Clara Jensen",
-        className: "Gentle Flow Pilates",
-        studio: "Studio C",
-      },
-      {
-        id: "02",
-        time: "09:00 AM - 09:45 AM",
-        duration: "45 Minutes",
-        trainer: "Daniel Reyes",
-        className: "Power Pilates",
-        studio: "Studio A",
-      },
-    ],
-  },
-  {
-    day: "FRIDAY",
-    classes: [
-      {
-        id: "01",
-        time: "07:00 AM - 07:50 AM",
-        duration: "50 Minutes",
-        trainer: "Clara Jensen",
-        className: "Gentle Flow Pilates",
-        studio: "Studio C",
-      },
-      {
-        id: "02",
-        time: "09:00 AM - 09:45 AM",
-        duration: "45 Minutes",
-        trainer: "Daniel Reyes",
-        className: "Power Pilates",
-        studio: "Studio A",
-      },
-    ],
-  },
-  {
-    day: "SATURDAY",
-    classes: [
-      {
-        id: "01",
-        time: "07:00 AM - 07:50 AM",
-        duration: "50 Minutes",
-        trainer: "Clara Jensen",
-        className: "Gentle Flow Pilates",
-        studio: "Studio C",
-      },
-      {
-        id: "02",
-        time: "09:00 AM - 09:45 AM",
-        duration: "45 Minutes",
-        trainer: "Daniel Reyes",
-        className: "Power Pilates",
-        studio: "Studio A",
-      },
-    ],
-  },
-];
-
-const testimonialSlides = [
-  {
-    image: "/images/client_1.jpg",
-    name: "Amber Flinch",
-    review:
-      "Alluna helped me regain strength after pregnancy. I feel healthier every day. The instructors are patient and truly understand each member's needs.",
-  },
-  {
-    image: "/images/client_2.jpg",
-    name: "Betrand Lee",
-    review:
-      "As an athlete, Pilates improved my flexibility and reduced injuries. I feel stronger, more balanced, and ready to perform at my best.",
-  },
-  {
-    image: "/images/client_3.jpg",
-    name: "Clara Simmons",
-    review:
-      "I love the relaxing atmosphere and supportive instructors at Alluna. Every class feels like a personal retreat from my busy schedule.",
-  },
-  {
-    image: "/images/client_1.jpg",
-    name: "James Carter",
-    review:
-      "The instructors are knowledgeable and the classes are always engaging. Highly recommended.",
-  },
-  {
-    image: "/images/client_2.jpg",
-    name: "Sophia Hall",
-    review:
-      "I've never felt stronger. Every session motivates me to keep improving.",
-  },
-  {
-    image: "/images/client_3.jpg",
-    name: "Emma Wilson",
-    review:
-      "Fantastic studio with an amazing community and excellent instructors.",
-  },
-];
-
-const faqItems = [
-  {
-    id: "01",
-    question: "Do I need prior experience to join?",
-    answer:
-      "No. Our classes are designed for all fitness levels, from complete beginners to experienced practitioners.",
-  },
-  {
-    id: "02",
-    question: "What should I bring to class?",
-    answer:
-      "Wear comfortable workout clothes, bring a water bottle, and a towel. All Pilates equipment is provided.",
-  },
-  {
-    id: "03",
-    question: "Is online booking available?",
-    answer:
-      "Yes. You can easily reserve your classes online through our website or mobile app.",
-  },
-  {
-    id: "04",
-    question: "Can I switch membership plans?",
-    answer:
-      "Absolutely. You can upgrade or change your membership at any time by contacting our team.",
-  },
-  {
-    id: "05",
-    question: "Are classes suitable during pregnancy?",
-    answer:
-      "Yes. We offer dedicated prenatal Pilates classes taught by certified instructors.",
-  },
-];
+import {
+  classSlides,
+  faqItems,
+  testimonials,
+  testimonialSlides,
+  weeklySchedule,
+} from "@/data";
 
 const scheduleTabs = [
   "ALL",
@@ -298,7 +40,6 @@ const scheduleTabs = [
 ];
 
 export default function Home() {
-  const [scrolled, setScrolled] = useState(false);
   const [current, setCurrent] = useState(0);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [activeScheduleTab, setActiveScheduleTab] = useState("ALL");
@@ -389,576 +130,454 @@ export default function Home() {
     testimonialSlideIndex + visibleTestimonialCount,
   );
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <>
-      <HeaderReveal
-        className={`fixed left-1/2 -translate-x-1/2 w-full z-50 transition-all duration-500 ease-out ${
-          scrolled ? "top-3" : "top-0"
-        }`}
-      >
-        <div
-          className={`flex items-center justify-between rounded-full transition-all duration-500 ease-out ${
-            scrolled
-              ? "container mx-auto bg-white/90 backdrop-blur-lg shadow-xl px-6 py-3"
-              : "container mx-auto px-0 py-4 bg-transparent"
-          }`}
-        >
-          <Image src="/logo.png" alt="logo" width={168} height={32} />
-          <nav>
-            <ul className="flex items-center gap-4">
-              <li className="text-base leading-150 font-semibold uppercase bg-white px-6 py-2 rounded-full nav-link">
-                Home
-              </li>
-              <li className="text-base leading-150 font-semibold uppercase px-6 py-2 rounded-full nav-link">
-                About
-              </li>
-              <li className="text-base leading-150 font-semibold uppercase px-6 py-2 rounded-full nav-link">
-                Classes
-              </li>
-              <li className="text-base leading-150 font-semibold uppercase px-6 py-2 rounded-full nav-link">
-                Contact
-              </li>
-            </ul>
-          </nav>
-          <div className="border border-black rounded-full py-2 px-4 text-black text-base leading-150 font-semibold flex items-center gap-2 btn-interactive hover:bg-black hover:text-white">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="text-black"
-            >
-              <path d="M8 2v4" />
-              <path d="M16 2v4" />
-              <rect width="18" height="18" x="3" y="4" rx="2" />
-              <path d="M3 10h18" />
-              <path d="M8 14h.01" />
-              <path d="M12 14h.01" />
-              <path d="M16 14h.01" />
-              <path d="M8 18h.01" />
-              <path d="M12 18h.01" />
-              <path d="M16 18h.01" />
-            </svg>
-            SCHEDULE
-          </div>
-        </div>
-      </HeaderReveal>
-      <main>
-        <section className="relative pt-[calc(4rem+5rem)] pb-50 overflow-hidden">
-          <ParallaxImage className="-z-20">
-            <Image
-              src="/images/hero.jpg"
-              alt="hero image"
-              fill
-              priority
-              className="object-cover"
-            />
-          </ParallaxImage>
-          <div className="absolute inset-0 bg-black/20 -z-10" />
-          <div className="container relative z-10 mx-auto">
+    <main>
+      <section className="relative pt-[calc(4rem+5rem)] pb-50 overflow-hidden">
+        <ParallaxImage className="-z-20">
+          <Image
+            src="/images/hero.jpg"
+            alt="hero image"
+            fill
+            priority
+            className="object-cover"
+          />
+        </ParallaxImage>
+        <div className="absolute inset-0 bg-black/20 -z-10" />
+        <div className="container relative z-10 mx-auto">
+          <div className="space-y-12">
             <div className="space-y-12">
-              <div className="space-y-12">
-                <HeroReveal className="space-y-4">
-                  <TextReveal
-                    as="h2"
-                    text="Stronger Core, Stronger You"
-                    className="text-center text-[64px] leading-120 tracking-[-2%] italic"
-                  />
-                  <p className="text-center font-light text-base leading-150 text-black max-w-155 mx-auto">
-                    Strengthen your body, calm your mind, and embrace mindful
-                    movement with our expert-led pilates sessions.
-                  </p>
-                </HeroReveal>
-                <HeroReveal delay={0.12} className="flex items-center justify-center">
-                  <div className="bg-black px-8 py-4 rounded-full text-white text-base leading-150 font-semibold btn-interactive shimmer-btn">
-                    BOOK YOUR SESSION
-                  </div>
-                </HeroReveal>
-              </div>
-              <HeroReveal delay={0.2}>
-                <p className="font-light text-base leading-150 text-black">
-                  We don’t move to tire the body unnecessarily
+              <HeroReveal className="space-y-4">
+                <TextReveal
+                  as="h2"
+                  text="Stronger Core, Stronger You"
+                  className="text-center text-[64px] leading-120 tracking-[-2%] italic"
+                />
+                <p className="text-center font-light text-base leading-150 text-black max-w-155 mx-auto">
+                  Strengthen your body, calm your mind, and embrace mindful
+                  movement with our expert-led pilates sessions.
                 </p>
               </HeroReveal>
-              <HeroReveal delay={0.28} className="flex items-end justify-between">
-                <HeroStagger className="space-y-6">
-                  <RevealItem variant="left" className="flex items-center justify-between w-86 border-b border-black pb-4">
-                    <div className="font-light text-base leading-150 text-black">
-                      01
-                    </div>
-                    <div className="font-light text-base leading-150 text-black">
-                      Move gracefully in harmony.
-                    </div>
-                    <Image
-                      src="/flower.png"
-                      alt="flower icon"
-                      width={24}
-                      height={24}
-                    />
-                  </RevealItem>
-                  <RevealItem variant="left" className="flex items-center justify-between w-86 border-b border-black pb-4">
-                    <div className="font-light text-base leading-150 text-black">
-                      02
-                    </div>
-                    <div className="font-light text-base leading-150 text-black">
-                      Breathe deeply in stillness.
-                    </div>
-                    <Image
-                      src="/heart.png"
-                      alt="flower icon"
-                      width={24}
-                      height={24}
-                    />
-                  </RevealItem>
-                  <RevealItem variant="left" className="flex items-center justify-between w-86 border-b border-black pb-4">
-                    <div className="font-light text-base leading-150 text-black">
-                      03
-                    </div>
-                    <div className="font-light text-base leading-150 text-black">
-                      Embrace mindful resilience.
-                    </div>
-                    <Image
-                      src="/lotus.png"
-                      alt="flower icon"
-                      width={24}
-                      height={24}
-                    />
-                  </RevealItem>
-                </HeroStagger>
-                <HeroReveal delay={0.4} className="space-y-4">
-                  <div className="inline-flex">
-                    <div className="relative overflow-hidden w-10 h-10 rounded-full bg-gray-200">
-                      <Image
-                        src="/images/avatar_1.jpg"
-                        alt="avatar_1"
-                        fill
-                        priority
-                        className="object-cover"
-                      />
-                    </div>
-                    <div className="relative overflow-hidden -ml-2.5 w-10 h-10 rounded-full bg-gray-200">
-                      <Image
-                        src="/images/avatar_2.jpg"
-                        alt="avatar_2"
-                        fill
-                        priority
-                        className="object-cover"
-                      />
-                    </div>
-                    <div className="relative overflow-hidden -ml-2.5 w-10 h-10 rounded-full bg-gray-200">
-                      <Image
-                        src="/images/avatar_3.jpg"
-                        alt="avatar_3"
-                        fill
-                        priority
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
-                  <div className="flex items-end gap-2">
-                    <div className="text-[32px] leading-140 text-black">
-                      50+
-                    </div>
-                    <div className="font-light text-base leading-150 text-black">
-                      Successful Body Transformations
-                    </div>
-                  </div>
-                </HeroReveal>
+              <HeroReveal
+                delay={0.12}
+                className="flex items-center justify-center"
+              >
+                <div className="bg-black px-8 py-4 rounded-full text-white text-base leading-150 font-semibold btn-interactive shimmer-btn">
+                  BOOK YOUR SESSION
+                </div>
               </HeroReveal>
             </div>
-          </div>
-        </section>
-        <section className="pt-30 pb-15">
-          <div className="container mx-auto">
-            <div className="space-y-20">
-              <Reveal className="space-y-10">
-                <div className="text-center text-base leading-150 text-black font-semibold">
-                  — IMPACT —
-                </div>
-                <h4 className="text-center max-w-[1034px] mx-auto text-[32px] leading-[140%] text-black">
-                  A growing community dedicated{" "}
-                  <span className="inline-flex align-middle py-1 px-3.5 bg-primary rounded-full mx-1">
-                    <Image
-                      src="/lotus.png"
-                      alt="lotus icon"
-                      width={24}
-                      height={24}
-                    />
-                  </span>{" "}
-                  to health and wellness, empowering each other to build{" "}
-                  <span className="text-grey">
-                    strength, find balance, and embrace mindful{" "}
-                    <span className="inline-flex w-15 h-8 align-middle py-1 px-3.5 bg-primary rounded-full mx-1">
-                      {/* <Image
-                    src="/lotus.png"
-                    alt="lotus icon"
+            <HeroReveal delay={0.2}>
+              <p className="font-light text-base leading-150 text-black">
+                We don’t move to tire the body unnecessarily
+              </p>
+            </HeroReveal>
+            <HeroReveal delay={0.28} className="flex items-end justify-between">
+              <HeroStagger className="space-y-6">
+                <RevealItem
+                  variant="left"
+                  className="flex items-center justify-between w-86 border-b border-black pb-4"
+                >
+                  <div className="font-light text-base leading-150 text-black">
+                    01
+                  </div>
+                  <div className="font-light text-base leading-150 text-black">
+                    Move gracefully in harmony.
+                  </div>
+                  <Image
+                    src="/flower.png"
+                    alt="flower icon"
                     width={24}
                     height={24}
-                  /> */}
-                    </span>{" "}
-                    — creating a space where movement inspires harmony.
-                  </span>
-                </h4>
-              </Reveal>
-              <RevealLine className="max-w-[1000px] mx-auto mb-20" delay={0.1} />
-              <RevealStagger className="max-w-[1000px] mx-auto grid grid-cols-4 gap-25">
-                <RevealItem variant="scale" className="space-y-2">
-                  <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
-                    <CountUp to={10} />
-                  </h3>
-                  <p className="text-center font-light text-grey text-base leading-150">
-                    Certified pilates instructors team
-                  </p>
+                  />
                 </RevealItem>
-                <RevealItem variant="scale" className="space-y-2">
-                  <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
-                    <CountUp to={8} suffix="+" />
-                  </h3>
-                  <p className="text-center font-light text-grey text-base leading-150">
-                    Years of experience in pilates practice
-                  </p>
-                </RevealItem>
-                <RevealItem variant="scale" className="space-y-2">
-                  <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
-                    <CountUp to={35} />
-                  </h3>
-                  <p className="text-center font-light text-grey text-base leading-150">
-                    Empowering weekly pilates practice
-                  </p>
-                </RevealItem>
-                <RevealItem variant="scale" className="space-y-2">
-                  <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
-                    <CountUp to={120} suffix="+" />
-                  </h3>
-                  <p className="text-center font-light text-grey text-base leading-150">
-                    Empowered pilates members community
-                  </p>
-                </RevealItem>
-              </RevealStagger>
-            </div>
-          </div>
-        </section>
-        <section className="py-15">
-          <div className="container mx-auto">
-            <div className="space-y-20">
-              <Reveal className="flex items-end justify-between">
-                <div className="space-y-4">
-                  <div className="text-base leading-150 text-black font-semibold">
-                    — VALUE —
+                <RevealItem
+                  variant="left"
+                  className="flex items-center justify-between w-86 border-b border-black pb-4"
+                >
+                  <div className="font-light text-base leading-150 text-black">
+                    02
                   </div>
-                  <h3 className="text-[54px] leading-130 text-black tracking-[-2%]">
-                    Why Choose Alluna Pilates
-                  </h3>
-                </div>
-                <p className="mb-2 max-w-100 font-light text-grey text-base leading-150">
-                  Discover the transformative benefits of pilates for body,
-                  mind, and lifestyle.
-                </p>
-              </Reveal>
-              <Reveal className="flex gap-10" delay={0.08}>
-                <RevealImage className="w-[520px] h-[520px] rounded-xl">
-                  <div className="relative overflow-hidden h-full w-full bg-gray-50 rounded-xl">
+                  <div className="font-light text-base leading-150 text-black">
+                    Breathe deeply in stillness.
+                  </div>
+                  <Image
+                    src="/heart.png"
+                    alt="flower icon"
+                    width={24}
+                    height={24}
+                  />
+                </RevealItem>
+                <RevealItem
+                  variant="left"
+                  className="flex items-center justify-between w-86 border-b border-black pb-4"
+                >
+                  <div className="font-light text-base leading-150 text-black">
+                    03
+                  </div>
+                  <div className="font-light text-base leading-150 text-black">
+                    Embrace mindful resilience.
+                  </div>
+                  <Image
+                    src="/lotus.png"
+                    alt="flower icon"
+                    width={24}
+                    height={24}
+                  />
+                </RevealItem>
+              </HeroStagger>
+              <HeroReveal delay={0.4} className="space-y-4">
+                <div className="inline-flex">
+                  <div className="relative overflow-hidden w-10 h-10 rounded-full bg-gray-200">
                     <Image
-                      src="/images/value.jpg"
-                      alt="value_hero"
+                      src="/images/avatar_1.jpg"
+                      alt="avatar_1"
                       fill
                       priority
                       className="object-cover"
                     />
                   </div>
-                </RevealImage>
-                <div className="flex-1">
-                  <RevealStagger fast className="grid grid-cols-2 gap-x-10">
-                    <RevealItem variant="blur" className="py-10 border-t border-b border-black">
-                      <div className="space-y-10">
-                        <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-                          <Image
-                            src="/dumbbell.png"
-                            alt="dumbbell icon"
-                            height={24}
-                            width={24}
-                          />
-                        </div>
-                        <div className="space-y-4">
-                          <h4 className="text-black text-2xl leading-140 font-semibold">
-                            Improved Core Strength
-                          </h4>
-                          <p className="text-grey text-base leading-150 font-light">
-                            Develop strength and balance through precise,
-                            core-centered movements.
-                          </p>
-                        </div>
-                      </div>
-                    </RevealItem>
-                    <RevealItem variant="blur" className="py-10 border-t border-b border-black">
-                      <div className="space-y-10">
-                        <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-                          <Image
-                            src="/command.png"
-                            alt="dumbbell icon"
-                            height={24}
-                            width={24}
-                          />
-                        </div>
-                        <div className="space-y-4">
-                          <h4 className="text-black text-2xl leading-140 font-semibold">
-                            Increased Flexibility
-                          </h4>
-                          <p className="text-grey text-base leading-150 font-light">
-                            Expand your mobility with smooth and intentional
-                            motion towards inner harmony.
-                          </p>
-                        </div>
-                      </div>
-                    </RevealItem>
-                    <RevealItem variant="blur" className="py-10 border-b border-black">
-                      <div className="space-y-10">
-                        <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-                          <Image
-                            src="/bandage.png"
-                            alt="dumbbell icon"
-                            height={24}
-                            width={24}
-                          />
-                        </div>
-                        <div className="space-y-4">
-                          <h4 className="text-black text-2xl leading-140 font-semibold">
-                            Better Posture
-                          </h4>
-                          <p className="text-grey text-base leading-150 font-light">
-                            Align your spine and develop awareness for daily
-                            posture improvements.
-                          </p>
-                        </div>
-                      </div>
-                    </RevealItem>
-                    <RevealItem variant="blur" className="py-10 border-b border-black">
-                      <div className="space-y-10">
-                        <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-                          <Image
-                            src="/heart.png"
-                            alt="dumbbell icon"
-                            height={24}
-                            width={24}
-                          />
-                        </div>
-                        <div className="space-y-4">
-                          <h4 className="text-black text-2xl leading-140 font-semibold">
-                            Low-Impact Fitness
-                          </h4>
-                          <p className="text-grey text-base leading-150 font-light">
-                            Safe and effective Pilates workouts suitable for all
-                            ages and levels.
-                          </p>
-                        </div>
-                      </div>
-                    </RevealItem>
-                  </RevealStagger>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-        <section className="py-15">
-          <div className="container mx-auto">
-            <div className="space-y-20">
-              <Reveal className="space-y-2">
-                <div className="space-y-4">
-                  <div className="text-center text-base leading-150 text-black font-semibold">
-                    — INSTRUCTORS —
+                  <div className="relative overflow-hidden -ml-2.5 w-10 h-10 rounded-full bg-gray-200">
+                    <Image
+                      src="/images/avatar_2.jpg"
+                      alt="avatar_2"
+                      fill
+                      priority
+                      className="object-cover"
+                    />
                   </div>
-                  <TextReveal
-                    as="h3"
-                    text="Guided by Passion and Purpose"
-                    className="text-center text-[54px] leading-130 text-black tracking-[-2%]"
+                  <div className="relative overflow-hidden -ml-2.5 w-10 h-10 rounded-full bg-gray-200">
+                    <Image
+                      src="/images/avatar_3.jpg"
+                      alt="avatar_3"
+                      fill
+                      priority
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+                <div className="flex items-end gap-2">
+                  <div className="text-[32px] leading-140 text-black">50+</div>
+                  <div className="font-light text-base leading-150 text-black">
+                    Successful Body Transformations
+                  </div>
+                </div>
+              </HeroReveal>
+            </HeroReveal>
+          </div>
+        </div>
+      </section>
+      <section className="pt-30 pb-15">
+        <div className="container mx-auto">
+          <div className="space-y-20">
+            <Reveal className="space-y-10">
+              <div className="text-center text-base leading-150 text-black font-semibold">
+                — IMPACT —
+              </div>
+              <h4 className="text-center max-w-[1034px] mx-auto text-[32px] leading-[140%] text-black">
+                A growing community dedicated{" "}
+                <span className="inline-flex align-middle py-1 px-3.5 bg-primary rounded-full mx-1">
+                  <Image
+                    src="/lotus.png"
+                    alt="lotus icon"
+                    width={24}
+                    height={24}
+                  />
+                </span>{" "}
+                to health and wellness, empowering each other to build{" "}
+                <span className="text-grey">
+                  strength, find balance, and embrace mindful{" "}
+                  <span className="inline-flex w-15 h-8 align-middle py-1 px-3.5 bg-primary rounded-full mx-1">
+                    {/* <Image
+                    src="/lotus.png"
+                    alt="lotus icon"
+                    width={24}
+                    height={24}
+                  /> */}
+                  </span>{" "}
+                  — creating a space where movement inspires harmony.
+                </span>
+              </h4>
+            </Reveal>
+            <RevealLine className="max-w-[1000px] mx-auto mb-20" delay={0.1} />
+            <RevealStagger className="max-w-[1000px] mx-auto grid grid-cols-4 gap-25">
+              <RevealItem variant="scale" className="space-y-2">
+                <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
+                  <CountUp to={10} />
+                </h3>
+                <p className="text-center font-light text-grey text-base leading-150">
+                  Certified pilates instructors team
+                </p>
+              </RevealItem>
+              <RevealItem variant="scale" className="space-y-2">
+                <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
+                  <CountUp to={8} suffix="+" />
+                </h3>
+                <p className="text-center font-light text-grey text-base leading-150">
+                  Years of experience in pilates practice
+                </p>
+              </RevealItem>
+              <RevealItem variant="scale" className="space-y-2">
+                <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
+                  <CountUp to={35} />
+                </h3>
+                <p className="text-center font-light text-grey text-base leading-150">
+                  Empowering weekly pilates practice
+                </p>
+              </RevealItem>
+              <RevealItem variant="scale" className="space-y-2">
+                <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
+                  <CountUp to={120} suffix="+" />
+                </h3>
+                <p className="text-center font-light text-grey text-base leading-150">
+                  Empowered pilates members community
+                </p>
+              </RevealItem>
+            </RevealStagger>
+          </div>
+        </div>
+      </section>
+      <section className="py-15">
+        <div className="container mx-auto">
+          <div className="space-y-20">
+            <Reveal className="flex items-end justify-between">
+              <div className="space-y-4">
+                <div className="text-base leading-150 text-black font-semibold">
+                  — VALUE —
+                </div>
+                <h3 className="text-[54px] leading-130 text-black tracking-[-2%]">
+                  Why Choose Alluna Pilates
+                </h3>
+              </div>
+              <p className="mb-2 max-w-100 font-light text-grey text-base leading-150">
+                Discover the transformative benefits of pilates for body, mind,
+                and lifestyle.
+              </p>
+            </Reveal>
+            <Reveal className="flex gap-10" delay={0.08}>
+              <RevealImage className="w-[520px] h-[520px] rounded-xl">
+                <div className="relative overflow-hidden h-full w-full bg-gray-50 rounded-xl">
+                  <Image
+                    src="/images/value.jpg"
+                    alt="value_hero"
+                    fill
+                    priority
+                    className="object-cover"
                   />
                 </div>
-                <p className="text-center font-light text-grey text-base leading-150">
-                  Passionate teachers guiding your journey with care.
-                </p>
-              </Reveal>
-              <Reveal className="relative" delay={0.08}>
-                <div className="max-w-114 mx-auto">
-                  <div className="space-y-12">
-                    <div className="relative h-[400px] w-[356px] mx-auto">
-                      <AnimatePresence mode="wait">
-                        <motion.div
-                          key={current}
-                          initial={{ opacity: 0, scale: 0.96 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.96 }}
-                          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                          className="absolute inset-0"
-                        >
-                      {cards
-                        .slice()
-                        .reverse()
-                        .map((card, index) => {
-                          const styles = [
-                            {
-                              rotate: "-16deg",
-                              z: "z-0",
-                            },
-                            {
-                              rotate: "-8deg",
-                              z: "z-10",
-                            },
-                            {
-                              rotate: "0deg",
-                              z: "z-20",
-                            },
-                          ];
-
-                          const style = styles[index];
-
-                          return (
-                            <div
-                              key={card.image}
-                              className={`absolute inset-0 ${style.z} p-6 rounded-2xl h-100 w-89 overflow-hidden transition-all duration-500`}
-                              style={{
-                                transform: `rotate(${style.rotate})`,
-                              }}
-                            >
-                              <Image
-                                src={card.image}
-                                alt={card.name}
-                                fill
-                                className="object-cover"
-                              />
-
-                              <div className="relative z-10 flex flex-col justify-between h-full">
-                                <div className="flex justify-end">
-                                  <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
-                                    <svg
-                                      xmlns="http://www.w3.org/2000/svg"
-                                      width="24"
-                                      height="24"
-                                      viewBox="0 0 24 24"
-                                      fill="none"
-                                      stroke="currentColor"
-                                      strokeWidth="2"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                      className="text-white"
-                                    >
-                                      <path d="M5 12h14" />
-                                      <path d="M12 5v14" />
-                                    </svg>
-                                  </div>
-                                </div>
-
-                                <div>
-                                  <h4 className="text-white text-2xl font-semibold">
-                                    {card.name}
-                                  </h4>
-                                  <p className="text-white">{card.role}</p>
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        })}
-                        </motion.div>
-                      </AnimatePresence>
-                    </div>
-                    <div className="flex items-center justify-center gap-3">
-                      <div
-                        onClick={prevSlide}
-                        className="w-10 h-10 rounded-full border border-black flex items-center justify-center icon-btn"
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="text-black"
-                        >
-                          <path d="m15 18-6-6 6-6" />
-                        </svg>
+              </RevealImage>
+              <div className="flex-1">
+                <RevealStagger fast className="grid grid-cols-2 gap-x-10">
+                  <RevealItem
+                    variant="blur"
+                    className="py-10 border-t border-b border-black"
+                  >
+                    <div className="space-y-10">
+                      <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+                        <Image
+                          src="/dumbbell.png"
+                          alt="dumbbell icon"
+                          height={24}
+                          width={24}
+                        />
                       </div>
-                      <div
-                        onClick={nextSlide}
-                        className="w-10 h-10 rounded-full bg-black flex items-center justify-center icon-btn"
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="text-white"
-                        >
-                          <path d="m9 18 6-6-6-6" />
-                        </svg>
+                      <div className="space-y-4">
+                        <h4 className="text-black text-2xl leading-140 font-semibold">
+                          Improved Core Strength
+                        </h4>
+                        <p className="text-grey text-base leading-150 font-light">
+                          Develop strength and balance through precise,
+                          core-centered movements.
+                        </p>
                       </div>
                     </div>
-                  </div>
-                </div>
-                <div className="absolute w-full left-0 top-25 flex items-center justify-between pointer-events-none select-none">
-                  <Float duration={6} distance={12} className="text-primary font-medium text-[160px] leading-120">
-                    ELITE
-                  </Float>
-                  <Float duration={7} distance={14} className="text-primary font-medium text-[160px] leading-120">
-                    TEAM
-                  </Float>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-        <section className="py-15">
-          <div className="container mx-auto">
-            <Reveal className="aspect-video bg-gray-200 w-full rounded-2xl p-10 relative overflow-hidden">
-              <Image
-                src="/images/video-bg.jpg"
-                alt="value_hero"
-                fill
-                priority
-                className="object-cover"
-              />
-              <div className="relative z-10 flex flex-col justify-between h-full">
-                <RevealStagger fast className="space-y-20">
-                  <RevealItem variant="blur">
-                  <h3 className="max-w-162 text-[54px] leading-130 text-white tracking-[-2%]">
-                    Move with Strength and Graceful Serenity
-                  </h3>
                   </RevealItem>
-                  <RevealItem variant="fade">
-                  <div className="text-base leading-150 text-white font-semibold">
-                    — MINDFUL MOVEMENT JOURNEY —
-                  </div>
+                  <RevealItem
+                    variant="blur"
+                    className="py-10 border-t border-b border-black"
+                  >
+                    <div className="space-y-10">
+                      <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+                        <Image
+                          src="/command.png"
+                          alt="dumbbell icon"
+                          height={24}
+                          width={24}
+                        />
+                      </div>
+                      <div className="space-y-4">
+                        <h4 className="text-black text-2xl leading-140 font-semibold">
+                          Increased Flexibility
+                        </h4>
+                        <p className="text-grey text-base leading-150 font-light">
+                          Expand your mobility with smooth and intentional
+                          motion towards inner harmony.
+                        </p>
+                      </div>
+                    </div>
+                  </RevealItem>
+                  <RevealItem
+                    variant="blur"
+                    className="py-10 border-b border-black"
+                  >
+                    <div className="space-y-10">
+                      <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+                        <Image
+                          src="/bandage.png"
+                          alt="dumbbell icon"
+                          height={24}
+                          width={24}
+                        />
+                      </div>
+                      <div className="space-y-4">
+                        <h4 className="text-black text-2xl leading-140 font-semibold">
+                          Better Posture
+                        </h4>
+                        <p className="text-grey text-base leading-150 font-light">
+                          Align your spine and develop awareness for daily
+                          posture improvements.
+                        </p>
+                      </div>
+                    </div>
+                  </RevealItem>
+                  <RevealItem
+                    variant="blur"
+                    className="py-10 border-b border-black"
+                  >
+                    <div className="space-y-10">
+                      <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+                        <Image
+                          src="/heart.png"
+                          alt="dumbbell icon"
+                          height={24}
+                          width={24}
+                        />
+                      </div>
+                      <div className="space-y-4">
+                        <h4 className="text-black text-2xl leading-140 font-semibold">
+                          Low-Impact Fitness
+                        </h4>
+                        <p className="text-grey text-base leading-150 font-light">
+                          Safe and effective Pilates workouts suitable for all
+                          ages and levels.
+                        </p>
+                      </div>
+                    </div>
                   </RevealItem>
                 </RevealStagger>
-                <Reveal className="flex items-center justify-between" delay={0.12} blur={false}>
-                  <p className="max-w-96 text-base leading-150 text-white font-light">
-                    Flow through each exercise to build core strength,
-                    flexibility, and find inner balance.
-                  </p>
-                  <div className="flex items-center gap-4">
-                    <div className="bg-white px-6 py-4 rounded-full text-black text-base leading-150 font-semibold flex items-center justify-center gap-4 btn-interactive shimmer-btn">
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+      <section className="py-15">
+        <div className="container mx-auto">
+          <div className="space-y-20">
+            <Reveal className="space-y-2">
+              <div className="space-y-4">
+                <div className="text-center text-base leading-150 text-black font-semibold">
+                  — INSTRUCTORS —
+                </div>
+                <TextReveal
+                  as="h3"
+                  text="Guided by Passion and Purpose"
+                  className="text-center text-[54px] leading-130 text-black tracking-[-2%]"
+                />
+              </div>
+              <p className="text-center font-light text-grey text-base leading-150">
+                Passionate teachers guiding your journey with care.
+              </p>
+            </Reveal>
+            <Reveal className="relative" delay={0.08}>
+              <div className="max-w-114 mx-auto">
+                <div className="space-y-12">
+                  <div className="relative h-[400px] w-[356px] mx-auto">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={current}
+                        initial={{ opacity: 0, scale: 0.96 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.96 }}
+                        transition={{
+                          duration: 0.45,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                        className="absolute inset-0"
+                      >
+                        {cards
+                          .slice()
+                          .reverse()
+                          .map((card, index) => {
+                            const styles = [
+                              {
+                                rotate: "-16deg",
+                                z: "z-0",
+                              },
+                              {
+                                rotate: "-8deg",
+                                z: "z-10",
+                              },
+                              {
+                                rotate: "0deg",
+                                z: "z-20",
+                              },
+                            ];
+
+                            const style = styles[index];
+
+                            return (
+                              <div
+                                key={card.image}
+                                className={`absolute inset-0 ${style.z} p-6 rounded-2xl h-100 w-89 overflow-hidden transition-all duration-500`}
+                                style={{
+                                  transform: `rotate(${style.rotate})`,
+                                }}
+                              >
+                                <Image
+                                  src={card.image}
+                                  alt={card.name}
+                                  fill
+                                  className="object-cover"
+                                />
+
+                                <div className="relative z-10 flex flex-col justify-between h-full">
+                                  <div className="flex justify-end">
+                                    <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center">
+                                      <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="24"
+                                        height="24"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        className="text-white"
+                                      >
+                                        <path d="M5 12h14" />
+                                        <path d="M12 5v14" />
+                                      </svg>
+                                    </div>
+                                  </div>
+
+                                  <div>
+                                    <h4 className="text-white text-2xl font-semibold">
+                                      {card.name}
+                                    </h4>
+                                    <p className="text-white">{card.role}</p>
+                                  </div>
+                                </div>
+                              </div>
+                            );
+                          })}
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+                  <div className="flex items-center justify-center gap-3">
+                    <div
+                      onClick={prevSlide}
+                      className="w-10 h-10 rounded-full border border-black flex items-center justify-center icon-btn"
+                    >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
@@ -971,11 +590,13 @@ export default function Home() {
                         strokeLinejoin="round"
                         className="text-black"
                       >
-                        <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+                        <path d="m15 18-6-6 6-6" />
                       </svg>
-                      WATCH VIDEO
                     </div>
-                    <div className="h-14 w-14 rounded-full border border-white flex items-center justify-center icon-btn hover:bg-white/10 play-pulse">
+                    <div
+                      onClick={nextSlide}
+                      className="w-10 h-10 rounded-full bg-black flex items-center justify-center icon-btn"
+                    >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
@@ -988,38 +609,127 @@ export default function Home() {
                         strokeLinejoin="round"
                         className="text-white"
                       >
-                        <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
-                        <path d="M16 9a5 5 0 0 1 0 6" />
-                        <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+                        <path d="m9 18 6-6-6-6" />
                       </svg>
                     </div>
                   </div>
-                </Reveal>
+                </div>
+              </div>
+              <div className="absolute w-full left-0 top-25 flex items-center justify-between pointer-events-none select-none">
+                <Float
+                  duration={6}
+                  distance={12}
+                  className="text-primary font-medium text-[160px] leading-120"
+                >
+                  ELITE
+                </Float>
+                <Float
+                  duration={7}
+                  distance={14}
+                  className="text-primary font-medium text-[160px] leading-120"
+                >
+                  TEAM
+                </Float>
               </div>
             </Reveal>
           </div>
-        </section>
-        <section className="py-15">
-          <div className="container mx-auto">
-            <div className="space-y-20">
-              <Reveal className="flex items-end justify-between">
-                <div className="space-y-4">
-                  <div className="text-base leading-150 text-black font-semibold">
-                    — CLASSES —
+        </div>
+      </section>
+      <section className="py-15">
+        <div className="container mx-auto">
+          <Reveal className="aspect-video bg-gray-200 w-full rounded-2xl p-10 relative overflow-hidden">
+            <Image
+              src="/images/video-bg.jpg"
+              alt="value_hero"
+              fill
+              priority
+              className="object-cover"
+            />
+            <div className="relative z-10 flex flex-col justify-between h-full">
+              <RevealStagger fast className="space-y-20">
+                <RevealItem variant="blur">
+                  <h3 className="max-w-162 text-[54px] leading-130 text-white tracking-[-2%]">
+                    Move with Strength and Graceful Serenity
+                  </h3>
+                </RevealItem>
+                <RevealItem variant="fade">
+                  <div className="text-base leading-150 text-white font-semibold">
+                    — MINDFUL MOVEMENT JOURNEY —
                   </div>
-                  <TextReveal
-                    as="h3"
-                    text="Find Your Perfect Class"
-                    className="text-[54px] leading-130 text-black tracking-[-2%]"
-                  />
-                </div>
-                <p className="mb-2 max-w-100 font-light text-grey text-base leading-150">
-                  From beginner-friendly sessions to advanced pilates, find the
-                  class that suits you best.
+                </RevealItem>
+              </RevealStagger>
+              <Reveal
+                className="flex items-center justify-between"
+                delay={0.12}
+                blur={false}
+              >
+                <p className="max-w-96 text-base leading-150 text-white font-light">
+                  Flow through each exercise to build core strength,
+                  flexibility, and find inner balance.
                 </p>
+                <div className="flex items-center gap-4">
+                  <div className="bg-white px-6 py-4 rounded-full text-black text-base leading-150 font-semibold flex items-center justify-center gap-4 btn-interactive shimmer-btn">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="text-black"
+                    >
+                      <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+                    </svg>
+                    WATCH VIDEO
+                  </div>
+                  <div className="h-14 w-14 rounded-full border border-white flex items-center justify-center icon-btn hover:bg-white/10 play-pulse">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="text-white"
+                    >
+                      <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+                      <path d="M16 9a5 5 0 0 1 0 6" />
+                      <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+                    </svg>
+                  </div>
+                </div>
               </Reveal>
-              <Reveal className="space-y-12" delay={0.08}>
-                <AnimatePresence mode="popLayout">
+            </div>
+          </Reveal>
+        </div>
+      </section>
+      <section className="py-15">
+        <div className="container mx-auto">
+          <div className="space-y-20">
+            <Reveal className="flex items-end justify-between">
+              <div className="space-y-4">
+                <div className="text-base leading-150 text-black font-semibold">
+                  — CLASSES —
+                </div>
+                <TextReveal
+                  as="h3"
+                  text="Find Your Perfect Class"
+                  className="text-[54px] leading-130 text-black tracking-[-2%]"
+                />
+              </div>
+              <p className="mb-2 max-w-100 font-light text-grey text-base leading-150">
+                From beginner-friendly sessions to advanced pilates, find the
+                class that suits you best.
+              </p>
+            </Reveal>
+            <Reveal className="space-y-12" delay={0.08}>
+              <AnimatePresence mode="popLayout">
                 <div className="grid grid-cols-3 gap-4">
                   {visibleClasses.map((item, index) => (
                     <SlideIn
@@ -1120,122 +830,122 @@ export default function Home() {
                     </SlideIn>
                   ))}
                 </div>
-                </AnimatePresence>
-                <div className="flex items-center justify-between gap-6">
-                  <div className="flex-1 h-[2px] bg-primary rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-black transition-all duration-500"
-                      style={{
-                        width: `${
-                          ((currentSlide + visibleCount) / classSlides.length) *
-                          100
-                        }%`,
-                      }}
-                    />
+              </AnimatePresence>
+              <div className="flex items-center justify-between gap-6">
+                <div className="flex-1 h-[2px] bg-primary rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-black transition-all duration-500"
+                    style={{
+                      width: `${
+                        ((currentSlide + visibleCount) / classSlides.length) *
+                        100
+                      }%`,
+                    }}
+                  />
+                </div>
+                <div className="flex items-center justify-center gap-3">
+                  <div
+                    onClick={classPrevSlide}
+                    className="w-10 h-10 rounded-full border border-black flex items-center justify-center icon-btn"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="text-black"
+                    >
+                      <path d="m15 18-6-6 6-6" />
+                    </svg>
                   </div>
-                  <div className="flex items-center justify-center gap-3">
-                    <div
-                      onClick={classPrevSlide}
-                      className="w-10 h-10 rounded-full border border-black flex items-center justify-center icon-btn"
+                  <div
+                    onClick={classNextSlide}
+                    className="w-10 h-10 rounded-full bg-black flex items-center justify-center icon-btn"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="text-white"
                     >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="text-black"
-                      >
-                        <path d="m15 18-6-6 6-6" />
-                      </svg>
-                    </div>
-                    <div
-                      onClick={classNextSlide}
-                      className="w-10 h-10 rounded-full bg-black flex items-center justify-center icon-btn"
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="text-white"
-                      >
-                        <path d="m9 18 6-6-6-6" />
-                      </svg>
-                    </div>
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
                   </div>
                 </div>
-              </Reveal>
-            </div>
+              </div>
+            </Reveal>
           </div>
-        </section>
-        <section className="py-15">
-          <div className="container mx-auto">
-            <Reveal className="bg-primary py-10 px-12 rounded-2xl">
-              <div className="space-y-12">
-                <div className="space-y-4">
-                  <div className="text-center text-base leading-150 text-black font-semibold">
-                    — SCHEDULE —
+        </div>
+      </section>
+      <section className="py-15">
+        <div className="container mx-auto">
+          <Reveal className="bg-primary py-10 px-12 rounded-2xl">
+            <div className="space-y-12">
+              <div className="space-y-4">
+                <div className="text-center text-base leading-150 text-black font-semibold">
+                  — SCHEDULE —
+                </div>
+                <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
+                  Find Your Perfect Schedule
+                </h3>
+              </div>
+              <div className="flex items-center justify-center gap-2 flex-wrap">
+                {scheduleTabs.map((tab) => (
+                  <button
+                    key={tab}
+                    onClick={() => {
+                      setActiveScheduleTab(tab);
+
+                      if (tab === "ALL") return;
+
+                      if (["MONDAY", "TUESDAY", "WEDNESDAY"].includes(tab)) {
+                        setSchedulePage(0);
+                      }
+
+                      if (["THURSDAY", "FRIDAY", "SATURDAY"].includes(tab)) {
+                        setSchedulePage(1);
+                      }
+                    }}
+                    className={`rounded-full px-6 py-2 text-base transition-all duration-300 cursor-pointer ${
+                      activeScheduleTab === tab
+                        ? "bg-black text-white font-semibold"
+                        : "text-black font-light hover:bg-black hover:text-white"
+                    }`}
+                  >
+                    {tab}
+                  </button>
+                ))}
+              </div>
+              <div className="space-y-4">
+                {activeScheduleTab === "SUNDAY" ? (
+                  <div className="py-20 text-center">
+                    <h4 className="text-2xl font-semibold text-black">
+                      No Classes Available
+                    </h4>
+                    <p className="mt-2 text-black/70">
+                      There are currently no classes scheduled on Sunday.
+                    </p>
                   </div>
-                  <h3 className="text-center text-[54px] leading-130 text-black tracking-[-2%]">
-                    Find Your Perfect Schedule
-                  </h3>
-                </div>
-                <div className="flex items-center justify-center gap-2 flex-wrap">
-                  {scheduleTabs.map((tab) => (
-                    <button
-                      key={tab}
-                      onClick={() => {
-                        setActiveScheduleTab(tab);
+                ) : (
+                  visibleSchedule.map((day) => (
+                    <div key={day.day} className="space-y-2">
+                      <div className="rounded-t-lg bg-white/70 py-2 text-center text-base font-semibold text-black">
+                        {day.day}
+                      </div>
 
-                        if (tab === "ALL") return;
-
-                        if (["MONDAY", "TUESDAY", "WEDNESDAY"].includes(tab)) {
-                          setSchedulePage(0);
-                        }
-
-                        if (["THURSDAY", "FRIDAY", "SATURDAY"].includes(tab)) {
-                          setSchedulePage(1);
-                        }
-                      }}
-                      className={`rounded-full px-6 py-2 text-base transition-all duration-300 cursor-pointer ${
-                        activeScheduleTab === tab
-                          ? "bg-black text-white font-semibold"
-                          : "text-black font-light hover:bg-black hover:text-white"
-                      }`}
-                    >
-                      {tab}
-                    </button>
-                  ))}
-                </div>
-                <div className="space-y-4">
-                  {activeScheduleTab === "SUNDAY" ? (
-                    <div className="py-20 text-center">
-                      <h4 className="text-2xl font-semibold text-black">
-                        No Classes Available
-                      </h4>
-                      <p className="mt-2 text-black/70">
-                        There are currently no classes scheduled on Sunday.
-                      </p>
-                    </div>
-                  ) : (
-                    visibleSchedule.map((day) => (
-                      <div key={day.day} className="space-y-2">
-                        <div className="rounded-t-lg bg-white/70 py-2 text-center text-base font-semibold text-black">
-                          {day.day}
-                        </div>
-
-                        <div>
-                          <RevealStagger fast>
+                      <div>
+                        <RevealStagger fast>
                           {day.classes.map((item, rowIndex) => (
                             <RevealItem
                               key={item.id}
@@ -1287,270 +997,281 @@ export default function Home() {
                               </div>
                             </RevealItem>
                           ))}
-                          </RevealStagger>
-                        </div>
+                        </RevealStagger>
                       </div>
-                    ))
-                  )}
+                    </div>
+                  ))
+                )}
+              </div>
+              <div className="flex items-center justify-between gap-6">
+                <div className="flex-1 h-[2px] rounded-full bg-white/70 overflow-hidden">
+                  <div
+                    className="h-full bg-black transition-all duration-500"
+                    style={{
+                      width: `${((schedulePage + 1) / schedulePages.length) * 100}%`,
+                    }}
+                  />
                 </div>
-                <div className="flex items-center justify-between gap-6">
-                  <div className="flex-1 h-[2px] rounded-full bg-white/70 overflow-hidden">
-                    <div
-                      className="h-full bg-black transition-all duration-500"
-                      style={{
-                        width: `${((schedulePage + 1) / schedulePages.length) * 100}%`,
-                      }}
-                    />
-                  </div>
-                  <div className="flex items-center justify-center gap-3">
-                    <div
-                      onClick={handlePreviousSchedule}
-                      className={`w-10 h-10 rounded-full border border-black flex items-center justify-center transition-opacity icon-btn ${
-                        activeScheduleTab !== "ALL" || schedulePage === 0
-                          ? "opacity-40 pointer-events-none"
-                          : "cursor-pointer"
-                      }`}
+                <div className="flex items-center justify-center gap-3">
+                  <div
+                    onClick={handlePreviousSchedule}
+                    className={`w-10 h-10 rounded-full border border-black flex items-center justify-center transition-opacity icon-btn ${
+                      activeScheduleTab !== "ALL" || schedulePage === 0
+                        ? "opacity-40 pointer-events-none"
+                        : "cursor-pointer"
+                    }`}
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="text-black"
                     >
+                      <path d="m15 18-6-6 6-6" />
+                    </svg>
+                  </div>
+                  <div
+                    onClick={handleNextSchedule}
+                    className={`w-10 h-10 rounded-full bg-black flex items-center justify-center transition-opacity icon-btn ${
+                      activeScheduleTab !== "ALL" ||
+                      schedulePage === schedulePages.length - 1
+                        ? "opacity-40 pointer-events-none"
+                        : "cursor-pointer"
+                    }`}
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="text-white"
+                    >
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+      <section className="py-15">
+        <div className="container mx-auto">
+          <Reveal className="bg-gray-200 p-10 rounded-2xl relative overflow-hidden">
+            <Image
+              src="/images/form-bg.jpg"
+              alt="value_hero"
+              fill
+              priority
+              className="object-cover"
+            />
+            <div className="relative z-10 flex w-full items-stretch items-start gap-10">
+              <div className="w-1/2 flex flex-col justify-between">
+                <div className="space-y-4">
+                  <div className="text-base leading-150 text-black font-semibold">
+                    — JOIN THE ALLUNA COMMUNITY —
+                  </div>
+                  <h3 className="text-[54px] leading-130 text-black tracking-[-2%]">
+                    Elevate Your Well-Being with Pilates
+                  </h3>
+                </div>
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2">
+                    <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center icon-btn">
+                      IG
+                    </div>
+                    <div className="text-base leading-150 text-white font-semibold">
+                      @alluna_pilates
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center icon-btn">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
+                        width="20"
+                        height="20"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className="text-black"
                       >
-                        <path d="m15 18-6-6 6-6" />
+                        <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
                       </svg>
                     </div>
-                    <div
-                      onClick={handleNextSchedule}
-                      className={`w-10 h-10 rounded-full bg-black flex items-center justify-center transition-opacity icon-btn ${
-                        activeScheduleTab !== "ALL" ||
-                        schedulePage === schedulePages.length - 1
-                          ? "opacity-40 pointer-events-none"
-                          : "cursor-pointer"
-                      }`}
-                    >
+                    <div className="text-base leading-150 text-white font-semibold">
+                      +1 (555) 010-0123
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center icon-btn">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
+                        width="20"
+                        height="20"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className="text-white"
                       >
-                        <path d="m9 18 6-6-6-6" />
+                        <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+                        <rect x="2" y="4" width="20" height="16" rx="2" />
                       </svg>
                     </div>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-        <section className="py-15">
-          <div className="container mx-auto">
-            <Reveal className="bg-gray-200 p-10 rounded-2xl relative overflow-hidden">
-              <Image
-                src="/images/form-bg.jpg"
-                alt="value_hero"
-                fill
-                priority
-                className="object-cover"
-              />
-              <div className="relative z-10 flex w-full items-stretch items-start gap-10">
-                <div className="w-1/2 flex flex-col justify-between">
-                  <div className="space-y-4">
-                    <div className="text-base leading-150 text-black font-semibold">
-                      — JOIN THE ALLUNA COMMUNITY —
-                    </div>
-                    <h3 className="text-[54px] leading-130 text-black tracking-[-2%]">
-                      Elevate Your Well-Being with Pilates
-                    </h3>
-                  </div>
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-2">
-                      <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center icon-btn">
-                        IG
-                      </div>
-                      <div className="text-base leading-150 text-white font-semibold">
-                        @alluna_pilates
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center icon-btn">
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="20"
-                          height="20"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
-                        </svg>
-                      </div>
-                      <div className="text-base leading-150 text-white font-semibold">
-                        +1 (555) 010-0123
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center icon-btn">
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="20"
-                          height="20"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
-                          <rect x="2" y="4" width="20" height="16" rx="2" />
-                        </svg>
-                      </div>
-                      <div className="text-base leading-150 text-white font-semibold">
-                        hello@pilatesalluna.co
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="w-1/2">
-                  <div className="bg-white p-10 rounded-2xl">
-                    <div className="space-y-10">
-                      <div className="space-y-4">
-                        <h4 className="text-black text-2xl leading-140 font-semibold">
-                          Step Into Balance and Grace
-                        </h4>
-                        <p className="text-grey text-base leading-150 font-light">
-                          Every moment you spend moving with awareness is a step
-                          toward balance and inner harmony.
-                        </p>
-                      </div>
-                      <div className="grid grid-cols-2 gap-10">
-                        <div className="border-b-[0.5px] border-grey input-focus">
-                          <input
-                            type="text"
-                            placeholder="Name"
-                            className="placeholder:text-grey placeholder:text-sm text-grey text-sm leading-150 font-light w-full outline-none py-4"
-                          />
-                        </div>
-                        <div className="border-b-[0.5px] border-grey input-focus">
-                          <input
-                            type="text"
-                            placeholder="Email"
-                            className="placeholder:text-grey placeholder:text-sm text-grey text-sm leading-150 font-light w-full outline-none py-4"
-                          />
-                        </div>
-                      </div>
-                      <div className="grid grid-cols-1">
-                        <div className="border-b-[0.5px] border-grey input-focus">
-                          <input
-                            type="text"
-                            placeholder="Select Class"
-                            className="placeholder:text-grey placeholder:text-sm text-grey text-sm leading-150 font-light w-full outline-none py-4"
-                          />
-                        </div>
-                      </div>
-                      <div className="space-y-4">
-                        <div className="text-black text-sm leading-150 font-light">
-                          Preferred Schedule
-                        </div>
-                        <div className="flex items-center gap-8">
-                          <div className="flex items-center gap-2">
-                            <input
-                              type="radio"
-                              name="pref_schedule"
-                              value="Morning Session"
-                            />
-                            <div className="text-black text-sm leading-150 font-light">
-                              Morning Session
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <input
-                              type="radio"
-                              name="pref_schedule"
-                              value="Afternoon Session"
-                            />
-                            <div className="text-black text-sm leading-150 font-light">
-                              Afternoon Session
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <input
-                              type="radio"
-                              name="pref_schedule"
-                              value="Evening Session"
-                            />
-                            <div className="text-black text-sm leading-150 font-light">
-                              Evening Session
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="grid grid-cols-1">
-                        <div className="border-b-[0.5px] border-grey input-focus">
-                          <textarea
-                            rows={2}
-                            placeholder="Message"
-                            className="placeholder:text-grey placeholder:text-sm text-grey text-sm leading-150 font-light w-full outline-none py-4"
-                          />
-                        </div>
-                      </div>
-                      <div className="flex items-center justify-start">
-                        <div className="bg-black px-8 py-4 rounded-full text-white text-base leading-150 font-semibold btn-interactive">
-                          RESERVE YOUR SPOT
-                        </div>
-                      </div>
+                    <div className="text-base leading-150 text-white font-semibold">
+                      hello@pilatesalluna.co
                     </div>
                   </div>
                 </div>
               </div>
-            </Reveal>
-          </div>
-        </section>
-        <section className="py-15">
-          <div className="container mx-auto">
-            <div className="space-y-20">
-              <Reveal className="space-y-4">
-                <div className="text-base leading-150 text-black font-semibold">
-                  — TESTIMONIALS —
-                </div>
-                <h3 className="text-[54px] leading-130 text-black tracking-[-2%]">
-                  Voices of Our Pilates Community
-                </h3>
-              </Reveal>
-              <Reveal className="flex w-full items-stretch items-start gap-45" delay={0.08}>
-                <div className="w-66 flex flex-col justify-end">
-                  <div className="space-y-4">
-                    <h2 className="text-[64px] leading-120 tracking-[-2%]">
-                      <CountUp to={120} suffix="+" />
-                    </h2>
-                    <div className="inline-flex px-5 py-2 bg-primary rounded-full text-black text-base leading-150 font-light">
-                      Empowered pilates members
-                    </div>
-                  </div>
-                </div>
-                <div className="flex-1">
+              <div className="w-1/2">
+                <div className="bg-white p-10 rounded-2xl">
                   <div className="space-y-10">
-                    <AnimatePresence mode="wait">
-                    <RevealStagger fast key={testimonialSlideIndex} className="space-y-10">
+                    <div className="space-y-4">
+                      <h4 className="text-black text-2xl leading-140 font-semibold">
+                        Step Into Balance and Grace
+                      </h4>
+                      <p className="text-grey text-base leading-150 font-light">
+                        Every moment you spend moving with awareness is a step
+                        toward balance and inner harmony.
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-2 gap-10">
+                      <div className="border-b-[0.5px] border-grey input-focus">
+                        <input
+                          type="text"
+                          placeholder="Name"
+                          className="placeholder:text-grey placeholder:text-sm text-grey text-sm leading-150 font-light w-full outline-none py-4"
+                        />
+                      </div>
+                      <div className="border-b-[0.5px] border-grey input-focus">
+                        <input
+                          type="text"
+                          placeholder="Email"
+                          className="placeholder:text-grey placeholder:text-sm text-grey text-sm leading-150 font-light w-full outline-none py-4"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1">
+                      <div className="border-b-[0.5px] border-grey input-focus">
+                        <input
+                          type="text"
+                          placeholder="Select Class"
+                          className="placeholder:text-grey placeholder:text-sm text-grey text-sm leading-150 font-light w-full outline-none py-4"
+                        />
+                      </div>
+                    </div>
+                    <div className="space-y-4">
+                      <div className="text-black text-sm leading-150 font-light">
+                        Preferred Schedule
+                      </div>
+                      <div className="flex items-center gap-8">
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="radio"
+                            name="pref_schedule"
+                            value="Morning Session"
+                          />
+                          <div className="text-black text-sm leading-150 font-light">
+                            Morning Session
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="radio"
+                            name="pref_schedule"
+                            value="Afternoon Session"
+                          />
+                          <div className="text-black text-sm leading-150 font-light">
+                            Afternoon Session
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="radio"
+                            name="pref_schedule"
+                            value="Evening Session"
+                          />
+                          <div className="text-black text-sm leading-150 font-light">
+                            Evening Session
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1">
+                      <div className="border-b-[0.5px] border-grey input-focus">
+                        <textarea
+                          rows={2}
+                          placeholder="Message"
+                          className="placeholder:text-grey placeholder:text-sm text-grey text-sm leading-150 font-light w-full outline-none py-4"
+                        />
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-start">
+                      <div className="bg-black px-8 py-4 rounded-full text-white text-base leading-150 font-semibold btn-interactive">
+                        RESERVE YOUR SPOT
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+      <section className="py-15">
+        <div className="container mx-auto">
+          <div className="space-y-20">
+            <Reveal className="space-y-4">
+              <div className="text-base leading-150 text-black font-semibold">
+                — TESTIMONIALS —
+              </div>
+              <h3 className="text-[54px] leading-130 text-black tracking-[-2%]">
+                Voices of Our Pilates Community
+              </h3>
+            </Reveal>
+            <Reveal
+              className="flex w-full items-stretch items-start gap-45"
+              delay={0.08}
+            >
+              <div className="w-66 flex flex-col justify-end">
+                <div className="space-y-4">
+                  <h2 className="text-[64px] leading-120 tracking-[-2%]">
+                    <CountUp to={120} suffix="+" />
+                  </h2>
+                  <div className="inline-flex px-5 py-2 bg-primary rounded-full text-black text-base leading-150 font-light">
+                    Empowered pilates members
+                  </div>
+                </div>
+              </div>
+              <div className="flex-1">
+                <div className="space-y-10">
+                  <AnimatePresence mode="wait">
+                    <RevealStagger
+                      fast
+                      key={testimonialSlideIndex}
+                      className="space-y-10"
+                    >
                       {visibleTestimonials.map((item, index) => (
-                        <RevealItem key={item.name} variant="left" className="flex items-start gap-10">
+                        <RevealItem
+                          key={item.name}
+                          variant="left"
+                          className="flex items-start gap-10"
+                        >
                           <div className="w-40 h-40 rounded-lg overflow-hidden relative">
                             <Image
                               src={item.image}
@@ -1563,15 +1284,17 @@ export default function Home() {
                           <div className="flex-1 border-t border-grey pt-6">
                             <div className="space-y-6">
                               <div className="flex gap-2">
-                                {Array.from({ length: 5 }).map((_, starIndex) => (
-                                  <Image
-                                    key={starIndex}
-                                    src="/star.png"
-                                    alt="star"
-                                    width={21}
-                                    height={21}
-                                  />
-                                ))}
+                                {Array.from({ length: 5 }).map(
+                                  (_, starIndex) => (
+                                    <Image
+                                      key={starIndex}
+                                      src="/star.png"
+                                      alt="star"
+                                      width={21}
+                                      height={21}
+                                    />
+                                  ),
+                                )}
                               </div>
 
                               <div className="space-y-4">
@@ -1586,716 +1309,478 @@ export default function Home() {
                         </RevealItem>
                       ))}
                     </RevealStagger>
-                    </AnimatePresence>
-                    <div className="flex items-center justify-between gap-6">
-                      <div className="flex-1 h-[2px] bg-primary rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-black transition-all duration-500"
-                          style={{
-                            width: `${
-                              ((testimonialSlideIndex +
-                                visibleTestimonialCount) /
-                                testimonialSlides.length) *
-                              100
-                            }%`,
-                          }}
-                        />
+                  </AnimatePresence>
+                  <div className="flex items-center justify-between gap-6">
+                    <div className="flex-1 h-[2px] bg-primary rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-black transition-all duration-500"
+                        style={{
+                          width: `${
+                            ((testimonialSlideIndex + visibleTestimonialCount) /
+                              testimonialSlides.length) *
+                            100
+                          }%`,
+                        }}
+                      />
+                    </div>
+                    <div className="flex items-center justify-center gap-3">
+                      <div
+                        onClick={handlePrevTestimonials}
+                        className={`w-10 h-10 rounded-full border border-black flex items-center justify-center transition-opacity icon-btn ${
+                          testimonialSlideIndex === 0
+                            ? "opacity-40 pointer-events-none"
+                            : "cursor-pointer"
+                        }`}
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="text-black"
+                        >
+                          <path d="m15 18-6-6 6-6" />
+                        </svg>
                       </div>
-                      <div className="flex items-center justify-center gap-3">
-                        <div
-                          onClick={handlePrevTestimonials}
-                          className={`w-10 h-10 rounded-full border border-black flex items-center justify-center transition-opacity icon-btn ${
-                            testimonialSlideIndex === 0
-                              ? "opacity-40 pointer-events-none"
-                              : "cursor-pointer"
-                          }`}
+                      <div
+                        onClick={handleNextTestimonials}
+                        className={`w-10 h-10 rounded-full bg-black flex items-center justify-center transition-opacity icon-btn ${
+                          testimonialSlideIndex >=
+                          testimonialSlides.length - visibleTestimonialCount
+                            ? "opacity-40 pointer-events-none"
+                            : "cursor-pointer"
+                        }`}
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="text-white"
                         >
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="text-black"
-                          >
-                            <path d="m15 18-6-6 6-6" />
-                          </svg>
-                        </div>
-                        <div
-                          onClick={handleNextTestimonials}
-                          className={`w-10 h-10 rounded-full bg-black flex items-center justify-center transition-opacity icon-btn ${
-                            testimonialSlideIndex >=
-                            testimonialSlides.length - visibleTestimonialCount
-                              ? "opacity-40 pointer-events-none"
-                              : "cursor-pointer"
-                          }`}
-                        >
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="text-white"
-                          >
-                            <path d="m9 18 6-6-6-6" />
-                          </svg>
-                        </div>
+                          <path d="m9 18 6-6-6-6" />
+                        </svg>
                       </div>
                     </div>
                   </div>
                 </div>
-              </Reveal>
-            </div>
+              </div>
+            </Reveal>
           </div>
-        </section>
-        <section className="py-15">
-          <div className="container mx-auto">
-            <div className="space-y-20">
-              <Reveal className="space-y-4">
-                <div className="text-center text-base leading-150 text-black font-semibold">
-                  — MEMBERSHIP —
-                </div>
-                <div className="space-y-2">
-                  <TextReveal
-                    as="h3"
-                    text="Join the Movement, Feel the Change"
-                    className="text-center text-[54px] leading-130 text-black tracking-[-2%]"
-                  />
-                  <p className="text-center font-light text-base leading-150 text-grey">
-                    Flexible options to support your wellness journey.
-                  </p>
-                </div>
-              </Reveal>
-              <Reveal className="space-y-12" delay={0.08}>
-                <div className="flex items-center justify-center gap-3">
-                  <div className="font-semibold text-base leading-150 text-black">
-                    Monthly
-                  </div>
-                  <div className="border border-black w-12 px-1 py-[3px] rounded-full cursor-pointer btn-interactive">
-                    <div className="h-2.5 w-5 bg-black rounded-full" />
-                  </div>
-                  <div className="font-light text-base leading-150 text-black">
-                    Anually
-                  </div>
-                </div>
-                <div className="bg-primary py-6 px-4 rounded-2xl">
-                  <RevealStagger className="grid grid-cols-3 gap-6">
-                    <RevealItem variant="scale" className="p-6 rounded-2xl card-lift">
-                      <div className="space-y-10">
-                        <div className="space-y-6">
-                          <div className="text-black text-lg leading-140 font-semibold">
-                            Basic Plan
-                          </div>
-                          <div className="space-y-2">
-                            <div className="flex items-end gap-1">
-                              <div className="text-black text-[32px] leading-140">
-                                $49
-                              </div>
-                              <div className="text-grey text-sm leading-150 font-light mb-1">
-                                /month
-                              </div>
-                            </div>
-                            <p className="text-grey text-sm leading-150 font-light">
-                              Perfect for beginners joining 2 classes weekly.
-                            </p>
-                          </div>
-                        </div>
-                        <div className="border-t border-grey py-10">
-                          <div className="space-y-4">
-                            <div className="flex items-center gap-2">
-                              <div className="w-4.5 h-4.5 rounded-full bg-black flex items-center justify-center">
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width="10"
-                                  height="10"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="2"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  className="text-white"
-                                >
-                                  <path d="M20 6 9 17l-5-5" />
-                                </svg>
-                              </div>
-                              <div className="text-black text-sm leading-150 font-light">
-                                Access to group classes
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <div className="w-4.5 h-4.5 rounded-full bg-black flex items-center justify-center">
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width="10"
-                                  height="10"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="2"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  className="text-white"
-                                >
-                                  <path d="M20 6 9 17l-5-5" />
-                                </svg>
-                              </div>
-                              <div className="text-black text-sm leading-150 font-light">
-                                Studio equipment included
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <div className="w-4.5 h-4.5 rounded-full bg-black flex items-center justify-center">
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width="10"
-                                  height="10"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="2"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  className="text-white"
-                                >
-                                  <path d="M20 6 9 17l-5-5" />
-                                </svg>
-                              </div>
-                              <div className="text-black text-sm leading-150 font-light">
-                                Flexible class scheduling
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="text-black py-4 border border-black text-center rounded-full text-base leading-150 font-semibold btn-interactive shimmer-btn">
-                        CHOOSE YOUR PLAN
-                      </div>
-                    </RevealItem>
-                    <RevealItem variant="scale" className="p-6 bg-black rounded-2xl card-lift">
-                      <div className="space-y-10">
-                        <div className="space-y-6">
-                          <div className="flex items-center justify-between">
-                            <div className="text-white text-lg leading-140 font-semibold">
-                              Standard Plan
-                            </div>
-                            <div className="text-primary text-[10px] leading-150 font-light py-1 px-2 border-[0.4px] border-primary rounded-full">
-                              MOST POPULAR
-                            </div>
-                          </div>
-                          <div className="space-y-2">
-                            <div className="flex items-end gap-1">
-                              <div className="text-white text-[32px] leading-140">
-                                $79
-                              </div>
-                              <div className="text-grey text-sm leading-150 font-light mb-1">
-                                /month
-                              </div>
-                            </div>
-                            <p className="text-grey text-sm leading-150 font-light">
-                              Ideal for regular practitioners with unlimited
-                              classes.
-                            </p>
-                          </div>
-                        </div>
-                        <div className="border-t border-grey py-10">
-                          <div className="space-y-4">
-                            <div className="flex items-center gap-2">
-                              <div className="w-4.5 h-4.5 rounded-full bg-white flex items-center justify-center">
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width="10"
-                                  height="10"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="2"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  className="text-black"
-                                >
-                                  <path d="M20 6 9 17l-5-5" />
-                                </svg>
-                              </div>
-                              <div className="text-white text-sm leading-150 font-light">
-                                Unlimited classes every week
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <div className="w-4.5 h-4.5 rounded-full bg-white flex items-center justify-center">
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width="10"
-                                  height="10"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="2"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  className="text-black"
-                                >
-                                  <path d="M20 6 9 17l-5-5" />
-                                </svg>
-                              </div>
-                              <div className="text-white text-sm leading-150 font-light">
-                                Free trial workshop access
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <div className="w-4.5 h-4.5 rounded-full bg-white flex items-center justify-center">
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width="10"
-                                  height="10"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="2"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  className="text-black"
-                                >
-                                  <path d="M20 6 9 17l-5-5" />
-                                </svg>
-                              </div>
-                              <div className="text-white text-sm leading-150 font-light">
-                                Priority booking for members
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="text-black py-4 bg-white text-center rounded-full text-base leading-150 font-semibold btn-interactive shimmer-btn">
-                        CHOOSE YOUR PLAN
-                      </div>
-                    </RevealItem>
-                    <RevealItem variant="scale" className="p-6 rounded-2xl card-lift">
-                      <div className="space-y-10">
-                        <div className="space-y-6">
-                          <div className="text-black text-lg leading-140 font-semibold">
-                            Premium Plan
-                          </div>
-                          <div className="space-y-2">
-                            <div className="flex items-end gap-1">
-                              <div className="text-black text-[32px] leading-140">
-                                $129
-                              </div>
-                              <div className="text-grey text-sm leading-150 font-light mb-1">
-                                /month
-                              </div>
-                            </div>
-                            <p className="text-grey text-sm leading-150 font-light">
-                              Best for members seeking full access and perks.
-                            </p>
-                          </div>
-                        </div>
-                        <div className="border-t border-grey py-10">
-                          <div className="space-y-4">
-                            <div className="flex items-center gap-2">
-                              <div className="w-4.5 h-4.5 rounded-full bg-black flex items-center justify-center">
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width="10"
-                                  height="10"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="2"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  className="text-white"
-                                >
-                                  <path d="M20 6 9 17l-5-5" />
-                                </svg>
-                              </div>
-                              <div className="text-black text-sm leading-150 font-light">
-                                Access all pilates sessions.
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <div className="w-4.5 h-4.5 rounded-full bg-black flex items-center justify-center">
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width="10"
-                                  height="10"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="2"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  className="text-white"
-                                >
-                                  <path d="M20 6 9 17l-5-5" />
-                                </svg>
-                              </div>
-                              <div className="text-black text-sm leading-150 font-light">
-                                One private class monthly.
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <div className="w-4.5 h-4.5 rounded-full bg-black flex items-center justify-center">
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width="10"
-                                  height="10"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="2"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  className="text-white"
-                                >
-                                  <path d="M20 6 9 17l-5-5" />
-                                </svg>
-                              </div>
-                              <div className="text-black text-sm leading-150 font-light">
-                                Access to private events.
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="text-black py-4 border border-black text-center rounded-full text-base leading-150 font-semibold btn-interactive shimmer-btn">
-                        CHOOSE YOUR PLAN
-                      </div>
-                    </RevealItem>
-                  </RevealStagger>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-        <section className="pt-15 pb-30">
-          <div className="container mx-auto">
-            <div className="space-y-20">
-              <Reveal className="space-y-4">
-                <div className="text-center text-base leading-150 text-black font-semibold">
-                  — FREQUENTLY ASKED QUESTIONS —
-                </div>
+        </div>
+      </section>
+      <section className="py-15">
+        <div className="container mx-auto">
+          <div className="space-y-20">
+            <Reveal className="space-y-4">
+              <div className="text-center text-base leading-150 text-black font-semibold">
+                — MEMBERSHIP —
+              </div>
+              <div className="space-y-2">
                 <TextReveal
                   as="h3"
-                  text="Quick Answers for Curious Minds"
+                  text="Join the Movement, Feel the Change"
                   className="text-center text-[54px] leading-130 text-black tracking-[-2%]"
                 />
-              </Reveal>
-              <Reveal className="max-w-200 mx-auto space-y-12" delay={0.08}>
-                <div className="space-y-0">
-                  {faqItems.map((faq, index) => (
-                    <div key={faq.id} className="border-b border-grey/50">
-                      <button
-                        onClick={() => handleFaqToggle(index)}
-                        className="w-full flex items-center justify-between gap-10 py-8 text-left cursor-pointer faq-trigger"
-                      >
-                        <div className="w-5 text-lg font-semibold">
-                          {faq.id}
+                <p className="text-center font-light text-base leading-150 text-grey">
+                  Flexible options to support your wellness journey.
+                </p>
+              </div>
+            </Reveal>
+            <Reveal className="space-y-12" delay={0.08}>
+              <div className="flex items-center justify-center gap-3">
+                <div className="font-semibold text-base leading-150 text-black">
+                  Monthly
+                </div>
+                <div className="border border-black w-12 px-1 py-[3px] rounded-full cursor-pointer btn-interactive">
+                  <div className="h-2.5 w-5 bg-black rounded-full" />
+                </div>
+                <div className="font-light text-base leading-150 text-black">
+                  Anually
+                </div>
+              </div>
+              <div className="bg-primary py-6 px-4 rounded-2xl">
+                <RevealStagger className="grid grid-cols-3 gap-6">
+                  <RevealItem
+                    variant="scale"
+                    className="p-6 rounded-2xl card-lift"
+                  >
+                    <div className="space-y-10">
+                      <div className="space-y-6">
+                        <div className="text-black text-lg leading-140 font-semibold">
+                          Basic Plan
                         </div>
-
-                        <div className="flex-1 text-lg font-semibold">
-                          {faq.question}
-                        </div>
-
-                        <motion.div
-                          animate={{ rotate: openedFaq === index ? 180 : 0 }}
-                          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                        >
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="text-grey"
-                          >
-                            <path d="m6 9 6 6 6-6" />
-                          </svg>
-                        </motion.div>
-                      </button>
-
-                      <FaqPanel isOpen={openedFaq === index}>
-                          <p className="pl-15 pr-10 text-base leading-150 text-grey">
-                            {faq.answer}
+                        <div className="space-y-2">
+                          <div className="flex items-end gap-1">
+                            <div className="text-black text-[32px] leading-140">
+                              $49
+                            </div>
+                            <div className="text-grey text-sm leading-150 font-light mb-1">
+                              /month
+                            </div>
+                          </div>
+                          <p className="text-grey text-sm leading-150 font-light">
+                            Perfect for beginners joining 2 classes weekly.
                           </p>
-                      </FaqPanel>
+                        </div>
+                      </div>
+                      <div className="border-t border-grey py-10">
+                        <div className="space-y-4">
+                          <div className="flex items-center gap-2">
+                            <div className="w-4.5 h-4.5 rounded-full bg-black flex items-center justify-center">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="10"
+                                height="10"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="text-white"
+                              >
+                                <path d="M20 6 9 17l-5-5" />
+                              </svg>
+                            </div>
+                            <div className="text-black text-sm leading-150 font-light">
+                              Access to group classes
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="w-4.5 h-4.5 rounded-full bg-black flex items-center justify-center">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="10"
+                                height="10"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="text-white"
+                              >
+                                <path d="M20 6 9 17l-5-5" />
+                              </svg>
+                            </div>
+                            <div className="text-black text-sm leading-150 font-light">
+                              Studio equipment included
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="w-4.5 h-4.5 rounded-full bg-black flex items-center justify-center">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="10"
+                                height="10"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="text-white"
+                              >
+                                <path d="M20 6 9 17l-5-5" />
+                              </svg>
+                            </div>
+                            <div className="text-black text-sm leading-150 font-light">
+                              Flexible class scheduling
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  ))}
-                </div>
-                <div className="space-y-6">
-                  <div className="text-center text-center text-lg font-semibold leading-140">
-                    Questions? We're Here to Help.
-                  </div>
-                  <div className="flex items-center justify-center">
-                    <div className="bg-black px-20 py-4 rounded-full text-white text-base leading-150 font-semibold btn-interactive shimmer-btn">
-                      LET US KNOW
+                    <div className="text-black py-4 border border-black text-center rounded-full text-base leading-150 font-semibold btn-interactive shimmer-btn">
+                      CHOOSE YOUR PLAN
                     </div>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
+                  </RevealItem>
+                  <RevealItem
+                    variant="scale"
+                    className="p-6 bg-black rounded-2xl card-lift"
+                  >
+                    <div className="space-y-10">
+                      <div className="space-y-6">
+                        <div className="flex items-center justify-between">
+                          <div className="text-white text-lg leading-140 font-semibold">
+                            Standard Plan
+                          </div>
+                          <div className="text-primary text-[10px] leading-150 font-light py-1 px-2 border-[0.4px] border-primary rounded-full">
+                            MOST POPULAR
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <div className="flex items-end gap-1">
+                            <div className="text-white text-[32px] leading-140">
+                              $79
+                            </div>
+                            <div className="text-grey text-sm leading-150 font-light mb-1">
+                              /month
+                            </div>
+                          </div>
+                          <p className="text-grey text-sm leading-150 font-light">
+                            Ideal for regular practitioners with unlimited
+                            classes.
+                          </p>
+                        </div>
+                      </div>
+                      <div className="border-t border-grey py-10">
+                        <div className="space-y-4">
+                          <div className="flex items-center gap-2">
+                            <div className="w-4.5 h-4.5 rounded-full bg-white flex items-center justify-center">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="10"
+                                height="10"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="text-black"
+                              >
+                                <path d="M20 6 9 17l-5-5" />
+                              </svg>
+                            </div>
+                            <div className="text-white text-sm leading-150 font-light">
+                              Unlimited classes every week
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="w-4.5 h-4.5 rounded-full bg-white flex items-center justify-center">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="10"
+                                height="10"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="text-black"
+                              >
+                                <path d="M20 6 9 17l-5-5" />
+                              </svg>
+                            </div>
+                            <div className="text-white text-sm leading-150 font-light">
+                              Free trial workshop access
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="w-4.5 h-4.5 rounded-full bg-white flex items-center justify-center">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="10"
+                                height="10"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="text-black"
+                              >
+                                <path d="M20 6 9 17l-5-5" />
+                              </svg>
+                            </div>
+                            <div className="text-white text-sm leading-150 font-light">
+                              Priority booking for members
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="text-black py-4 bg-white text-center rounded-full text-base leading-150 font-semibold btn-interactive shimmer-btn">
+                      CHOOSE YOUR PLAN
+                    </div>
+                  </RevealItem>
+                  <RevealItem
+                    variant="scale"
+                    className="p-6 rounded-2xl card-lift"
+                  >
+                    <div className="space-y-10">
+                      <div className="space-y-6">
+                        <div className="text-black text-lg leading-140 font-semibold">
+                          Premium Plan
+                        </div>
+                        <div className="space-y-2">
+                          <div className="flex items-end gap-1">
+                            <div className="text-black text-[32px] leading-140">
+                              $129
+                            </div>
+                            <div className="text-grey text-sm leading-150 font-light mb-1">
+                              /month
+                            </div>
+                          </div>
+                          <p className="text-grey text-sm leading-150 font-light">
+                            Best for members seeking full access and perks.
+                          </p>
+                        </div>
+                      </div>
+                      <div className="border-t border-grey py-10">
+                        <div className="space-y-4">
+                          <div className="flex items-center gap-2">
+                            <div className="w-4.5 h-4.5 rounded-full bg-black flex items-center justify-center">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="10"
+                                height="10"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="text-white"
+                              >
+                                <path d="M20 6 9 17l-5-5" />
+                              </svg>
+                            </div>
+                            <div className="text-black text-sm leading-150 font-light">
+                              Access all pilates sessions.
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="w-4.5 h-4.5 rounded-full bg-black flex items-center justify-center">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="10"
+                                height="10"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="text-white"
+                              >
+                                <path d="M20 6 9 17l-5-5" />
+                              </svg>
+                            </div>
+                            <div className="text-black text-sm leading-150 font-light">
+                              One private class monthly.
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="w-4.5 h-4.5 rounded-full bg-black flex items-center justify-center">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="10"
+                                height="10"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="text-white"
+                              >
+                                <path d="M20 6 9 17l-5-5" />
+                              </svg>
+                            </div>
+                            <div className="text-black text-sm leading-150 font-light">
+                              Access to private events.
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="text-black py-4 border border-black text-center rounded-full text-base leading-150 font-semibold btn-interactive shimmer-btn">
+                      CHOOSE YOUR PLAN
+                    </div>
+                  </RevealItem>
+                </RevealStagger>
+              </div>
+            </Reveal>
           </div>
-        </section>
-      </main>
-      <footer className="bg-black">
+        </div>
+      </section>
+      <section className="pt-15 pb-30">
         <div className="container mx-auto">
-          <Reveal className="py-20">
-            <div className="space-y-10">
+          <div className="space-y-20">
+            <Reveal className="space-y-4">
+              <div className="text-center text-base leading-150 text-black font-semibold">
+                — FREQUENTLY ASKED QUESTIONS —
+              </div>
               <TextReveal
                 as="h3"
-                text="Subscribe Our Newsletter"
-                className="text-center text-[54px] leading-130 text-white tracking-[-2%]"
-                delay={0.1}
+                text="Quick Answers for Curious Minds"
+                className="text-center text-[54px] leading-130 text-black tracking-[-2%]"
               />
-              <div className="max-w-100 border border-grey p-2 pl-6 rounded-full mx-auto flex items-center justify-between input-focus">
-                <div className="flex-1 flex items-center gap-4">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="text-grey"
-                  >
-                    <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
-                    <rect x="2" y="4" width="20" height="16" rx="2" />
-                  </svg>
-                  <input
-                    placeholder="Enter your email"
-                    className="text-grey text-sm leading-150 outline-none flex-1 w-full"
-                  />
-                </div>
-                <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center icon-btn">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="text-black"
-                  >
-                    <path d="M7 7h10v10" />
-                    <path d="M7 17 17 7" />
-                  </svg>
-                </div>
+            </Reveal>
+            <Reveal className="max-w-200 mx-auto space-y-12" delay={0.08}>
+              <div className="space-y-0">
+                {faqItems.map((faq, index) => (
+                  <div key={faq.id} className="border-b border-grey/50">
+                    <button
+                      onClick={() => handleFaqToggle(index)}
+                      className="w-full flex items-center justify-between gap-10 py-8 text-left cursor-pointer faq-trigger"
+                    >
+                      <div className="w-5 text-lg font-semibold">{faq.id}</div>
+
+                      <div className="flex-1 text-lg font-semibold">
+                        {faq.question}
+                      </div>
+
+                      <motion.div
+                        animate={{ rotate: openedFaq === index ? 180 : 0 }}
+                        transition={{
+                          duration: 0.35,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="text-grey"
+                        >
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </motion.div>
+                    </button>
+
+                    <FaqPanel isOpen={openedFaq === index}>
+                      <p className="pl-15 pr-10 text-base leading-150 text-grey">
+                        {faq.answer}
+                      </p>
+                    </FaqPanel>
+                  </div>
+                ))}
               </div>
-              <div className="flex items-center justify-center gap-10">
-                <div className="flex items-center gap-2">
-                  <div className="w-4.5 h-4.5 rounded-full bg-white flex items-center justify-center">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="10"
-                      height="10"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-black"
-                    >
-                      <path d="M20 6 9 17l-5-5" />
-                    </svg>
-                  </div>
-                  <div className="text-white text-sm leading-150 font-light">
-                    Exclusive tips & workouts
-                  </div>
+              <div className="space-y-6">
+                <div className="text-center text-center text-lg font-semibold leading-140">
+                  Questions? We're Here to Help.
                 </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-4.5 h-4.5 rounded-full bg-white flex items-center justify-center">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="10"
-                      height="10"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-black"
-                    >
-                      <path d="M20 6 9 17l-5-5" />
-                    </svg>
-                  </div>
-                  <div className="text-white text-sm leading-150 font-light">
-                    Inspiration & ellness
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-4.5 h-4.5 rounded-full bg-white flex items-center justify-center">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="10"
-                      height="10"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-black"
-                    >
-                      <path d="M20 6 9 17l-5-5" />
-                    </svg>
-                  </div>
-                  <div className="text-white text-sm leading-150 font-light">
-                    Special offers & events
+                <div className="flex items-center justify-center">
+                  <div className="bg-black px-20 py-4 rounded-full text-white text-base leading-150 font-semibold btn-interactive shimmer-btn">
+                    LET US KNOW
                   </div>
                 </div>
               </div>
-            </div>
-          </Reveal>
-          <Reveal className="py-20 border-t border-grey" delay={0.06}>
-            <div className="flex items-stretch items-start justify-between">
-              <div className="w-100 flex flex-col justify-between">
-                <div className="space-y-6">
-                  <Image
-                    src="/logo-white.png"
-                    alt="logo"
-                    width={215}
-                    height={40}
-                  />
-                  <div className="text-white text-base leading-150 font-light">
-                    Strengthen your body, calm your mind, and embrace mindful
-                    movement with our expert-led pilates sessions.
-                  </div>
-                </div>
-                <div className="text-white text-base leading-150 font-semibold">
-                  © 2035 Alluna Pilates Studio. All Rights Reserved.
-                </div>
-              </div>
-              <div className="w-170 space-y-12">
-                <div className="flex items-center justify-between">
-                  <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
-                    HOME
-                  </div>
-                  <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
-                    ABOUT
-                  </div>
-                  <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
-                    SCHEDULE
-                  </div>
-                  <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
-                    CLASSES
-                  </div>
-                  <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
-                    CONTACT
-                  </div>
-                </div>
-                <div className="flex items-center justify-between">
-                  <div className="text-white text-base leading-150 font-light flex items-center gap-4">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
-                    </svg>
-                    +1 (212) 555-0198
-                  </div>
-                  <div className="text-white text-base leading-150 font-light flex items-center gap-4">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
-                      <rect x="2" y="4" width="20" height="16" rx="2" />
-                    </svg>
-                    hello@pilatesalluna.co
-                  </div>
-                  <div className="text-white text-base leading-150 font-light flex items-center gap-4">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <circle cx="12" cy="13" r="8" />
-                      <path d="M12 9v4l2 2" />
-                      <path d="M5 3 2 6" />
-                      <path d="m22 6-3-3" />
-                      <path d="M6.38 18.7 4 21" />
-                      <path d="M17.64 18.67 20 21" />
-                    </svg>
-                    08.00AM - 10.00PM
-                  </div>
-                </div>
-                <div className="flex items-center justify-between">
-                  <div className="max-w-108 flex item-start gap-4 text-white text-base leading-150 font-light">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
-                      <circle cx="12" cy="10" r="3" />
-                    </svg>
-                    Alluna Pilates Studio, 123 Elm Street, Suite 400, New York,
-                    NY 10001, USA
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center icon-btn">
-                      IG
-                    </div>
-                    <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center icon-btn">
-                      FB
-                    </div>
-                    <div className="bg-white h-10 w-10 rounded-full text-black text-base leading-150 flex items-center justify-center icon-btn">
-                      YT
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </div>
-      </footer>
-    </>
+      </section>
+    </main>
   );
 }
