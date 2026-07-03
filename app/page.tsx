@@ -235,6 +235,39 @@ const testimonialSlides = [
   },
 ];
 
+const faqItems = [
+  {
+    id: "01",
+    question: "Do I need prior experience to join?",
+    answer:
+      "No. Our classes are designed for all fitness levels, from complete beginners to experienced practitioners.",
+  },
+  {
+    id: "02",
+    question: "What should I bring to class?",
+    answer:
+      "Wear comfortable workout clothes, bring a water bottle, and a towel. All Pilates equipment is provided.",
+  },
+  {
+    id: "03",
+    question: "Is online booking available?",
+    answer:
+      "Yes. You can easily reserve your classes online through our website or mobile app.",
+  },
+  {
+    id: "04",
+    question: "Can I switch membership plans?",
+    answer:
+      "Absolutely. You can upgrade or change your membership at any time by contacting our team.",
+  },
+  {
+    id: "05",
+    question: "Are classes suitable during pregnancy?",
+    answer:
+      "Yes. We offer dedicated prenatal Pilates classes taught by certified instructors.",
+  },
+];
+
 const scheduleTabs = [
   "ALL",
   "MONDAY",
@@ -253,6 +286,11 @@ export default function Home() {
   const [activeScheduleTab, setActiveScheduleTab] = useState("ALL");
   const [schedulePage, setSchedulePage] = useState(0);
   const [testimonialSlideIndex, setTestimonialSlideIndex] = useState(0);
+  const [openedFaq, setOpenedFaq] = useState<number | null>(0);
+
+  const handleFaqToggle = (index: number) => {
+    setOpenedFaq((prev) => (prev === index ? null : index));
+  };
 
   const visibleTestimonialCount = 3;
 
@@ -1900,126 +1938,57 @@ export default function Home() {
               </div>
               <div className="max-w-200 mx-auto space-y-12">
                 <div className="space-y-0">
-                  <div className="flex items-center justify-between gap-10 border-b border-grey/50 py-8">
-                    <div className="w-5 text-lg leading-140 text-black font-semibold">
-                      01
-                    </div>
-                    <div className="flex-1 text-lg leading-140 text-black font-semibold">
-                      Do I need prior experience to join?
-                    </div>
-                    <div className="w-6">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="text-grey"
+                  {faqItems.map((faq, index) => (
+                    <div key={faq.id} className="border-b border-grey/50">
+                      <button
+                        onClick={() => handleFaqToggle(index)}
+                        className="w-full flex items-center justify-between gap-10 py-8 text-left cursor-pointer"
                       >
-                        <path d="m6 9 6 6 6-6" />
-                      </svg>
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between gap-10 border-b border-grey/50 py-8">
-                    <div className="w-5 text-lg leading-140 text-black font-semibold">
-                      02
-                    </div>
-                    <div className="flex-1 text-lg leading-140 text-black font-semibold">
-                      What should I bring to class?
-                    </div>
-                    <div className="w-6">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="text-grey"
+                        <div className="w-5 text-lg font-semibold">
+                          {faq.id}
+                        </div>
+
+                        <div className="flex-1 text-lg font-semibold">
+                          {faq.question}
+                        </div>
+
+                        <div
+                          className={`transition-transform duration-300 ${
+                            openedFaq === index ? "rotate-180" : ""
+                          }`}
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="text-grey"
+                          >
+                            <path d="m6 9 6 6 6-6" />
+                          </svg>
+                        </div>
+                      </button>
+
+                      <div
+                        className={`grid transition-all duration-300 ease-in-out ${
+                          openedFaq === index
+                            ? "grid-rows-[1fr] pb-8"
+                            : "grid-rows-[0fr]"
+                        }`}
                       >
-                        <path d="m6 9 6 6 6-6" />
-                      </svg>
+                        <div className="overflow-hidden">
+                          <p className="pl-15 pr-10 text-base leading-150 text-grey">
+                            {faq.answer}
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex items-center justify-between gap-10 border-b border-grey/50 py-8">
-                    <div className="w-5 text-lg leading-140 text-black font-semibold">
-                      03
-                    </div>
-                    <div className="flex-1 text-lg leading-140 text-black font-semibold">
-                      Is online booking available?
-                    </div>
-                    <div className="w-6">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="text-grey"
-                      >
-                        <path d="m6 9 6 6 6-6" />
-                      </svg>
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between gap-10 border-b border-grey/50 py-8">
-                    <div className="w-5 text-lg leading-140 text-black font-semibold">
-                      04
-                    </div>
-                    <div className="flex-1 text-lg leading-140 text-black font-semibold">
-                      Can I switch membership plans?
-                    </div>
-                    <div className="w-6">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="text-grey"
-                      >
-                        <path d="m6 9 6 6 6-6" />
-                      </svg>
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between gap-10 border-b border-grey/50 py-8">
-                    <div className="w-5 text-lg leading-140 text-black font-semibold">
-                      05
-                    </div>
-                    <div className="flex-1 text-lg leading-140 text-black font-semibold">
-                      Are classes suitable during pregnancy?
-                    </div>
-                    <div className="w-6">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="text-grey"
-                      >
-                        <path d="m6 9 6 6 6-6" />
-                      </svg>
-                    </div>
-                  </div>
+                  ))}
                 </div>
                 <div className="space-y-6">
                   <div className="text-center text-center text-lg font-semibold leading-140">
