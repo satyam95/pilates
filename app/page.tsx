@@ -143,7 +143,7 @@ export default function Home() {
           />
         </ParallaxImage>
         <div className="absolute inset-0 bg-black/20 -z-10" />
-        <div className="container relative z-10 mx-auto">
+        <div className="container relative z-10 mx-auto px-4 xl:px-0">
           <div className="space-y-12">
             <div className="space-y-12">
               <HeroReveal className="space-y-4">
@@ -267,7 +267,7 @@ export default function Home() {
         </div>
       </section>
       <section className="pt-30 pb-15">
-        <div className="container mx-auto">
+        <div className="container mx-auto px-4 xl:px-0">
           <div className="space-y-20">
             <Reveal className="space-y-10">
               <div className="text-center text-base leading-150 text-black font-semibold">
@@ -337,7 +337,7 @@ export default function Home() {
         </div>
       </section>
       <section className="py-15">
-        <div className="container mx-auto">
+        <div className="container mx-auto px-4 xl:px-0">
           <div className="space-y-20">
             <Reveal className="flex items-end justify-between">
               <div className="space-y-4">
@@ -470,7 +470,7 @@ export default function Home() {
         </div>
       </section>
       <section className="py-15">
-        <div className="container mx-auto">
+        <div className="container mx-auto px-4 xl:px-0">
           <div className="space-y-20">
             <Reveal className="space-y-2">
               <div className="space-y-4">
@@ -636,7 +636,7 @@ export default function Home() {
         </div>
       </section>
       <section className="py-15">
-        <div className="container mx-auto">
+        <div className="container mx-auto px-4 xl:px-0">
           <Reveal className="aspect-video bg-gray-200 w-full rounded-2xl p-10 relative overflow-hidden">
             <Image
               src="/images/video-bg.jpg"
@@ -710,7 +710,7 @@ export default function Home() {
         </div>
       </section>
       <section className="py-15">
-        <div className="container mx-auto">
+        <div className="container mx-auto px-4 xl:px-0">
           <div className="space-y-20">
             <Reveal className="flex items-end justify-between">
               <div className="space-y-4">
@@ -730,7 +730,7 @@ export default function Home() {
             </Reveal>
             <Reveal className="space-y-12" delay={0.08}>
               <AnimatePresence mode="popLayout">
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-3 gap-2 xl:gap-4">
                   {visibleClasses.map((item, index) => (
                     <SlideIn
                       key={`${item.title}-${currentSlide}`}
@@ -889,7 +889,7 @@ export default function Home() {
         </div>
       </section>
       <section className="py-15">
-        <div className="container mx-auto">
+        <div className="container mx-auto px-4 xl:px-0">
           <Reveal className="bg-primary py-10 px-12 rounded-2xl">
             <div className="space-y-12">
               <div className="space-y-4">
@@ -917,7 +917,7 @@ export default function Home() {
                         setSchedulePage(1);
                       }
                     }}
-                    className={`rounded-full px-6 py-2 text-base transition-all duration-300 cursor-pointer ${
+                    className={`rounded-full px-4 xl:px-6 py-2 text-base transition-all duration-300 cursor-pointer ${
                       activeScheduleTab === tab
                         ? "bg-black text-white font-semibold"
                         : "text-black font-light hover:bg-black hover:text-white"
@@ -1067,7 +1067,7 @@ export default function Home() {
         </div>
       </section>
       <section className="py-15">
-        <div className="container mx-auto">
+        <div className="container mx-auto px-4 xl:px-0">
           <Reveal className="bg-gray-200 p-10 rounded-2xl relative overflow-hidden">
             <Image
               src="/images/form-bg.jpg"
@@ -1234,7 +1234,7 @@ export default function Home() {
         </div>
       </section>
       <section className="py-15">
-        <div className="container mx-auto">
+        <div className="container mx-auto px-4 xl:px-0">
           <div className="space-y-20">
             <Reveal className="space-y-4">
               <div className="text-base leading-150 text-black font-semibold">
@@ -1380,7 +1380,7 @@ export default function Home() {
         </div>
       </section>
       <section className="py-15">
-        <div className="container mx-auto">
+        <div className="container mx-auto px-4 xl:px-0">
           <div className="space-y-20">
             <Reveal className="space-y-4">
               <div className="text-center text-base leading-150 text-black font-semibold">
@@ -1709,7 +1709,7 @@ export default function Home() {
         </div>
       </section>
       <section className="pt-15 pb-30">
-        <div className="container mx-auto">
+        <div className="container mx-auto px-4 xl:px-0">
           <div className="space-y-20">
             <Reveal className="space-y-4">
               <div className="text-center text-base leading-150 text-black font-semibold">

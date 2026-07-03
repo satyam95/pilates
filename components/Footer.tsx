@@ -4,7 +4,7 @@ import Image from "next/image";
 const Footer = () => {
   return (
     <footer className="bg-black">
-      <div className="container mx-auto">
+      <div className="container mx-auto px-4 xl:px-0">
         <Reveal className="py-20">
           <div className="space-y-10">
             <TextReveal
@@ -122,7 +122,7 @@ const Footer = () => {
         </Reveal>
         <Reveal className="py-20 border-t border-grey" delay={0.06}>
           <div className="flex items-stretch items-start justify-between">
-            <div className="w-100 flex flex-col justify-between">
+            <div className="w-80 xl:w-100 flex flex-col justify-between">
               <div className="space-y-6">
                 <Image
                   src="/logo-white.png"
@@ -139,7 +139,7 @@ const Footer = () => {
                 © 2035 Alluna Pilates Studio. All Rights Reserved.
               </div>
             </div>
-            <div className="w-170 space-y-12">
+            <div className="w-160 xl:w-170 space-y-12">
               <div className="flex items-center justify-between">
                 <div className="text-base text-white leading-150 font-semibold border border-white py-2 px-6 rounded-full btn-interactive hover:bg-white hover:text-black">
                   HOME
